@@ -252,5 +252,37 @@ window.RECOMMEND_QUOTES = [
       ko: '제일원리 사고법',
       ja: '第一原理思考法'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '在互联网上，1%的人创作，9%的人贡献，90%的人消费。',
+      'zh-Hant': '在網際網路上，1%的人創作，9%的人貢獻，90%的人消費。',
+      en: 'On the internet, 1% of people create, 9% contribute, and 90% consume.',
+      ko: '인터넷에서 1%는 창작하고, 9%는 기여하며, 90%는 소비한다.',
+      ja: 'インターネットでは、1%が創作し、9%が貢献し、90%が消費する。'
+    },
+    author: {
+      'zh-Hans': '《小而美：持续盈利的经营法则》',
+      'zh-Hant': '《小而美：持續獲利的經營法則》',
+      en: 'Company of One',
+      ko: 'Company of One',
+      ja: 'Company of One'
+    }
+  },
+  {
+    text: {
+      'zh-Hans': '人们已经有足够多的问题，而极简主义创业者的作用就是帮助他们解决一个。',
+      'zh-Hant': '人們已經有足夠多的問題，而極簡主義創業者的作用就是幫助他們解決一個。',
+      en: 'People already have more than enough problems, and the role of the minimalist entrepreneur is to help them solve one.',
+      ko: '사람들은 이미 충분히 많은 문제를 안고 있고, 극소주의 창업자의 역할은 그중 하나를 해결하도록 돕는 것이다.',
+      ja: '人々はもう十分すぎるほどの問題を抱えている。ミニマリスト起業家の役割は、その中の一つを解決する手助けをすることだ。'
+    },
+    author: {
+      'zh-Hans': '《小而美：持续盈利的经营法则》',
+      'zh-Hant': '《小而美：持續獲利的經營法則》',
+      en: 'Company of One',
+      ko: 'Company of One',
+      ja: 'Company of One'
+    }
   }
 ];
