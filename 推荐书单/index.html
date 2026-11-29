@@ -203,6 +203,59 @@
     }
     html[lang="ja"] .note blockquote { font-size: .95rem; }
 
+    /* ============ Book quote cards（按书聚合的摘录卡） ============ */
+    .book-note { cursor: pointer; outline: none; transition: transform .2s ease, box-shadow .2s ease; }
+    .book-note:hover, .book-note:focus-visible {
+      transform: rotate(0deg) translateY(-4px);
+      box-shadow: 0 14px 28px rgba(17,24,39,.16), 0 2px 6px rgba(17,24,39,.08);
+    }
+    .book-note:nth-child(even):hover, .book-note:nth-child(even):focus-visible { transform: rotate(0deg) translateY(-4px); }
+    .book-note:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+    .book-note-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--note-line);
+    }
+    .book-note-title { font-size: .84rem; font-weight: 800; color: var(--primary); letter-spacing: .01em; }
+    .book-note-count {
+      flex: none; font-size: .72rem; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+      background: var(--tag-blue-bg); color: var(--tag-blue-text);
+    }
+    .book-note-more {
+      margin-top: 4px; text-align: right; font-size: .8rem; font-weight: 700; color: var(--primary); opacity: .85;
+    }
+    .book-note-more svg { width: 13px; height: 13px; vertical-align: -2px; margin-left: 3px; }
+
+    /* 摘录弹层 */
+    .quote-modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .quote-modal[hidden] { display: none; }
+    .quote-modal-backdrop { position: absolute; inset: 0; background: rgba(17,24,39,.55); backdrop-filter: blur(3px); }
+    .quote-modal-panel {
+      position: relative; width: min(720px, 100%); max-height: min(84vh, 760px);
+      display: flex; flex-direction: column;
+      background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius);
+      box-shadow: 0 24px 60px rgba(17,24,39,.28); overflow: hidden;
+    }
+    .quote-modal-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 18px 22px; border-bottom: 2px solid var(--border-soft); background: var(--surface-2);
+    }
+    .quote-modal-title { margin: 0; font-size: 1.08rem; font-weight: 800; line-height: 1.4; }
+    .quote-modal-close {
+      flex: none; width: 38px; height: 38px; display: grid; place-items: center; cursor: pointer;
+      border: 2px solid var(--border-soft); border-radius: 9px; background: var(--surface);
+      color: var(--text); font-size: 1.4rem; line-height: 1;
+    }
+    .quote-modal-close:hover { border-color: var(--primary); color: var(--primary); }
+    .quote-modal-body { padding: 8px 22px 24px; overflow-y: auto; }
+    .modal-quote {
+      margin: 18px 0 0; padding: 18px 20px;
+      background: linear-gradient(160deg, var(--note-bg) 0%, var(--note-bg-2) 100%);
+      border: 1px solid var(--note-line); border-radius: 3px 10px 4px 9px; color: var(--note-ink);
+    }
+    .modal-quote blockquote { margin: 0 0 10px; font-size: 1rem; line-height: 1.85; }
+    .modal-quote figcaption { text-align: right; font-size: .84rem; font-weight: 700; opacity: .8; }
+    html[lang="ja"] .modal-quote blockquote { font-size: .93rem; }
+
     /* ============ Year filter ============ */
     #years { padding: 40px 0 0; }
     /* 年份筛选按钮复用 .tabs/.tab 卡片样式，与「领域」筛选保持一致 */
@@ -300,6 +353,11 @@
       .book-author { font-size: .75rem; margin-bottom: 7px; }
       .book-desc { font-size: .78rem; margin-bottom: 10px; }
       .book-link { font-size: .8rem; min-height: 36px; padding: 6px 10px; }
+      .note { flex-basis: 100%; max-width: none; }
+      .quote-modal { padding: 12px; }
+      .quote-modal-head { padding: 14px 16px; }
+      .quote-modal-body { padding: 6px 16px 20px; }
+      .book-note-head { margin-bottom: 10px; padding-bottom: 8px; }
     }
     @media (max-width: 400px) {
       .books { gap: 12px 10px; }
@@ -386,6 +444,18 @@
     </div>
   </footer>
 
+  <!-- 书摘弹层：点击某本书的摘录卡后展示该书全部摘录 -->
+  <div class="quote-modal" id="quoteModal" hidden>
+    <div class="quote-modal-backdrop" id="quoteModalBackdrop"></div>
+    <div class="quote-modal-panel" role="dialog" aria-modal="true" aria-labelledby="quoteModalTitle">
+      <div class="quote-modal-head">
+        <h2 class="quote-modal-title" id="quoteModalTitle"></h2>
+        <button class="quote-modal-close" id="quoteModalClose" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="quote-modal-body" id="quoteModalBody"></div>
+    </div>
+  </div>
+
   <!-- 书单数据：由「推荐书单/books.js」提供，更新数据文件即可更新本页 -->
   <script src="./books.js"></script>
   <!-- 摘录便签数据：由「推荐书单/quotes.js」提供，新增一条即加一张便签 -->
@@ -426,34 +496,43 @@
         'ja': { view: '豆瓣で見る', aria: '『{t}』の豆瓣ページを開く（新しいウィンドウで開きます）', empty: 'この分類にはまだ本がありません。' }
       };
 
+      /* 书摘卡与弹层的文字（JS 动态渲染，切语言时按这里取词） */
+      var QUOTE_UI = {
+        'zh-Hans': { count: '{n} 条摘录', more: '查看全部摘录', open: '打开《{t}》，查看全部 {n} 条摘录', close: '关闭' },
+        'zh-Hant': { count: '{n} 條摘錄', more: '查看全部摘錄', open: '開啟《{t}》，查看全部 {n} 條摘錄', close: '關閉' },
+        'en': { count: '{n} quotes', more: 'View all quotes', open: 'Open quotes from {t} ({n} in total)', close: 'Close' },
+        'ko': { count: '인용 {n}개', more: '모든 인용 보기', open: '{t}의 인용 {n}개 모두 보기', close: '닫기' },
+        'ja': { count: '引用 {n}件', more: 'すべての引用を見る', open: '『{t}』の引用 {n}件を開く', close: '閉じる' }
+      };
+
       var TEXT = {
         'zh-Hant': {
           'oo的主页': 'oo 的首頁', '作品': '作品', '10 问': '10 問', '书单': '書單',
           '跳到主要内容': '跳到主要內容', '04 / 书单': '04 / 書單', '推荐书单': '推薦書單',
           '社会科学': '社會科學', '自助': '自助', '书单分类': '書單分類',
           '回到顶部 ↑': '回到頂端 ↑', 'oo的主页，返回主页': 'oo 的首頁，返回首頁', '主导航': '主要導覽',
-          '书单正在加载……': '書單正在載入……'
+          '书单正在加载……': '書單正在載入……', '关闭': '關閉'
         },
         'en': {
           'oo的主页': "oo's home", '作品': 'Works', '10 问': '10 questions', '书单': 'Reading list',
           '跳到主要内容': 'Skip to main content', '03 / 书单': '03 / READING LIST', '推荐书单': 'Reading list',
           '社会科学': 'Social science', '自助': 'Self-help', '书单分类': 'Book categories',
           '回到顶部 ↑': 'Back to top ↑', 'oo的主页，返回主页': "oo's home, back to home", '主导航': 'Main navigation',
-          '书单正在加载……': 'Loading the list…'
+          '书单正在加载……': 'Loading the list…', '关闭': 'Close'
         },
         'ko': {
           'oo的主页': 'oo의 홈', '作品': '작품', '10 问': '10가지 질문', '书单': '추천 도서',
           '跳到主要内容': '본문으로 건너뛰기', '03 / 书单': '03 / 추천 도서', '推荐书单': '추천 도서 목록',
           '社会科学': '사회과학', '自助': '자기계발', '书单分类': '도서 분류',
           '回到顶部 ↑': '맨 위로 ↑', 'oo的主页，返回主页': 'oo의 홈, 홈으로 돌아가기', '主导航': '주 메뉴',
-          '书单正在加载……': '목록을 불러오는 중…'
+          '书单正在加载……': '목록을 불러오는 중…', '关闭': '닫기'
         },
         'ja': {
           'oo的主页': 'oo のホーム', '作品': '作品', '10 问': '10 の問い', '书单': '推薦図書',
           '跳到主要内容': 'メインコンテンツへスキップ', '03 / 书单': '03 / 推薦図書', '推荐书单': '推薦図書リスト',
           '社会科学': '社会科学', '自助': '自己啓発', '书单分类': '図書の分類',
           '回到顶部 ↑': 'トップへ戻る ↑', 'oo的主页，返回主页': 'oo のホーム、ホームへ戻る', '主导航': 'メインナビ',
-          '书单正在加载……': 'リストを読み込み中…'
+          '书单正在加载……': 'リストを読み込み中…', '关闭': '閉じる'
         }
       };
 
@@ -556,15 +635,88 @@
         if (typeof field === 'string') return field;
         return field[lang] || field['zh-Hans'] || '';
       }
+      /* 按出处（书名/作者）把摘录聚合：同一本书的多条摘录归到同一张卡 */
+      function groupQuotes() {
+        var groups = [];
+        var index = {};
+        quotes.forEach(function (q) {
+          var key = localized(q.author, 'zh-Hans') || '\u2014';
+          if (!index[key]) { index[key] = { key: key, items: [] }; groups.push(index[key]); }
+          index[key].items.push(q);
+        });
+        return groups;
+      }
+
+      var quoteModal = document.getElementById('quoteModal');
+      var quoteModalTitle = document.getElementById('quoteModalTitle');
+      var quoteModalBody = document.getElementById('quoteModalBody');
+      var quoteModalClose = document.getElementById('quoteModalClose');
+      var quoteModalBackdrop = document.getElementById('quoteModalBackdrop');
+      var lastFocused = null;
+
+      function openQuoteModal(group, lang) {
+        var U = QUOTE_UI[lang] || QUOTE_UI['zh-Hans'];
+        var name = localized(group.items[0].author, lang);
+        quoteModalTitle.textContent = name;
+        quoteModalBody.innerHTML = '';
+        group.items.forEach(function (q) {
+          var fig = el('figure', 'modal-quote');
+          fig.appendChild(el('blockquote', '', localized(q.text, lang)));
+          quoteModalBody.appendChild(fig);
+        });
+        lastFocused = document.activeElement;
+        quoteModal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        quoteModalClose.focus();
+        quoteModalClose.setAttribute('aria-label', U.close);
+        quoteModalPanelFocus();
+      }
+
+      function quoteModalPanelFocus() {
+        var panel = quoteModal.querySelector('.quote-modal-panel');
+        if (panel) panel.setAttribute('tabindex', '-1');
+      }
+
+      function closeQuoteModal() {
+        if (quoteModal.hidden) return;
+        quoteModal.hidden = true;
+        quoteModalBody.innerHTML = '';
+        document.body.style.overflow = '';
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+        lastFocused = null;
+      }
+
+      quoteModalClose.addEventListener('click', closeQuoteModal);
+      quoteModalBackdrop.addEventListener('click', closeQuoteModal);
+
       function renderQuotes(lang) {
         if (!quoteBoard) return;
+        var U = QUOTE_UI[lang] || QUOTE_UI['zh-Hans'];
         quoteBoard.innerHTML = '';
-        quotes.forEach(function (q) {
-          var fig = el('figure', 'note');
-          fig.appendChild(el('blockquote', '', localized(q.text, lang)));
-          var author = localized(q.author, lang);
-          if (author) fig.appendChild(el('figcaption', '', '\u2014\u2014 ' + author));
-          quoteBoard.appendChild(fig);
+        groupQuotes().forEach(function (g) {
+          var name = localized(g.items[0].author, lang);
+          var count = g.items.length;
+          var card = el('figure', 'note book-note');
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('aria-label', U.open.replace('{t}', name).replace('{n}', String(count)));
+
+          var head = el('div', 'book-note-head');
+          head.appendChild(el('span', 'book-note-title', name));
+          head.appendChild(el('span', 'book-note-count', U.count.replace('{n}', String(count))));
+          card.appendChild(head);
+
+          card.appendChild(el('blockquote', '', localized(g.items[0].text, lang)));
+
+          var more = el('figcaption', 'book-note-more', U.more);
+          more.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>');
+          card.appendChild(more);
+
+          card.addEventListener('click', function () { openQuoteModal(g, lang); });
+          card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openQuoteModal(g, lang); }
+          });
+          quoteBoard.appendChild(card);
         });
       }
 
@@ -800,7 +952,9 @@
         if (!e.target.closest('.lang-wrap')) openMenu(false);
       });
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') openMenu(false);
+        if (e.key !== 'Escape') return;
+        if (!quoteModal.hidden) closeQuoteModal();
+        else openMenu(false);
       });
       langMenu.querySelectorAll('button[data-lang]').forEach(function (b) {
         b.addEventListener('click', function () {
