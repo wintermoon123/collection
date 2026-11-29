@@ -76,5 +76,21 @@ window.RECOMMEND_QUOTES = [
       ko: 'Company of One',
       ja: 'Company of One'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '我们被训练成答案的寻找者，却丧失了问题的定义者的身份。',
+      'zh-Hant': '我們被訓練成答案的尋找者，卻喪失了問題的定義者的身份。',
+      en: 'We have been trained as seekers of answers, yet we have lost our identity as the definers of questions.',
+      ko: '우리는 답을 찾는 사람으로 훈련받았지만, 정작 질문을 정의하는 사람이라는 정체성을 잃어버렸다.',
+      ja: '私たちは答えを探す者として訓練される一方で、問いを定義する者という立場を失ってしまった。'
+    },
+    author: {
+      'zh-Hans': '《第一性原理思考法》',
+      'zh-Hant': '《第一性原理思考法》',
+      en: 'First Principles Thinking',
+      ko: '제일원리 사고법',
+      ja: '第一原理思考法'
+    }
   }
 ];
