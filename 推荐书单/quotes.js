@@ -236,5 +236,21 @@ window.RECOMMEND_QUOTES = [
       ko: '제일원리 사고법',
       ja: '第一原理思考法'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '在场，是主动要求进入充满摩擦力、混乱和真实细节的物理世界。',
+      'zh-Hant': '在場，是主動要求進入充滿摩擦力、混亂和真實細節的物理世界。',
+      en: 'Presence is actively asking to enter the physical world, with all its friction, chaos, and real detail.',
+      ko: '현전(在場)이란 마찰과 혼란과 실제 세부 사항으로 가득한 물리적 세계에 들어가기를 스스로 요구하는 것이다.',
+      ja: '在場とは、摩擦と混沌と生々しい細部に満ちた物理的な世界へ、自ら進んで入っていくことを求めることだ。'
+    },
+    author: {
+      'zh-Hans': '《第一性原理思考法》',
+      'zh-Hant': '《第一性原理思考法》',
+      en: 'First Principles Thinking',
+      ko: '제일원리 사고법',
+      ja: '第一原理思考法'
+    }
   }
 ];
