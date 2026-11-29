@@ -284,5 +284,21 @@ window.RECOMMEND_QUOTES = [
       ko: 'Company of One',
       ja: 'Company of One'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '社区引向问题，问题引向产品，产品带来生意。',
+      'zh-Hant': '社區引向問題，問題引向產品，產品帶來生意。',
+      en: 'Community leads to problems, problems lead to products, and products lead to business.',
+      ko: '커뮤니티는 문제로 이어지고, 문제는 제품으로 이어지며, 제품은 사업으로 이어진다.',
+      ja: 'コミュニティは問題へと導き、問題は製品へと導き、製品はビジネスをもたらす。'
+    },
+    author: {
+      'zh-Hans': '《小而美：持续盈利的经营法则》',
+      'zh-Hant': '《小而美：持續獲利的經營法則》',
+      en: 'Company of One',
+      ko: 'Company of One',
+      ja: 'Company of One'
+    }
   }
 ];
