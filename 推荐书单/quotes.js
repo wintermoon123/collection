@@ -156,5 +156,21 @@ window.RECOMMEND_QUOTES = [
       ko: '제일원리 사고법',
       ja: '第一原理思考法'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '做自己工作的总工程师\n对于每个任务，问自己三个问题：\n（第一性原理）这个任务真正要解决的问题是什么？\n（垂直整合）这个任务的上游和下游是谁？我如何整合它们？\n（敏捷迭代）我如何用最小成本获得最快反馈？',
+      'zh-Hant': '做自己工作的總工程師\n對於每個任務，問自己三個問題：\n（第一性原理）這個任務真正要解決的問題是什麼？\n（垂直整合）這個任務的上游和下游是誰？我如何整合它們？\n（敏捷迭代）我如何用最小成本獲得最快回饋？',
+      en: 'Be the chief engineer of your own work.\nFor every task, ask three questions:\n(First principles) What problem is this task really trying to solve?\n(Vertical integration) Who are upstream and downstream of this task? How do I integrate them?\n(Agile iteration) How do I get the fastest feedback at the lowest cost?',
+      ko: '자기 일의 총엔지니어가 되라.\n모든 과제에 세 가지 질문을 던져라:\n(제일원리) 이 과제가 정말 해결하려는 문제는 무엇인가?\n(수직 통합) 이 과제의 상류와 하류는 누구인가? 어떻게 통합할 것인가?\n(애자일 반복) 최소 비용으로 가장 빠른 피드백을 어떻게 얻을 것인가?',
+      ja: '自分の仕事の総エンジニアになれ。\nすべての任務に三つの問いを投げかけろ：\n（第一原理）この任務が本当に解決すべき問題は何か？\n（垂直統合）この任務の上流と下流は誰か？どう統合するか？\n（アジャイル反復）最小のコストで最も速いフィードバックをどう得るか？'
+    },
+    author: {
+      'zh-Hans': '《第一性原理思考法》',
+      'zh-Hant': '《第一性原理思考法》',
+      en: 'First Principles Thinking',
+      ko: '제일원리 사고법',
+      ja: '第一原理思考法'
+    }
   }
 ];
