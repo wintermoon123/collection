@@ -188,5 +188,21 @@ window.RECOMMEND_QUOTES = [
       ko: '제일원리 사고법',
       ja: '第一原理思考法'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '夺回掌控力，建立自己的深度工作架构\n数据：建立主权信息流（取代被动投喂）\n算力：建造认知超级工厂（取代零散算力）\n算法：执行价值优先算法（取代响应式算法）\n部署：交付有形的价值包（取代蒸发的精力）',
+      'zh-Hant': '奪回掌控力，建立自己的深度工作架構\n數據：建立主權資訊流（取代被動餵養）\n算力：建造認知超級工廠（取代零散算力）\n演算法：執行價值優先演算法（取代響應式演算法）\n部署：交付有形的價值包（取代蒸發的精力）',
+      en: 'Reclaim control and build your own deep-work architecture.\nData: Build a sovereign information stream (replacing passive feeding).\nCompute: Construct a cognitive super-factory (replacing scattered compute).\nAlgorithm: Run a value-first algorithm (replacing a reactive one).\nDeployment: Deliver tangible value packages (replacing evaporating energy).',
+      ko: '통제력을 되찾고, 자신의 깊은 작업 아키텍처를 구축하라.\n데이터: 주권 있는 정보 흐름 구축 (수동적 공급 대체).\n연산력: 인지 슈퍼 팩토리 건설 (흩어진 연산력 대체).\n알고리즘: 가치 우선 알고리즘 실행 (반응형 알고리즘 대체).\n배포: 유형의 가치 패키지 전달 (증발하는 에너지 대체).',
+      ja: 'コントロールを取り戻し、自分のディープワーク・アーキテクチャを築け。\nデータ：主権ある情報フローを築く（受け身の供給に代えて）。\n算力：認知スーパーファクトリーを造る（散発的な算力に代えて）。\nアルゴリズム：価値優先アルゴリズムを動かす（リアクティブなアルゴリズムに代えて）。\nデプロイ：有形の価値パッケージを届ける（蒸発する精力に代えて）。'
+    },
+    author: {
+      'zh-Hans': '《第一性原理思考法》',
+      'zh-Hant': '《第一性原理思考法》',
+      en: 'First Principles Thinking',
+      ko: '제일원리 사고법',
+      ja: '第一原理思考法'
+    }
   }
 ];
