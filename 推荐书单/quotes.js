@@ -204,5 +204,21 @@ window.RECOMMEND_QUOTES = [
       ko: '제일원리 사고법',
       ja: '第一原理思考法'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '杀死巨龙的，往往不是更强的勇士，而是一种它无法适应的新气候。',
+      'zh-Hant': '殺死巨龍的，往往不是更強的勇士，而是一種它無法適應的新氣候。',
+      en: 'What kills the dragon is rarely a stronger warrior, but a new climate it cannot adapt to.',
+      ko: '용을 죽이는 것은 더 강한 전사가 아니라, 적응할 수 없는 새로운 기후인 경우가 많다.',
+      ja: 'ドラゴンを殺すのは、より強い勇士ではなく、適応できない新しい気候であることが多い。'
+    },
+    author: {
+      'zh-Hans': '《第一性原理思考法》',
+      'zh-Hant': '《第一性原理思考法》',
+      en: 'First Principles Thinking',
+      ko: '제일원리 사고법',
+      ja: '第一原理思考法'
+    }
   }
 ];
