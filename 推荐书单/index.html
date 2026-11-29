@@ -743,7 +743,8 @@
         var body = el('div', 'book-body');
         body.appendChild(el('h3', 'book-title', b.title));
         body.appendChild(el('p', 'book-author', b.author + (b.year ? ' · ' + b.year : '')));
-        if (b.desc) body.appendChild(el('p', 'book-desc', b.desc));
+        var bd = localized(b.desc, currentLang);
+        if (bd) body.appendChild(el('p', 'book-desc', bd));
 
         var link = el('span', 'book-link');
         link.appendChild(el('span', '', L.view));
