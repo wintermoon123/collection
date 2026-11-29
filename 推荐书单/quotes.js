@@ -172,5 +172,21 @@ window.RECOMMEND_QUOTES = [
       ko: '제일원리 사고법',
       ja: '第一原理思考法'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '一个伟大的计划之所以死在起点，不是因为它太大，而是因为它太真。它过早地、赤裸地暴露了它与当下现实的巨大鸿沟，从而激起了现实世界最本能的防御反应。',
+      'zh-Hant': '一個偉大的計畫之所以死在起點，不是因為它太大，而是因為它太真。它過早地、赤裸地暴露了它與當下現實的巨大鴻溝，從而激起了現實世界最本能的防禦反應。',
+      en: 'A great plan dies at the starting line not because it is too big, but because it is too true. It exposes—too early and too nakedly—the enormous gulf between itself and present reality, and so provokes the real world\u2019s most instinctive defensive reaction.',
+      ko: '위대한 계획이 출발점에서 죽는 것은 너무 크기 때문이 아니라, 너무 진실하기 때문이다. 그것은 현재 현실과의 거대한 간극을 너무 이르고 너무 적나라하게 드러내어, 현실 세계의 가장 본능적인 방어 반응을 불러일으킨다.',
+      ja: '偉大な計画が出発点で死ぬのは、大きすぎるからではない。真実すぎるからだ。それは現在の現実との巨大な隔たりを、あまりに早く、あまりにむき出しにさらし、現実世界の最も本能的な防衛反応を引き起こす。'
+    },
+    author: {
+      'zh-Hans': '《第一性原理思考法》',
+      'zh-Hant': '《第一性原理思考法》',
+      en: 'First Principles Thinking',
+      ko: '제일원리 사고법',
+      ja: '第一原理思考法'
+    }
   }
 ];
