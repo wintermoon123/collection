@@ -140,5 +140,21 @@ window.RECOMMEND_QUOTES = [
       ko: '제일원리 사고법',
       ja: '第一原理思考法'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '第一性原理养育的第一个要求，就是停止购买组合包，转而专注于原材料。这意味着父母角色的转变。你不再是教育的采购者，你必须成为教育的工程师。当你发现孩子数学跟不上时，你的第一反应不应该是打听附近的辅导班，而应该是组件拆解：问题出在哪儿？是知识没听懂？还是练习不够？还是反馈不及时？还是他根本就没兴趣？',
+      'zh-Hant': '第一性原理養育的第一個要求，就是停止購買組合包，轉而專注於原材料。這意味著父母角色的轉變。你不再是教育的採購者，你必須成為教育的工程師。當你發現孩子數學跟不上時，你的第一反應不應該是打聽附近的輔導班，而應該是組件拆解：問題出在哪兒？是知識沒聽懂？還是練習不夠？還是回饋不及時？還是他根本就沒興趣？',
+      en: 'The first requirement of first-principles parenting is to stop buying bundled packages and focus on the raw materials instead. This means a shift in the parent\'s role. You are no longer a purchaser of education—you must become its engineer. When you notice your child falling behind in math, your first reaction should not be to ask around for a nearby tutoring center, but to break the problem into components: Where exactly is the breakdown? Did they fail to grasp the concept? Not enough practice? Feedback that arrived too late? Or no interest at all?',
+      ko: '제일원리 육아의 첫 번째 요구는 패키지 상품 구매를 멈추고 원재료에 집중하는 것이다. 이는 부모의 역할 변화를 뜻한다. 더 이상 교육의 구매자가 아니라 교육의 엔지니어가 되어야 한다. 아이의 수학이 뒤처지는 것을 발견했을 때, 첫 반응은 주변 학원을 알아보는 것이 아니라 부품 분해여야 한다. 문제는 어디에서 생겼는가? 개념을 이해하지 못한 것인가? 연습이 부족한 것인가? 피드백이 너무 늦은 것인가? 아니면 아예 흥미가 없는 것인가?',
+      ja: '第一原理による育児の最初の要件は、セット商品を買うのをやめ、原材料に集中することだ。これは親の役割の転換を意味する。あなたはもう教育の調達者ではない。教育のエンジニアにならなければならない。子どもの数学がつまずいていると気づいたとき、最初の反応は近くの塾を探すことではなく、部品への分解でなければならない。問題はどこにあるのか？理解できていないのか？練習が足りないのか？フィードバックが遅すぎたのか？あるいは最初から興味がないのか？'
+    },
+    author: {
+      'zh-Hans': '《第一性原理思考法》',
+      'zh-Hant': '《第一性原理思考法》',
+      en: 'First Principles Thinking',
+      ko: '제일원리 사고법',
+      ja: '第一原理思考法'
+    }
   }
 ];
