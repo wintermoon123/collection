@@ -108,5 +108,21 @@ window.RECOMMEND_QUOTES = [
       ko: '제일원리 사고법',
       ja: '第一原理思考法'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '一个需要解药的人，恰恰没有力气去拿解药。',
+      'zh-Hant': '一個需要解藥的人，恰恰沒有力氣去拿解藥。',
+      en: 'The person who needs the antidote is precisely the one who lacks the strength to reach for it.',
+      ko: '해독제가 필요한 사람이 바로 그 해독제를 집어 들 힘이 없는 사람이다.',
+      ja: '解毒剤を必要とする人こそ、その解毒剤を手に取る力を持たない。'
+    },
+    author: {
+      'zh-Hans': '《第一性原理思考法》',
+      'zh-Hant': '《第一性原理思考法》',
+      en: 'First Principles Thinking',
+      ko: '제일원리 사고법',
+      ja: '第一原理思考法'
+    }
   }
 ];
