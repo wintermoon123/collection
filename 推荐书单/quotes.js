@@ -92,5 +92,21 @@ window.RECOMMEND_QUOTES = [
       ko: '제일원리 사고법',
       ja: '第一原理思考法'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '一个人越是习惯于多任务并行（比如一边看剧一边刷手机），当他需要专注于单一任务（比如阅读）时，他感知到的认知成本就越高。换句话说，越是刷屏，就越觉得读书痛苦和费劲。',
+      'zh-Hant': '一個人越是習慣於多任務並行（比如一邊看劇一邊刷手機），當他需要專注於單一任務（比如閱讀）時，他感知到的認知成本就越高。換句話說，越是刷屏，就越覺得讀書痛苦和費勁。',
+      en: 'The more accustomed a person is to multitasking (say, watching a show while scrolling on their phone), the higher the cognitive cost they perceive when they need to focus on a single task (such as reading). In other words, the more one scrolls, the more painful and laborious reading feels.',
+      ko: '한 사람이 멀티태스킹(예: 드라마를 보면서 휴대폰을 스크롤하는 것)에 익숙해질수록, 단일 과제(예: 독서)에 집중해야 할 때 인지하는 인지 비용이 더 높아진다. 다시 말해, 화면을 많이 스크롤할수록 독서가 더 고통스럽고 힘들게 느껴진다.',
+      ja: '多任務並行（たとえばドラマを見ながらスマホをスクロールする）に慣れている人ほど、単一の課題（たとえば読書）に集中しなければならないとき、感じる認知コストは高くなる。言い換えれば、スクロールすればするほど、読書は苦しくて疲れるものに感じられる。'
+    },
+    author: {
+      'zh-Hans': '《第一性原理思考法》',
+      'zh-Hant': '《第一性原理思考法》',
+      en: 'First Principles Thinking',
+      ko: '제일원리 사고법',
+      ja: '第一原理思考法'
+    }
   }
 ];
