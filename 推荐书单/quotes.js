@@ -220,5 +220,21 @@ window.RECOMMEND_QUOTES = [
       ko: '제일원리 사고법',
       ja: '第一原理思考法'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '马斯克5步法：可拆卸的思维工具箱\n质疑：用质疑去审视默认选项，无论是在工作中，还是在生活中\n删减：用删减去管理精力，删除高频的痛苦，删除无效的麻木\n简化：用简化去封装重复劳动，无论是excel模板，还是沟通话术\n加速：用加速去迭代反馈，无论是方案草稿，还是人生试错\n自动化：用自动化去锁定收益，无论是储蓄，还是习惯',
+      'zh-Hant': '馬斯克5步法：可拆卸的思維工具箱\n質疑：用質疑去審視默認選項，無論是在工作中，還是在生活中\n刪減：用刪减去管理精力，刪除高頻的痛苦，刪除無效的麻木\n簡化：用簡化去封裝重複勞動，無論是excel模板，還是溝通話術\n加速：用加速去疊代回饋，無論是方案草稿，還是人生試錯\n自動化：用自動化去鎖定收益，無論是儲蓄，還是習慣',
+      en: 'Musk\u2019s 5-step method: a detachable thinking toolkit\nQuestion: Use questioning to examine default options, whether at work or in life\nSubtract: Use subtraction to manage energy — remove high-frequency pain, remove ineffective numbness\nSimplify: Use simplification to package repetitive work, whether Excel templates or communication scripts\nAccelerate: Use acceleration to iterate feedback, whether draft proposals or trial and error in life\nAutomate: Use automation to lock in gains, whether savings or habits',
+      ko: '머스크의 5단계 방법: 분해 가능한 사고 도구 상자\n의문: 의문으로 기본 선택지를 점검하라. 일에서든 삶에서든\n삭제: 삭제로 에너지를 관리하라. 잦은 고통을 없애고, 무의미한 마비를 없애라\n단순화: 단순화로 반복 노동을 패키지화하라. 엑셀 템플릿이든 소통 스크립트든\n가속: 가속으로 피드백을 반복하라. 제안 초안이든 인생의 시행착오든\n자동화: 자동화로 이득을 고정하라. 저축이든 습관이든',
+      ja: 'マスクの5ステップ法：分解可能な思考のツールボックス\n疑う：疑いによって既定の選択肢を見直す。仕事でも生活でも\n削る：削ることで精力を管理する。高頻度の痛みを消し、無効な麻痺を消す\n単純化：単純化で繰り返し作業をパッケージにする。Excelテンプレートでもコミュニケーションの型でも\n加速：加速でフィードバックを反復する。企画の草稿でも人生の試行錯誤でも\n自動化：自動化でリターンを確定させる。貯金でも習慣でも'
+    },
+    author: {
+      'zh-Hans': '《第一性原理思考法》',
+      'zh-Hant': '《第一性原理思考法》',
+      en: 'First Principles Thinking',
+      ko: '제일원리 사고법',
+      ja: '第一原理思考法'
+    }
   }
 ];
