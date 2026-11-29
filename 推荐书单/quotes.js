@@ -124,5 +124,21 @@ window.RECOMMEND_QUOTES = [
       ko: '제일원리 사고법',
       ja: '第一原理思考法'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '设置绝对控制的边界。这是你的地盘，你说了算。不要让市场反馈或流行趋势再次污染你的热情。你在这里的唯一任务，就是保护那个坚持梦想的自己，让他自由、混乱、脆弱地生长。',
+      'zh-Hant': '設置絕對控制的邊界。這是你的地盤，你說了算。不要讓市場回饋或流行趨勢再次污染你的熱情。你在這裡的唯一任務，就是保護那個堅持夢想的自己，讓他自由、混亂、脆弱地生長。',
+      en: 'Draw the boundary of absolute control. This is your territory, and you call the shots. Do not let market feedback or passing trends contaminate your passion again. Your only task here is to protect the part of you that holds fast to the dream, and let it grow free, messy, and vulnerable.',
+      ko: '절대적 통제의 경계를 설정하라. 여기는 네 영역이고, 네가 결정한다. 시장의 반응이나 유행이 다시 네 열정을 오염시키지 마라. 여기서 네 유일한 임무는 꿈을 고수하는 자신을 보호하고, 그가 자유롭고 엉망이며 취약하게 자라도록 하는 것이다.',
+      ja: '絶対的なコントロールの境界を引け。ここはお前の領地だ、お前が決める。市場の反応や流行に、再びお前の熱意を汚させるな。ここでのただ一つの任務は、夢を持ち続ける自分を守り、自由で、混沌として、脆弱なまま育つことを許すことだ。'
+    },
+    author: {
+      'zh-Hans': '《第一性原理思考法》',
+      'zh-Hant': '《第一性原理思考法》',
+      en: 'First Principles Thinking',
+      ko: '제일원리 사고법',
+      ja: '第一原理思考法'
+    }
   }
 ];
