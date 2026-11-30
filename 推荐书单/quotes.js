@@ -300,5 +300,21 @@ window.RECOMMEND_QUOTES = [
       ko: 'Company of One',
       ja: 'Company of One'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '不要问：你愿意花钱买我这个产品吗？\n而要问：为什么你一直没能解决这个问题？',
+      'zh-Hant': '不要問：你願意花錢買我這個產品嗎？\n而要問：為什麼你一直沒能解決這個問題？',
+      en: 'Don\'t ask: Will you pay for my product?\nAsk instead: Why have you been unable to solve this problem all along?',
+      ko: '묻지 마라: 내 제품에 돈을 지불하겠는가?\n대신 물어라: 왜 지금까지 이 문제를 해결하지 못했는가?',
+      ja: '聞くな：この製品にお金を払ってくれるか？\nそうではなく聞け：なぜ今までこの問題を解決できなかったのか？'
+    },
+    author: {
+      'zh-Hans': '《小而美：持续盈利的经营法则》',
+      'zh-Hant': '《小而美：持續獲利的經營法則》',
+      en: 'Company of One',
+      ko: 'Company of One',
+      ja: 'Company of One'
+    }
   }
 ];
