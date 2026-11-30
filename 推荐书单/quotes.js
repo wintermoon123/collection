@@ -332,5 +332,21 @@ window.RECOMMEND_QUOTES = [
       ko: 'Company of One',
       ja: 'Company of One'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '人们不会回你消息，人们会说“不”，但是不时就会有人感兴趣，说“好”。但如果你前面没有经历那么多的“不”，就不会有这样的机会。',
+      'zh-Hant': '人們不會回你訊息，人們會說「不」，但是不時就會有人感興趣，說「好」。但如果你前面沒有經歷那麼多的「不」，就不會有這樣的機會。',
+      en: 'People won\'t reply to you, people will say no—but every now and then someone gets interested and says yes. Yet without all those noes before it, that opportunity would never come.',
+      ko: '사람들은 답하지 않고, "아니오"라고 말한다. 하지만 때때로 관심을 보이며 "좋다"고 말하는 사람이 나타난다. 다만 그 전에 수많은 "아니오"를 겪지 않았다면, 그런 기회는 오지 않는다.',
+      ja: '人々は返信せず、「いや」と言う。でも時々、興味を持って「いいよ」と言う人が現れる。ただ、その前にあれだけ多くの「いや」を経験していなければ、そんな機会は訪れない。'
+    },
+    author: {
+      'zh-Hans': '《小而美：持续盈利的经营法则》',
+      'zh-Hant': '《小而美：持續獲利的經營法則》',
+      en: 'Company of One',
+      ko: 'Company of One',
+      ja: 'Company of One'
+    }
   }
 ];
