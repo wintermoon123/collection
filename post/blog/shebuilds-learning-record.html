@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shebuilds 学习记录 · post · oo的主页</title>
+  <meta name="description" content="15 天 AI 实战打卡营做过的事：从对话编程入手，做游戏、搭工具、把个人网站一点点长起来。">
+  <link rel="stylesheet" href="../assets/post.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html" aria-label="oo的主页，返回主页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        </span>
+        <span>oo的主页</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="../../index.html#works">作品</a>
+        <a href="../../index.html#questions">10 问</a>
+        <a href="../index.html" aria-current="page">post</a>
+        <a href="../../推荐书单/index.html">书单</a>
+      </nav>
+      <div class="header-tools">
+        <div class="lang-wrap">
+          <button id="langBtn" class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="切换语言">
+            <svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 2.8a13.5 13.5 0 0 0 0 18.4 13.5 13.5 0 0 0 0-18.4M2.8 12h18.4"/></svg>
+            <span id="langCurrent">简</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <ul id="langMenu" class="lang-menu" role="menu" aria-label="语言" hidden>
+            <li role="none"><button type="button" role="menuitemradio" data-lang="zh-Hans" aria-checked="true">简体中文</button></li>
+            <li role="none"><button type="button" role="menuitemradio" data-lang="zh-Hant" aria-checked="false">繁體中文</button></li>
+            <li role="none"><button type="button" role="menuitemradio" data-lang="en" aria-checked="false">English</button></li>
+            <li role="none"><button type="button" role="menuitemradio" data-lang="ko" aria-checked="false">한국어</button></li>
+            <li role="none"><button type="button" role="menuitemradio" data-lang="ja" aria-checked="false">日本語</button></li>
+          </ul>
+        </div>
+        <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="切换到深色模式" title="切换深浅色模式">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap article-top">
+      <nav class="crumb" aria-label="面包屑">
+        <a href="../index.html">post</a><span class="sep">/</span>
+        <a href="../index.html#blog">blog</a><span class="sep">/</span>
+        <span>Shebuilds 学习记录</span>
+      </nav>
+      <header class="article-header">
+        <div class="meta">
+          <span class="label label-blog">blog</span>
+          <span class="updated">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            最后更新：2026.11.30
+          </span>
+        </div>
+        <h1>Shebuilds 学习记录</h1>
+      </header>
+    </div>
+
+    <div class="wrap">
+      <div class="detail-layout">
+        <article class="article-body reveal">
+
+          <div class="article-meta-row">
+            <span class="updated">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              2026.11.16-2026.11.30
+            </span>
+            <span class="updated">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              微信群
+            </span>
+          </div>
+
+          <h3>一、从对话编程开始</h3>
+
+          <h4>贪吃蛇小游戏</h4>
+          <p>跟着教程做的第一个 Vibe Coding 练习。用自然语言描述需求，让 AI 写出一个能玩的网页小游戏：方向键控制、吃到食物变长、撞墙或撞到身体就结束。第一次体会到，把需求说清楚比自己敲代码更费脑子。</p>
+
+          <h4>英语情境闯关</h4>
+          <p>自己提的第一个完整需求：让玩家在真实的英语情境里做选择，而不是背单词。初版用 WorkBuddy 生成，后来换到同系列的 CodeBuddy 迭代了三轮——从一个 10 个情境、86 道决策题的像素风版本，加出主界面、任务卡、键盘操作和练习 / 挑战双难度，通关线从 90% 降到 80%，还把几道衔接生硬的题目重写了。现在<a href="https://wintermoon123.github.io/Englishroleplay" target="_blank" rel="noopener noreferrer">在线访问</a>；同一套思路也做了韩语版（<a href="https://wintermoon123.github.io/Koreanroleplay" target="_blank" rel="noopener noreferrer">在线访问</a>）。</p>
+          <figure>
+            <img src="./images/english-challenge.png" alt="英语情境闯关游戏主界面，列出多个情境关卡">
+          </figure>
+
+          <h3>二、给自己做工具</h3>
+
+          <h4>找问卷</h4>
+          <p>面向社科研究者的小工具，解决「写综述、做开题时不知道该用哪个量表」的问题。收录了 140 个条目，覆盖 14 个学科、6 类人群，包含 CGSS、CFPS、CHARLS 等大型社会调查。支持多词组合检索、学科 / 类型 / 人群 / 年代四维筛选，最多三份量表并排对比 12 个维度。纯静态站点，收藏状态存在浏览器本地，不上传服务器。<a href="https://wintermoon123.github.io/findQ/" target="_blank" rel="noopener noreferrer">在线访问</a>。</p>
+          <figure>
+            <img src="./images/find-questionnaire.png" alt="找问卷工具首页，展示搜索框、学科筛选与量表库">
+          </figure>
+
+          <h4>记一杯</h4>
+          <p>一页一杯，记录喝过的饮料。手帐风格，暖色主题，移动端优先。每条记录有日期、品牌、名称、口味和 1–5 星评分，支持关键词搜索、多维筛选、统计汇总，以及 JSON 导入导出。React 19 + TypeScript + Vite 7 + Tailwind + shadcn/ui 搭的，<a href="https://wintermoon123.github.io/getadrink/" target="_blank" rel="noopener noreferrer">在线访问</a>。</p>
+          <figure class="figure-phone">
+            <img src="./images/get-a-drink.png" alt="记一杯手机界面，手帐风格的饮品记录首页">
+          </figure>
+
+          <h4>知识卡片工作台</h4>
+          <p>把网址、文档批量转成结构化知识卡片，用来沉淀学新领域时攒下的资料。从单页原型迭代到多页面：加了关联推荐、卡片详情、模板库、领域筛选和 PNG 导出，并接上真实 AI（混元 hy4-flash）替代最初的模拟解析。卡片字段包括标题、一句话核心、关键要点、标签、来源和备注。</p>
+          <figure>
+            <img src="./images/knowledge-cards.png" alt="知识卡片工作台界面，三列展示生成的结构化知识卡片">
+          </figure>
+
+          <h3>三、一个慢慢长起来的网站</h3>
+
+          <h4>oo 的主页</h4>
+          <p>没有一次做完，想到什么加什么。支持简 / 繁 / 英 / 韩 / 日五种语言、深浅主题切换，也做了响应式和无障碍适配（跳至主内容、焦点样式、减少动效偏好）。<a href="https://wintermoon123.github.io/collection" target="_blank" rel="noopener noreferrer">在线访问</a>。</p>
+
+          <h5><a href="https://wintermoon123.github.io/collection/#works" target="_blank" rel="noopener noreferrer">作品</a></h5>
+          <p>每张作品卡写一句话说明是做什么的，再列几个关键词和一个入口。目前放着 LIA 社区运营平台和百变玉米，前者拿了 ABC AI 向善实战营的最佳作品、最佳个人。</p>
+
+          <h5><a href="https://wintermoon123.github.io/collection/#questions" target="_blank" rel="noopener noreferrer">费曼 10 问</a></h5>
+          <p>十个还没答案的问题，从 Life OS、复盘、第三空间，到社会时钟、更好的生活、AI 的影响。结尾留着一句「未完待续，答案都在路上」。</p>
+
+          <h5><a href="https://wintermoon123.github.io/collection/post/" target="_blank" rel="noopener noreferrer">post</a></h5>
+          <p>分 wiki、blog、digest 和空着的 Q&amp;A 四块：wiki 记方法，blog 放长文，digest 是读书提炼。首页只放概览卡片，点进去看正文。</p>
+
+          <h5><a href="https://wintermoon123.github.io/collection/%E6%8E%A8%E8%8D%90%E4%B9%A6%E5%8D%95/" target="_blank" rel="noopener noreferrer">推荐书单</a></h5>
+          <p>从豆瓣已读里挑出来的书，按领域分类，点封面直接跳到豆瓣。一本书下的摘录聚在同一张卡里，点开能看全部；也能按出版年份筛。</p>
+
+          <h3>四、边玩边学</h3>
+
+          <h4>东方茶韵</h4>
+          <p>以中国茶文化为主题的小游戏，玩家走完「种茶 → 采茶 → 制茶 → 泡茶」四章：选环境、挑一芽一叶、给制茶工序排序、决定水温和浸泡时间。视觉用宣纸米色配茶绿与墨金，手绘 SVG 茶山、茶苗和茶盏。另有六大茶类科普、辨茶挑战和 12 张随章节解锁的茶韵图鉴，进度自动存在本地。<a href="https://wintermoon123.github.io/tea/" target="_blank" rel="noopener noreferrer">在线访问</a>。</p>
+          <figure>
+            <img src="./images/oriental-tea.png" alt="东方茶韵六大茶类界面，发酵程度光谱与六种茶的介绍卡片">
+          </figure>
+
+          <h3>写到最后</h3>
+          <p>回头看，这 14 天练到的主要是三件事：把需求说清楚、先做出最小版本再迭代、做完放到线上让人真的能用。这些项目大多不复杂，但每一个都从想法做到了上线。</p>
+
+        </article>
+
+        <div class="article-end">
+          <a class="back-link" href="../index.html#blog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+            返回 post
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span><a href="#top">回到顶部 ↑</a></span>
+    </div>
+  </footer>
+
+  <script src="../assets/post.js"></script>
+</body>
+</html>
