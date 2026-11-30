@@ -316,5 +316,21 @@ window.RECOMMEND_QUOTES = [
       ko: 'Company of One',
       ja: 'Company of One'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '陌生人购买产品，主要是因为客户在传播生意和产品的口碑，而不是因为他们看到了广告。',
+      'zh-Hant': '陌生人購買產品，主要是因為客戶在傳播生意和產品的口碑，而不是因為他們看到了廣告。',
+      en: 'Strangers buy a product mainly because customers are spreading word of mouth about the business and its product, not because they saw an ad.',
+      ko: '낯선 사람이 제품을 구매하는 것은 주로 광고를 보았기 때문이 아니라, 고객이 그 사업과 제품의 입소문을 퍼뜨리고 있기 때문이다.',
+      ja: '見知らぬ人が製品を買うのは、広告を見たからではなく、顧客がその事業と製品の評判を伝えているからだ。'
+    },
+    author: {
+      'zh-Hans': '《小而美：持续盈利的经营法则》',
+      'zh-Hant': '《小而美：持續獲利的經營法則》',
+      en: 'Company of One',
+      ko: 'Company of One',
+      ja: 'Company of One'
+    }
   }
 ];
