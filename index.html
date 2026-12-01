@@ -177,7 +177,7 @@
     }
     .card:hover { transform: translateY(-4px); border-color: var(--text); box-shadow: var(--shadow); }
     .card-preview {
-      height: 168px; position: relative; overflow: hidden;
+      height: 220px; position: relative; overflow: hidden;
       border-bottom: 2px solid var(--border-soft);
       background: var(--surface-2);
     }
@@ -185,6 +185,10 @@
       display: block; width: 100%; height: 100%;
       object-fit: cover; object-position: top center;
     }
+    /* 超宽截图（1280×364）按高度放大后左右会裁切，改为居中保留主体 */
+    .preview-lia img, .preview-en img, .preview-ko img { object-position: center center; }
+    /* 竖幅截图（600×364）保留顶部标题栏与首屏内容 */
+    .preview-corn img { object-position: top center; }
     .card-body { padding: 18px 20px; display: flex; flex-direction: column; flex: 1; }
     .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 11px; list-style: none; padding: 0; }
     .tag {
@@ -249,6 +253,7 @@
     /* ============ Responsive ============ */
     @media (max-width: 960px) {
       .cards { grid-template-columns: repeat(2, 1fr); }
+      .card-preview { height: 195px; }
       .hero-grid { gap: 36px; }
     }
     @media (max-width: 680px) {
@@ -263,6 +268,7 @@
       .hero-art { order: -1; }
       .avatar-frame { width: min(78%, 320px); box-shadow: 7px 7px 0 var(--primary); }
       .cards { grid-template-columns: 1fr; }
+      .card-preview { height: 190px; }
       .q-list { grid-template-columns: 1fr; }
       section { padding: 64px 0; }
       #questions { padding: 48px 0 56px; }
