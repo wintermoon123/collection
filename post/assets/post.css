@@ -135,19 +135,6 @@ p { margin: 0 0 16px; }
 .lang-menu button[aria-checked="true"] { font-weight: 800; }
 .lang-menu button[aria-checked="true"]::after { content: "✓"; font-weight: 800; color: var(--primary); }
 
-/* ============ 页面说明（原「post」大标题已移除） ============ */
-.page-intro { padding: 44px 0 22px; }
-/* 页面说明：宽屏单行滚动，窄屏换行 */
-.hero-sub {
-  color: var(--text-muted);
-  margin: 0;
-  white-space: nowrap;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-.hero-sub::-webkit-scrollbar { display: none; }
-
 /* ============ 二级导航（wiki / blog / digest / Q&A） ============ */
 .sub-nav {
   position: sticky; top: var(--hdr-h, 0px); z-index: 40;
@@ -315,8 +302,6 @@ section.block { padding: 56px 0; scroll-margin-top: calc(var(--hdr-h, 0px) + 78p
   .header-tools { margin-left: auto; }
   .site-nav { order: 3; width: 100%; margin-left: 0; gap: 2px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .site-nav a { padding: 8px 10px; font-size: .9rem; white-space: nowrap; }
-  .page-intro { padding: 26px 0 16px; }
-  .hero-sub { white-space: normal; }
   .sub-nav-inner { padding: 8px 0; gap: 4px; }
   .sub-nav a { min-height: 38px; padding: 6px 14px; font-size: .9rem; }
   section.block { padding: 44px 0; }
