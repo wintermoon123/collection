@@ -231,12 +231,40 @@
 
     /* ============ Filters（年份在左、领域在右） ============ */
     .filter-row {
-      display: flex; align-items: flex-start; justify-content: space-between;
-      gap: 16px; flex-wrap: nowrap; margin-bottom: 26px;
+      display: flex; align-items: stretch; justify-content: space-between;
+      gap: 18px; flex-wrap: nowrap; margin-bottom: 26px;
     }
-    .filter-row .tabs { flex: 1 1 0; min-width: 0; margin: 0; }
-    #yearBtns { justify-content: flex-start; }
-    #bookTabs { justify-content: flex-end; }
+    .filter-group { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+    .filter-group + .filter-group {
+      padding-left: 18px; border-left: 1px solid var(--border-soft);
+    }
+    .filter-label {
+      font-size: .74rem; font-weight: 800; letter-spacing: .1em;
+      color: var(--text-muted); text-transform: uppercase;
+    }
+    .filter-row .tabs {
+      display: grid; align-content: start; justify-items: stretch;
+      flex: 1 1 auto; width: 100%; margin: 0;
+      gap: 5px; padding: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft); border-radius: 10px;
+    }
+    /* 两组均排成 2 行：年份 3 列（3+2），领域 4 列（4+4），单元格等宽对齐 */
+    #yearBtns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #bookTabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .filter-row .tabs .tab {
+      justify-content: center; min-width: 0;
+      font-size: .84rem; padding: 6px 8px; min-height: 36px; border-radius: 7px;
+      white-space: nowrap;
+    }
+    .filter-row .tabs .tab-count { font-size: .7rem; padding: 1px 6px; }
+    /* 容器变窄时递减列数，避免多语言长标签被挤断 */
+    @media (max-width: 1152px) {
+      #yearBtns, #bookTabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 1000px) {
+      #yearBtns, #bookTabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
 
     /* ============ Sections ============ */
     .section-head { margin-bottom: 26px; max-width: 60ch; }
@@ -352,8 +380,9 @@
       .book-link { font-size: .8rem; min-height: 36px; padding: 6px 10px; }
       .note { flex-basis: 100%; max-width: none; }
       .book-note-head { margin-bottom: 10px; padding-bottom: 8px; }
-      .filter-row { flex-direction: column; align-items: stretch; }
-      .filter-row .tabs { flex: none; width: 100%; justify-content: flex-start; }
+      .filter-row { flex-direction: column; gap: 14px; }
+      .filter-group + .filter-group { padding-left: 0; border-left: 0; }
+      .filter-row .tabs { flex: none; width: 100%; }
     }
     @media (max-width: 400px) {
       .books { gap: 12px 10px; }
@@ -432,8 +461,14 @@
       <div class="wrap">
         <div class="block-head reveal"><h2 id="recommend-title">推荐</h2></div>
         <div class="filter-row reveal">
-          <div class="tabs" id="yearBtns" role="group" aria-label="按出版年份筛选"></div>
-          <div class="tabs" id="bookTabs" role="tablist" aria-label="书单分类"></div>
+          <div class="filter-group">
+            <span class="filter-label">出版年份</span>
+            <div class="tabs" id="yearBtns" role="group" aria-label="按出版年份筛选"></div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">领域</span>
+            <div class="tabs" id="bookTabs" role="tablist" aria-label="书单分类"></div>
+          </div>
         </div>
 
         <div id="bookPanel" role="tabpanel" aria-labelledby="tab-0">
@@ -517,7 +552,7 @@
           'oo的主页': 'oo 的首頁', '作品': '作品', '10 问': '10 問', '书单': '書單',
           '跳到主要内容': '跳到主要內容', '推荐书单': '推薦書單',
           '阅读': '閱讀', '读过': '讀過', '摘录': '摘錄', '推荐': '推薦', '阅读栏目': '閱讀欄目',
-          '社会科学': '社會科學', '自助': '自助', '书单分类': '書單分類',
+          '社会科学': '社會科學', '自助': '自助', '书单分类': '書單分類', '出版年份': '出版年份', '领域': '領域', '按出版年份筛选': '依出版年份篩選',
           '回到顶部 ↑': '回到頂端 ↑', 'oo的主页，返回主页': 'oo 的首頁，返回首頁', '主导航': '主要導覽',
           '书单正在加载……': '書單正在載入……', '关闭': '關閉'
         },
@@ -525,7 +560,7 @@
           'oo的主页': "oo's home", '作品': 'Works', '10 问': '10 questions', '书单': 'Reading list',
           '跳到主要内容': 'Skip to main content', '推荐书单': 'Reading list',
           '阅读': 'Reading', '读过': 'Read', '摘录': 'Quotes', '推荐': 'Picks', '阅读栏目': 'Reading sections',
-          '社会科学': 'Social science', '自助': 'Self-help', '书单分类': 'Book categories',
+          '社会科学': 'Social science', '自助': 'Self-help', '书单分类': 'Book categories', '出版年份': 'Publication year', '领域': 'Category', '按出版年份筛选': 'Filter by publication year',
           '回到顶部 ↑': 'Back to top ↑', 'oo的主页，返回主页': "oo's home, back to home", '主导航': 'Main navigation',
           '书单正在加载……': 'Loading the list…', '关闭': 'Close'
         },
@@ -533,7 +568,7 @@
           'oo的主页': 'oo의 홈', '作品': '작품', '10 问': '10가지 질문', '书单': '추천 도서',
           '跳到主要内容': '본문으로 건너뛰기', '推荐书单': '추천 도서 목록',
           '阅读': '읽기', '读过': '읽은 책', '摘录': '발췌', '推荐': '추천', '阅读栏目': '읽기 섹션',
-          '社会科学': '사회과학', '自助': '자기계발', '书单分类': '도서 분류',
+          '社会科学': '사회과학', '自助': '자기계발', '书单分类': '도서 분류', '出版年份': '출판 연도', '领域': '분야', '按出版年份筛选': '출판 연도별 필터',
           '回到顶部 ↑': '맨 위로 ↑', 'oo的主页，返回主页': 'oo의 홈, 홈으로 돌아가기', '主导航': '주 메뉴',
           '书单正在加载……': '목록을 불러오는 중…', '关闭': '닫기'
         },
@@ -541,7 +576,7 @@
           'oo的主页': 'oo のホーム', '作品': '作品', '10 问': '10 の問い', '书单': '推薦図書',
           '跳到主要内容': 'メインコンテンツへスキップ', '推荐书单': '推薦図書リスト',
           '阅读': '読書', '读过': '読んだ本', '摘录': '抜粋', '推荐': 'おすすめ', '阅读栏目': '読書セクション',
-          '社会科学': '社会科学', '自助': '自己啓発', '书单分类': '図書の分類',
+          '社会科学': '社会科学', '自助': '自己啓発', '书单分类': '図書の分類', '出版年份': '出版年', '领域': '分野', '按出版年份筛选': '出版年で絞り込む',
           '回到顶部 ↑': 'トップへ戻る ↑', 'oo的主页，返回主页': 'oo のホーム、ホームへ戻る', '主导航': 'メインナビ',
           '书单正在加载……': 'リストを読み込み中…', '关闭': '閉じる'
         }
