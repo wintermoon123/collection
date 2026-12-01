@@ -138,11 +138,6 @@ p { margin: 0 0 16px; }
 /* ============ Hero ============ */
 .hero { padding: 64px 0 56px; }
 .hero h1 { margin-bottom: 0; }
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: .85rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--primary); margin-bottom: 18px;
-}
 /* 标题下的说明：同一行显示 */
 .hero-sub {
   color: var(--text-muted);

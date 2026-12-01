@@ -27,6 +27,18 @@
       --ok: #166534; --bad: #991B1B; --cur: #92400E;
       --radius: 14px;
       --wrap: 1120px;
+
+      /* ---- Journal / scrapbook palette ---- */
+      --paper: #FDFBF3;
+      --paper-rule: rgba(120, 108, 84, .10);
+      --kraft: #E3D1A7; --kraft-ink: #5B4322;
+      --tape-yellow: rgba(250, 214, 108, .62);
+      --tape-mint:   rgba(150, 214, 188, .58);
+      --tape-pink:   rgba(246, 176, 176, .55);
+      --tape-blue:   rgba(150, 196, 236, .55);
+      --sticky: #FFF4B8; --sticky-ink: #4A3B12;
+      --ink-red: #C1483E; --ink-blue: #3559A8; --ink-green: #2F7A5B;
+      --font-hand: "Kaiti SC", "STKaiti", "楷体", "KaiTi", "Segoe Print", "Bradley Hand", cursive;
     }
     [data-theme="dark"] {
       --bg: #0C1424;
@@ -46,6 +58,17 @@
       --tag-peach-bg: #7C2D12; --tag-peach-text: #FCE7D3;
       --tag-purple-bg: #5B21B6; --tag-purple-text: #EDE9FE;
       --ok: #86EFAC; --bad: #FCA5A5; --cur: #FCD34D;
+
+      /* ---- Journal / scrapbook palette (dark) ---- */
+      --paper: #16233A;
+      --paper-rule: rgba(155, 175, 210, .09);
+      --kraft: #4A4130; --kraft-ink: #F1E5C4;
+      --tape-yellow: rgba(250, 214, 108, .28);
+      --tape-mint:   rgba(150, 214, 188, .26);
+      --tape-pink:   rgba(246, 176, 176, .26);
+      --tape-blue:   rgba(150, 196, 236, .26);
+      --sticky: #4A4022; --sticky-ink: #F6EECB;
+      --ink-red: #F0A79E; --ink-blue: #9CC5F5; --ink-green: #86D8AE;
     }
 
     /* ============ Base ============ */
@@ -145,32 +168,38 @@
     /* ============ Hero ============ */
     .hero { padding: 72px 0 84px; }
     .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: .85rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
-      color: var(--primary); margin-bottom: 18px;
-    }
-    .eyebrow svg { width: 18px; height: 18px; }
+    .hero-copy { position: relative; }
     .hero-lead { font-size: clamp(1.1rem, 2.4vw, 1.3rem); color: var(--text-muted); max-width: 42ch; margin-bottom: 10px; }
     .hero-sub { color: var(--text-muted); max-width: 46ch; }
     .hl { position: relative; white-space: nowrap; }
     .hl::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 10px;
-      background: var(--tag-peach-bg); z-index: -1; border-radius: 4px;
+      content: ""; position: absolute; left: -2px; right: -2px; bottom: 3px; height: 12px;
+      background: var(--tag-peach-bg); z-index: -1;
+      border-radius: 6px 3px 7px 2px;
+      transform: rotate(-1.2deg);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M1 7 Q 12 3 25 6 T 50 5 T 75 6 T 99 4 L 99 10 Q 75 11 50 10 T 1 10 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M1 7 Q 12 3 25 6 T 50 5 T 75 6 T 99 4 L 99 10 Q 75 11 50 10 T 1 10 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
     }
     .hero-email { display: inline-flex; align-items: center; gap: 8px; margin: 16px 0 0; font-size: .98rem; font-weight: 700; color: var(--text-muted); }
     .hero-email svg { width: 17px; height: 17px; color: var(--primary); }
     .hero-email-text { color: var(--text); font-variant-numeric: tabular-nums; }
+    .hero-hand-note { font-family: var(--font-hand); color: var(--ink-red); font-size: .96em; white-space: nowrap; }
+    .hero-doodle-star { width: 46px; height: 46px; left: -34px; top: -6px; }
 
     .hero-art { position: relative; display: grid; justify-items: center; }
     .avatar-frame {
       position: relative; width: min(100%, 400px); aspect-ratio: 1;
       border-radius: 24px; background: var(--surface); border: 3px solid var(--text);
       box-shadow: 10px 10px 0 var(--primary);
-      overflow: hidden; display: grid; place-items: center;
+      display: grid; place-items: center;
     }
+    /* polaroid-style mat + slightly rotated sheet behind the photo */
+    .avatar-tape { top: -14px; left: 50%; transform: translateX(-50%) rotate(-3deg); min-width: 130px; }
+    .avatar-stamp { right: -30px; bottom: -22px; }
+    .photo-doodle-star { width: 54px; height: 54px; top: -18px; right: -18px; color: var(--ink-red); }
+    .photo-doodle-swirl { width: 62px; height: 62px; bottom: -24px; left: -22px; color: var(--ink-blue); }
     .avatar-frame::before {
-      content: ""; position: absolute; inset: 0;
+      content: ""; position: absolute; inset: 0; border-radius: 21px;
       background-image: radial-gradient(var(--border-soft) 1.4px, transparent 1.4px);
       background-size: 18px 18px; opacity: .7;
     }
@@ -192,12 +221,12 @@
     .card-preview {
       height: 168px; position: relative; overflow: hidden;
       border-bottom: 2px solid var(--border-soft);
-      display: grid; place-items: center; padding: 12px;
+      background: var(--surface-2);
     }
-    .preview-lia { background: var(--tag-blue-bg); }
-    .preview-corn { background: var(--tag-peach-bg); }
-    .preview-en { background: var(--tag-mint-bg); }
-    .preview-ko { background: var(--tag-purple-bg); }
+    .card-preview img {
+      display: block; width: 100%; height: 100%;
+      object-fit: cover; object-position: top center;
+    }
     .card-body { padding: 18px 20px; display: flex; flex-direction: column; flex: 1; }
     .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 11px; list-style: none; padding: 0; }
     .tag {
@@ -229,44 +258,6 @@
     .card-link:hover { background: var(--primary); color: var(--on-primary); }
     .card-link svg { width: 18px; height: 18px; }
 
-    /* ============ Mini previews (decorative) ============ */
-    .mock {
-      width: 100%; max-width: 300px; background: #fff;
-      border: 1.5px solid #D7DBE1; border-radius: 12px; padding: 12px 14px;
-      box-shadow: 0 8px 20px rgba(15,23,42,.12); color: #1F2937;
-    }
-    .mock-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .mock-pill { font-size: 9px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #DBEAFE; color: #1D4ED8; }
-    .mock-pill.green { background: #DCFCE7; color: #15803D; }
-    .mock-pill.amber { background: #FEF3C7; color: #B45309; }
-    .mock-pill.violet { background: #EDE9FE; color: #6D28D9; }
-    .mock-title { font-size: 11px; font-weight: 800; color: #1F2937; }
-    .mock-name { font-size: 10px; font-weight: 700; color: #1F2937; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .mock-sub { font-size: 8.5px; font-weight: 500; color: #9CA3AF; }
-    .mock-lia-item { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
-    .mock-lia-item:last-child { margin-bottom: 0; }
-    .mock-av { width: 24px; height: 24px; border-radius: 8px; background: #DBEAFE; flex: none; display: grid; place-items: center; }
-    .mock-av svg { width: 14px; height: 14px; color: #1D4ED8; }
-    .mock-av.green { background: #DCFCE7; } .mock-av.green svg { color: #15803D; }
-    .mock-av.amber { background: #FEF3C7; } .mock-av.amber svg { color: #B45309; }
-    .mock-lia-item > div { flex: 1; min-width: 0; line-height: 1.3; }
-    .mock-chip { font-size: 9px; font-weight: 800; padding: 3px 8px; border-radius: 6px; white-space: nowrap; background: #EFF6FF; color: #1D4ED8; }
-    .mock-chip.amber { background: #FFFBEB; color: #B45309; }
-    .mock-corn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .mock-card { border: 1px solid #EEF0F3; border-radius: 9px; padding: 8px 6px; text-align: center; }
-    .mock-card-art { height: 34px; display: grid; place-items: center; margin-bottom: 6px; }
-    .mock-card-art svg { width: 26px; height: 26px; }
-    .mock-card .mock-name { font-size: 9px; line-height: 1.3; }
-    .mock-card .mock-sub { font-size: 8px; }
-    .mock-progress { display: flex; gap: 4px; margin-bottom: 10px; }
-    .mock-progress span { height: 6px; border-radius: 4px; flex: 1; background: #E9ECF1; }
-    .mock-progress .on { background: #16A34A; } .mock-progress .now { background: #F59E0B; }
-    .mock-bubble { font-size: 10px; font-weight: 600; padding: 6px 10px; border-radius: 9px; margin-bottom: 7px; max-width: 86%; line-height: 1.35; }
-    .mock-bubble.left { background: #F1F3F6; margin-right: auto; border-bottom-left-radius: 3px; }
-    .mock-bubble.right { background: #DCFCE7; margin-left: auto; border-bottom-right-radius: 3px; }
-    .mock-feedback { font-size: 9.5px; font-weight: 800; color: #15803D; display: flex; align-items: center; gap: 5px; margin-top: 2px; }
-    .mock-feedback svg { width: 12px; height: 12px; }
-
     /* ============ Feynman questions ============ */
     #questions { padding: 64px 0 72px; }
     .q-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
@@ -284,13 +275,126 @@
     }
     .q-title { flex: 1; font-weight: 700; line-height: 1.45; padding-top: 3px; font-size: .97rem; }
 
+    /* Handwritten note tucked beside the question list */
+    .q-note {
+      margin: 26px 0 0; max-width: 340px; display: flex; align-items: center; gap: 14px;
+      transform: rotate(-1.5deg);
+    }
+    .q-note .sticky { font-size: .96rem; line-height: 1.5; }
+    .q-note-arrow { width: 56px; height: 46px; flex: none; color: var(--ink-red); }
+
     /* ============ Footer ============ */
     .site-footer { padding: 26px 0; color: var(--text-muted); font-size: .9rem; }
     .footer-inner { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
     .footer-inner a { color: var(--text-muted); text-decoration: none; font-weight: 600; }
     .footer-inner a:hover { color: var(--primary); }
+    .footer-sig { font-family: var(--font-hand); }
 
-    /* ============ Reveal ============ */
+    /* ============ Journal / Doodle visual layer ============ */
+    .doodle { position: absolute; pointer-events: none; line-height: 0; }
+    .doodle svg { width: 100%; height: 100%; overflow: visible; }
+    .ink-red { color: var(--ink-red); }
+    .ink-blue { color: var(--ink-blue); }
+    .ink-green { color: var(--ink-green); }
+
+    /* Washi tape — translucent strip with torn, uneven edges */
+    .tape {
+      position: absolute; z-index: 3; pointer-events: none;
+      height: 28px; min-width: 96px;
+      background-color: var(--tape-yellow);
+      background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.16) 0 2px, transparent 2px 7px);
+      clip-path: polygon(0 8%, 4% 0, 96% 5%, 100% 15%, 97% 90%, 93% 100%, 5% 95%, 1% 85%);
+      box-shadow: 0 1px 2px rgba(0,0,0,.07);
+    }
+    .tape-mint  { background-color: var(--tape-mint); }
+    .tape-pink  { background-color: var(--tape-pink); }
+    .tape-blue  { background-color: var(--tape-blue); }
+    .tape-yellow{ background-color: var(--tape-yellow); }
+    .tape::after {
+      content: ""; position: absolute; inset: 0;
+      background: repeating-linear-gradient(90deg, transparent 0 11px, rgba(255,255,255,.22) 11px 12px);
+      opacity: .7;
+    }
+
+    /* Hand-drawn underline sitting under a heading / word */
+    .scribble { display: inline-block; position: relative; }
+    .scribble > .scribble-line {
+      position: absolute; left: -2%; right: -2%; bottom: -.28em; width: 104%; height: .42em;
+      pointer-events: none;
+    }
+
+    /* Round ink stamp / washi seal */
+    .stamp {
+      position: absolute; z-index: 4; display: grid; place-items: center; text-align: center;
+      width: 92px; height: 92px; border-radius: 50%;
+      color: var(--ink-red); border: 2.5px solid currentColor;
+      font-family: var(--font-hand); font-weight: 700; line-height: 1.1;
+      transform: rotate(-12deg); opacity: .82;
+      box-shadow: inset 0 0 0 4px var(--bg), inset 0 0 0 5.5px currentColor;
+    }
+    .stamp small { display: block; font-size: .62rem; letter-spacing: .08em; }
+    .stamp .stamp-day { font-size: 1.35rem; }
+
+    /* Sticky note */
+    .sticky {
+      position: relative; font-family: var(--font-hand);
+      background: var(--sticky); color: var(--sticky-ink);
+      padding: 14px 16px; border-radius: 3px;
+      box-shadow: 2px 5px 14px rgba(0,0,0,.14);
+    }
+    .sticky::before {
+      content: ""; position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+      width: 62px; height: 22px; background-color: var(--tape-pink);
+      clip-path: polygon(0 8%, 5% 0, 95% 4%, 100% 16%, 96% 92%, 92% 100%, 6% 95%, 2% 84%);
+    }
+
+
+    /* Small tape tab on cards */
+    .card { position: relative; }
+    .card .tape { top: -13px; left: 24px; transform: rotate(-4deg); min-width: 78px; height: 24px; }
+
+    /* Question number as a journal sticker */
+    .q-num { position: relative; }
+    .q-num::after {
+      content: ""; position: absolute; inset: -3px; border-radius: 11px;
+      border: 1.5px dashed currentColor; opacity: .35; pointer-events: none;
+    }
+
+    /* Hand-drawn divider between sections */
+    .doodle-divider { display: block; width: min(240px, 60%); height: 22px; margin: 0 auto 18px; color: var(--ink-blue); }
+    .doodle-divider svg { width: 100%; height: 100%; }
+    .doodle-divider.pink { color: var(--ink-red); }
+
+    /* Notebook page: faint ruled lines + margin rule behind the notes */
+    #questions {
+      position: relative;
+      background-color: var(--paper);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0, transparent 35px,
+        var(--paper-rule) 35px, var(--paper-rule) 36px
+      );
+      background-position: 0 24px;
+    }
+    #questions > .wrap { position: relative; }
+    #questions > .wrap::before {
+      content: ""; position: absolute; top: 0; bottom: 0; left: 9px;
+      width: 2px; pointer-events: none;
+      background: color-mix(in srgb, var(--ink-red) 30%, transparent);
+      opacity: .55;
+    }
+
+    /* Tiny hand-drawn mark beside each question, like a bullet-journal list */
+    .q-title { position: relative; padding-left: 22px; }
+    .q-title::before {
+      content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 14px;
+      background-color: var(--ink-green);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13l5 5L20 6'/%3E%3C/svg%3E") center/contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13l5 5L20 6'/%3E%3C/svg%3E") center/contain no-repeat;
+      opacity: .75;
+    }
+
+    /* Reveal */
     .reveal { opacity: 0; transform: translateY(16px); transition: opacity .45s ease, transform .45s ease; }
     .reveal.in { opacity: 1; transform: none; }
 
@@ -310,10 +414,17 @@
       .hero-grid { grid-template-columns: 1fr; }
       .hero-art { order: -1; }
       .avatar-frame { width: min(78%, 320px); box-shadow: 7px 7px 0 var(--primary); }
+      .avatar-stamp { right: -6px; bottom: -14px; width: 74px; height: 74px; }
+      .photo-doodle-star { right: -4px; width: 42px; height: 42px; }
+      .photo-doodle-swirl { left: -6px; width: 46px; height: 46px; }
+      .hero-doodle-star { left: -8px; top: -22px; width: 38px; height: 38px; }
+      .hero-hand-note { display: inline-block; }
       .cards { grid-template-columns: 1fr; }
       .q-list { grid-template-columns: 1fr; }
+      .q-title { padding-left: 20px; }
+      #questions > .wrap::before { left: 2px; }
       section { padding: 64px 0; }
-      #questions { padding: 48px 0 56px; }
+      #questions { padding: 48px 0 56px; background-position: 0 18px; }
     }
   </style>
 </head>
@@ -332,7 +443,7 @@
         <a href="#works">作品</a>
         <a href="#questions">10 问</a>
         <a href="./post/index.html" title="post">post</a>
-        <a href="./推荐书单/index.html" title="推荐书单">书单</a>
+        <a href="./推荐书单/index.html" title="阅读">阅读</a>
       </nav>
       <div class="header-tools">
         <div class="lang-wrap">
@@ -361,15 +472,20 @@
     <section id="top" class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
+          <span class="doodle ink-red hero-doodle-star" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6l4.7 15.3L52 26l-15.3 4.7L32 46l-4.7-15.3L12 26l15.3-4.7z"/><path d="M52 44l1.6 4.4L58 50l-4.4 1.6L52 56l-1.6-4.4L46 50l4.4-1.6z"/></svg></span>
           <h1 id="hero-title">你好，我是 <span class="hl">oo</span>。</h1>
-          <p class="hero-lead">社会学背景的斜杠青年</p>
+          <p class="hero-lead">社会学背景的斜杠青年 <span class="hero-hand-note">— 边走边记 ✎</span></p>
           <p class="hero-sub">网站展示我的AI作品、费曼问题、推荐书单<br>持续更新中...</p>
           <p class="hero-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="hero-email-text">671066720@qq.com</span></p>
         </div>
         <div class="hero-art">
+          <span class="doodle photo-doodle-star" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6l4.7 15.3L52 26l-15.3 4.7L32 46l-4.7-15.3L12 26l15.3-4.7z"/></svg></span>
+          <span class="doodle photo-doodle-swirl" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 40c8-14 22-20 34-14 9 4 8 16-1 17-7 1-11-7-5-11 6-4 15 0 18 9"/></svg></span>
           <div class="avatar-frame">
+            <span class="tape tape-yellow avatar-tape" aria-hidden="true"></span>
             <img src="./assets/avatar.jpeg" alt="oo 的头像：一只穿绿色和服、手捧花束的白色小狐狸插画" width="1080" height="1080">
           </div>
+          <div class="stamp avatar-stamp" aria-hidden="true"><span><small>HELLO</small><span class="stamp-day">oo</span><small>2026 ✦</small></span></div>
         </div>
       </div>
     </section>
@@ -377,21 +493,17 @@
     <!-- WORKS -->
     <section id="works" aria-labelledby="works-title">
       <div class="wrap">
+        <span class="doodle-divider" aria-hidden="true"><svg viewBox="0 0 240 22" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 13c14-9 26 7 40 0s26 7 40 0 26 7 40 0 26 7 40 0 24 6 34-1"/></svg></span>
         <header class="section-head reveal">
-          <p class="eyebrow">01 / 作品</p>
-          <h2 id="works-title">我的 AI 作品</h2>
+          <h2 id="works-title"><span class="scribble">AI作品<span class="doodle scribble-line ink-blue" aria-hidden="true"><svg viewBox="0 0 240 16" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 9 Q 40 3 80 8 T 160 7 T 237 6"/></svg></span></span></h2>
         </header>
 
         <div class="cards">
           <!-- Card 1 -->
           <article class="card reveal">
-            <div class="card-preview preview-lia" aria-hidden="true">
-              <div class="mock">
-                <div class="mock-top"><span class="mock-title">近期活动</span><span class="mock-pill">查看全部 →</span></div>
-                <div class="mock-lia-item"><span class="mock-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v13H4zM4 10h16M8 3v4M16 3v4"/></svg></span><div><div class="mock-name">春日邻里市集</div><div class="mock-sub">周六 14:00 · 中庭</div></div><span class="mock-chip">报名</span></div>
-                <div class="mock-lia-item"><span class="mock-av green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5 5.5.8-4 4 1 5.5L12 15.8 7 18.3l1-5.5-4-4 5.5-.8z"/></svg></span><div><div class="mock-name">手作体验课</div><div class="mock-sub">周日 10:00 · 活动室</div></div><span class="mock-chip">进行中</span></div>
-                <div class="mock-lia-item"><span class="mock-av amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2-5.3M4 4v4h4"/></svg></span><div><div class="mock-name">旧物交换角</div><div class="mock-sub">上周 · 已结束</div></div><span class="mock-chip amber">回顾</span></div>
-              </div>
+            <span class="tape tape-pink" aria-hidden="true"></span>
+            <div class="card-preview preview-lia">
+              <img src="./assets/previews/lia.jpg" alt="LIA 社区运营平台真实界面截图" loading="lazy">
             </div>
             <div class="card-body">
               <ul class="tags" aria-label="作品分类">
@@ -411,15 +523,9 @@
 
           <!-- Card 2 -->
           <article class="card reveal">
-            <div class="card-preview preview-corn" aria-hidden="true">
-              <div class="mock">
-                <div class="mock-top"><span class="mock-title">我的卡牌册</span><span class="mock-pill amber">12 / 30</span></div>
-                <div class="mock-corn-grid">
-                  <div class="mock-card"><div class="mock-card-art" style="background:#FEF3C7"><svg viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 3 3 6 3 9a3 3 0 0 1-6 0c0-3 1-6 3-9z"/><path d="M12 21v-5M9 7l-3-2M15 7l3-2"/></svg></div><div class="mock-name">甜玉米</div><div class="mock-sub">已收集 ×4</div></div>
-                  <div class="mock-card"><div class="mock-card-art" style="background:#DCFCE7"><svg viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c0-6 4-11 12-12"/><path d="M16 8c2-2 4-2 5-2 0 4-2 7-6 8"/><path d="M4 20c3-1 6-3 8-6"/></svg></div><div class="mock-name">绿叶菜</div><div class="mock-sub">已收集 ×2</div></div>
-                  <div class="mock-card"><div class="mock-card-art" style="background:#DBEAFE"><svg viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><div class="mock-name">每日一题</div><div class="mock-sub">+10 积分</div></div>
-                </div>
-              </div>
+            <span class="tape tape-mint" aria-hidden="true"></span>
+            <div class="card-preview preview-corn">
+              <img src="./assets/previews/corn.jpg" alt="百变玉米真实界面截图" loading="lazy">
             </div>
             <div class="card-body">
               <ul class="tags" aria-label="作品分类">
@@ -439,14 +545,8 @@
 
           <!-- Card 3：暂时隐藏，去掉 hidden 即可恢复 -->
           <article class="card reveal" hidden>
-            <div class="card-preview preview-en" aria-hidden="true">
-              <div class="mock">
-                <div class="mock-top"><span class="mock-title">咖啡店点单</span><span class="mock-pill green">情境 3/10</span></div>
-                <div class="mock-progress"><span class="on"></span><span class="on"></span><span class="now"></span><span></span><span></span></div>
-                <div class="mock-bubble left">Can I have a coffee, please?</div>
-                <div class="mock-bubble right">Sure, what size would you like?</div>
-                <div class="mock-feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>答对 · 进度 60%</div>
-              </div>
+            <div class="card-preview preview-en">
+              <img src="./assets/previews/en.jpg" alt="英语情境闯关真实界面截图" loading="lazy">
             </div>
             <div class="card-body">
               <ul class="tags" aria-label="作品分类">
@@ -465,14 +565,8 @@
 
           <!-- Card 4：暂时隐藏，去掉 hidden 即可恢复 -->
           <article class="card reveal" hidden>
-            <div class="card-preview preview-ko" aria-hidden="true">
-              <div class="mock">
-                <div class="mock-top"><span class="mock-title">카페 주문하기</span><span class="mock-pill violet">상황 3/10</span></div>
-                <div class="mock-progress"><span class="on"></span><span class="on"></span><span class="now"></span><span></span><span></span></div>
-                <div class="mock-bubble left">커피 한 잔 주세요.</div>
-                <div class="mock-bubble right">사이즈는 어떻게 하시겠어요?</div>
-                <div class="mock-feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>정답 · 진행 60%</div>
-              </div>
+            <div class="card-preview preview-ko">
+              <img src="./assets/previews/ko.jpg" alt="韩语情境闯关真实界面截图" loading="lazy">
             </div>
             <div class="card-body">
               <ul class="tags" aria-label="作品分类">
@@ -495,9 +589,9 @@
     <!-- QUESTIONS -->
     <section id="questions" aria-labelledby="questions-title">
       <div class="wrap">
+        <span class="doodle-divider pink" aria-hidden="true"><svg viewBox="0 0 240 22" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 9c14 9 26-7 40 0s26-7 40 0 26-7 40 0 26-7 40 0 24-6 34 1"/></svg></span>
         <header class="section-head reveal">
-          <p class="eyebrow">02 / 10 问</p>
-          <h2 id="questions-title">我的费曼 10 问</h2>
+          <h2 id="questions-title"><span class="scribble">我的费曼 10 问<span class="doodle scribble-line ink-red" aria-hidden="true"><svg viewBox="0 0 260 16" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 10 Q 50 4 95 9 T 185 8 T 257 7"/></svg></span></span></h2>
         </header>
 
         <div class="q-list reveal">
@@ -532,6 +626,11 @@
             <div class="q-head"><span class="q-num tag-blue">10</span><span class="q-title">如何看待神秘学的影响？</span></div>
           </div>
         </div>
+
+        <div class="q-note reveal">
+          <span class="doodle q-note-arrow" aria-hidden="true"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10c14-4 34 0 46 12"/><path d="M42 16l9 7-9 6"/></svg></span>
+          <div class="sticky">未完待续…<br>答案都在路上 ✎</div>
+        </div>
       </div>
     </section>
   </main>
@@ -539,6 +638,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span><a href="#top">回到顶部 ↑</a></span>
+      <span class="footer-sig" aria-hidden="true">made with <span class="ink-red">♥</span> &amp; 手帐 — oo</span>
     </div>
   </footer>
 
@@ -575,7 +675,7 @@
           '社会学背景的斜杠青年': '社會學背景的斜槓青年',
           '网站展示我的AI作品、费曼问题、推荐书单': '網站展示我的AI作品、費曼問題、推薦書單',
           '持续更新中...': '持續更新中...',
-          '01 / 作品': '01 / 作品', '我的 AI 作品': '我的 AI 作品',
+          'AI作品': 'AI作品',
           '社区运营': '社區營運', 'LIA 社区运营平台': 'LIA 社區營運平台',
           '面向住客的社区活动平台：活动浏览、报名与回顾一站式呈现，让社区运营更有序、居民参与更方便。': '面向住客的社區活動平台：活動瀏覽、報名與回顧一站式呈現，讓社區營運更有秩序、居民參與更方便。',
           '获 ABC 美好社会咨询社 AI 向善实战营最佳作品、最佳个人': '獲 ABC 美好社會諮詢社 AI 向善實戰營最佳作品、最佳個人',
@@ -594,8 +694,12 @@
           '查看百变玉米（在新窗口打开）': '查看百變玉米（在新視窗開啟）',
           '查看英语情境闯关（在新窗口打开）': '查看英語情境闖關（在新視窗開啟）',
           '查看韩语情境闯关（在新窗口打开）': '查看韓語情境闖關（在新視窗開啟）',
+          'LIA 社区运营平台真实界面截图': 'LIA 社區營運平台真實介面截圖',
+          '百变玉米真实界面截图': '百變玉米真實介面截圖',
+          '英语情境闯关真实界面截图': '英語情境闖關真實介面截圖',
+          '韩语情境闯关真实界面截图': '韓語情境闖關真實介面截圖',
           'oo 的头像：一只穿绿色和服、手捧花束的白色小狐狸插画': 'oo 的頭像：一隻穿綠色和服、手捧花束的白色小狐狸插畫',
-          '10 问': '10 問', '书单': '書單', '推荐书单': '推薦書單', '02 / 10 问': '02 / 10 問', '我的费曼 10 问': '我的費曼 10 問',
+          '10 问': '10 問', '书单': '書單', '阅读': '閱讀', '推荐书单': '推薦書單', '我的费曼 10 问': '我的費曼 10 問',
           '如何搭建可长期使用的 Life OS？': '如何搭建可長期使用的 Life OS？',
           '如何更好地进行复盘？': '如何更好地進行復盤？',
           '如何搭建可长期运营的第三空间？': '如何搭建可長期營運的第三空間？',
@@ -612,7 +716,7 @@
           '社会学背景的斜杠青年': 'A slash career rooted in sociology',
           '网站展示我的AI作品、费曼问题、推荐书单': 'This site shows my AI projects, Feynman questions, and reading list',
           '持续更新中...': 'Continuously updated...',
-          '01 / 作品': '01 / Works', '我的 AI 作品': 'My AI Works',
+          'AI作品': 'AI Works',
           '社区运营': 'Community Ops', 'LIA 社区运营平台': 'LIA Community Platform',
           '面向住客的社区活动平台：活动浏览、报名与回顾一站式呈现，让社区运营更有序、居民参与更方便。': 'A community activity platform for residents: browse, sign up for and review events in one place, so operations stay organized and participation stays easy.',
           '获 ABC 美好社会咨询社 AI 向善实战营最佳作品、最佳个人': 'Best Project and Best Individual at the ABC AI for Good Bootcamp',
@@ -631,8 +735,12 @@
           '查看百变玉米（在新窗口打开）': 'View Magic Corn (opens in a new window)',
           '查看英语情境闯关（在新窗口打开）': 'View English Scenario Challenge (opens in a new window)',
           '查看韩语情境闯关（在新窗口打开）': 'View Korean Scenario Challenge (opens in a new window)',
+          'LIA 社区运营平台真实界面截图': 'Screenshot of the LIA community platform',
+          '百变玉米真实界面截图': 'Screenshot of the Magic Corn app',
+          '英语情境闯关真实界面截图': 'Screenshot of the English scenario game',
+          '韩语情境闯关真实界面截图': 'Screenshot of the Korean scenario game',
           'oo 的头像：一只穿绿色和服、手捧花束的白色小狐狸插画': 'Avatar of oo: an illustration of a white fox in a green kimono holding a bouquet',
-          '10 问': '10 Questions', '书单': 'Booklist', '推荐书单': 'Recommended reading list', '02 / 10 问': '02 / 10 Questions', '我的费曼 10 问': 'My Feynman 10 Questions',
+          '10 问': '10 Questions', '书单': 'Booklist', '阅读': 'Reading', '推荐书单': 'Recommended reading list', '我的费曼 10 问': 'My Feynman 10 Questions',
           '如何搭建可长期使用的 Life OS？': 'How to build a Life OS that lasts?',
           '如何更好地进行复盘？': 'How to review and reflect better?',
           '如何搭建可长期运营的第三空间？': 'How to build a third space that runs for the long term?',
@@ -649,7 +757,7 @@
           '社会学背景的斜杠青年': '사회학 배경을 가진 슬래셔',
           '网站展示我的AI作品、费曼问题、推荐书单': '이 사이트는 제 AI 작품, 파인만 질문, 추천 도서를 보여줍니다',
           '持续更新中...': '계속 업데이트 중...',
-          '01 / 作品': '01 / 작품', '我的 AI 作品': '나의 AI 작품',
+          'AI作品': 'AI 작품',
           '社区运营': '커뮤니티 운영', 'LIA 社区运营平台': 'LIA 커뮤니티 플랫폼',
           '面向住客的社区活动平台：活动浏览、报名与回顾一站式呈现，让社区运营更有序、居民参与更方便。': '입주민을 위한 커뮤니티 활동 플랫폼입니다. 활동 조회·신청·후기를 한곳에서 제공해 운영은 더 질서 있게, 참여는 더 쉽게 만듭니다.',
           '获 ABC 美好社会咨询社 AI 向善实战营最佳作品、最佳个人': 'ABC 美好社会咨询社 AI 선의 실전 캠프 최우수 작품·최우수 개인 수상',
@@ -668,8 +776,12 @@
           '查看百变玉米（在新窗口打开）': '변신 옥수수 보기(새 창에서 열림)',
           '查看英语情境闯关（在新窗口打开）': '영어 상황 챌린지 보기(새 창에서 열림)',
           '查看韩语情境闯关（在新窗口打开）': '한국어 상황 챌린지 보기(새 창에서 열림)',
+          'LIA 社区运营平台真实界面截图': 'LIA 커뮤니티 플랫폼 실제 화면',
+          '百变玉米真实界面截图': '백변옥수수 앱 실제 화면',
+          '英语情境闯关真实界面截图': '영어 상황 게임 실제 화면',
+          '韩语情境闯关真实界面截图': '한국어 상황 게임 실제 화면',
           'oo 的头像：一只穿绿色和服、手捧花束的白色小狐狸插画': 'oo의 아바타: 초록 기모노를 입고 꽃다발을 든 흰 여우 일러스트',
-          '10 问': '10 질문', '书单': '책 목록', '推荐书单': '추천 도서 목록', '02 / 10 问': '02 / 10 질문', '我的费曼 10 问': '나의 파인만 10 질문',
+          '10 问': '10 질문', '书单': '책 목록', '阅读': '읽기', '推荐书单': '추천 도서 목록', '我的费曼 10 问': '나의 파인만 10 질문',
           '如何搭建可长期使用的 Life OS？': '오래 쓸 수 있는 Life OS는 어떻게 만드는가?',
           '如何更好地进行复盘？': '회고를 더 잘하는 방법은?',
           '如何搭建可长期运营的第三空间？': '오래 운영할 수 있는 제3의 공간은 어떻게 만드는가?',
@@ -686,7 +798,7 @@
           '社会学背景的斜杠青年': '社会学背景を持つスラッシュワーカー',
           '网站展示我的AI作品、费曼问题、推荐书单': 'このサイトでは AI 作品、ファインマン質問、推薦書を紹介しています',
           '持续更新中...': '継続的に更新中...',
-          '01 / 作品': '01 / 作品', '我的 AI 作品': '私の AI 作品',
+          'AI作品': 'AI 作品',
           '社区运营': 'コミュニティ運営', 'LIA 社区运营平台': 'LIA コミュニティプラットフォーム',
           '面向住客的社区活动平台：活动浏览、报名与回顾一站式呈现，让社区运营更有序、居民参与更方便。': '住民向けのコミュニティ活動プラットフォームです。活動の閲覧・申し込み・振り返りを一か所にまとめ、運営を整え、参加をもっと手軽にします。',
           '获 ABC 美好社会咨询社 AI 向善实战营最佳作品、最佳个人': 'ABC 美好社会咨询社 AI 向善実践キャンプで最優秀作品・最優秀個人を受賞',
@@ -705,8 +817,12 @@
           '查看百变玉米（在新窗口打开）': 'マジックコーンを見る（新しいウィンドウで開く）',
           '查看英语情境闯关（在新窗口打开）': '英語シチュエーション攻略を見る（新しいウィンドウで開く）',
           '查看韩语情境闯关（在新窗口打开）': '韓国語シチュエーション攻略を見る（新しいウィンドウで開く）',
+          'LIA 社区运营平台真实界面截图': 'LIA コミュニティプラットフォームの画面',
+          '百变玉米真实界面截图': '百変コーンアプリの画面',
+          '英语情境闯关真实界面截图': '英語シナリオゲームの画面',
+          '韩语情境闯关真实界面截图': '韓国語シナリオゲームの画面',
           'oo 的头像：一只穿绿色和服、手捧花束的白色小狐狸插画': 'oo のアバター：緑の着物を着て花束を持つ白いキツネのイラスト',
-          '10 问': '10 の問い', '书单': 'ブックリスト', '推荐书单': '推薦図書リスト', '02 / 10 问': '02 / 10 の問い', '我的费曼 10 问': '私のファインマン 10 問',
+          '10 问': '10 の問い', '书单': 'ブックリスト', '阅读': '読書', '推荐书单': '推薦図書リスト', '我的费曼 10 问': '私のファインマン 10 問',
           '如何搭建可长期使用的 Life OS？': '長く使える Life OS はどう作るか？',
           '如何更好地进行复盘？': '振り返りをうまく行うには？',
           '如何搭建可长期运营的第三空间？': '長く運営できる第三の場所はどう作るか？',
