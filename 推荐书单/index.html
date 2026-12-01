@@ -209,29 +209,48 @@
     .quote-open-btn:hover { background: var(--note-bg-2); }
 
     /* ============ 摘录弹窗（原生 dialog，独立窗口全量展示） ============ */
+    /* 不依赖 UA 对 dialog 的默认定位/高度计算（iOS Safari、X5 内核解析不一致，
+       会导致弹窗撑出视口、顶部关闭按钮被推到屏幕外），自己接管布局 */
     .quote-modal {
+      display: none;
+      position: fixed; inset: 0; margin: auto;
       width: min(720px, calc(100% - 32px)); max-width: none;
+      height: auto;
+      max-height: calc(100vh - 32px);
+      max-height: min(calc(100dvh - 32px), 780px);
       padding: 0; border: 1px solid var(--border-soft); border-radius: 14px;
       background: var(--surface); color: var(--text);
       box-shadow: 0 24px 64px rgba(0,0,0,.28);
+      overflow: hidden;
+      z-index: 9999;
     }
+    .quote-modal[open] { display: flex; flex-direction: column; }
     .quote-modal::backdrop { background: rgba(9,14,26,.58); backdrop-filter: blur(3px); }
     .quote-modal-head {
+      flex: 0 0 auto;
       display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
       padding: 22px 26px 18px; border-bottom: 1px solid var(--border-soft);
+      background: var(--surface); border-radius: 14px 14px 0 0;
     }
-    .quote-modal-head h3 { margin: 0; font-size: 1.15rem; font-weight: 800; }
+    .quote-modal-head > div { min-width: 0; }
+    .quote-modal-head h3 {
+      margin: 0; font-size: 1.15rem; font-weight: 800;
+      overflow-wrap: anywhere;
+    }
     .quote-modal-head p { margin: 6px 0 0; font-size: .78rem; color: var(--text-muted); font-weight: 600; }
     .quote-modal-close {
       flex: none; width: 34px; height: 34px; cursor: pointer; font-family: inherit;
       border: 1px solid var(--border-soft); border-radius: 8px;
       background: var(--surface-2); color: var(--text);
       font-size: 1.3rem; line-height: 1;
+      touch-action: manipulation;
     }
     .quote-modal-close:hover { border-color: var(--primary); color: var(--primary); }
     .quote-modal-body {
-      padding: 22px 26px 26px; max-height: calc(82vh - 110px);
+      flex: 1 1 auto; min-height: 0;
+      padding: 22px 26px 26px;
       overflow-y: auto; overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
     }
     .quote-modal :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
     .quote-modal .quote-modal-body:focus,
@@ -247,9 +266,15 @@
     .modal-quote:last-child { margin-bottom: 0; }
     html[lang="ja"] .modal-quote { font-size: .92rem; }
     @media (max-width: 680px) {
-      .quote-modal { width: calc(100% - 24px); }
-      .quote-modal-head { padding: 18px 18px 14px; }
-      .quote-modal-body { padding: 16px 18px 20px; max-height: calc(88vh - 96px); }
+      .quote-modal {
+        width: calc(100% - 16px);
+        max-height: calc(100vh - 16px);
+        max-height: calc(100dvh - 16px);
+      }
+      .quote-modal-head { padding: 14px 16px 12px; gap: 12px; border-radius: 12px 12px 0 0; }
+      .quote-modal-head h3 { font-size: 1.05rem; }
+      .quote-modal-close { width: 40px; height: 40px; font-size: 1.45rem; }
+      .quote-modal-body { padding: 14px 16px 18px; }
     }
 
     /* ============ Book quote cards（按书聚合的摘录卡，全文平铺） ============ */
