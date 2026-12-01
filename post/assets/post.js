@@ -29,7 +29,7 @@
   /* 与全站一致：只翻译界面文案，正文保持原文 */
   var TEXT = {
     'zh-Hant': {
-      'oo的主页': 'oo 的首頁', '作品': '作品', '10 问': '10 問', '书单': '書單', '阅读': '閱讀', 'post': 'post',
+      'oo的主页': 'oo 的首頁', '作品': '作品', '问题': '問題', '书单': '書單', '阅读': '閱讀', 'post': 'post',
       '跳到主要内容': '跳到主要內容', 'oo的主页，返回主页': 'oo 的首頁，返回首頁', '主导航': '主要導覽',
       '把读过、想过、写过的东西放在这里——知识笔记、长文与问答，持续更新。': '把讀過、想過、寫過的東西放在這裡——知識筆記、長文與問答，持續更新。',
       '栏目导航': '欄目導航', '正在整理': '正在整理',
@@ -37,7 +37,7 @@
       '阅读全文': '閱讀全文', '篇内容': '篇內容', '返回 post': '返回 post', '返回顶部': '返回頂部'
     },
     'en': {
-      'oo的主页': "oo's home", '作品': 'Works', '10 问': '10 Questions', '书单': 'Reading list', '阅读': 'Reading', 'post': 'post',
+      'oo的主页': "oo's home", '作品': 'Works', '问题': 'Questions', '书单': 'Reading list', '阅读': 'Reading', 'post': 'post',
       '跳到主要内容': 'Skip to main content', 'oo的主页，返回主页': "oo's home, back to home", '主导航': 'Main navigation',
       '把读过、想过、写过的东西放在这里——知识笔记、长文与问答，持续更新。': 'Notes on what I read, think about and write — knowledge notes, long-form pieces and Q&A, continuously updated.',
       '栏目导航': 'Sections', '正在整理': 'Coming soon',
@@ -45,7 +45,7 @@
       '阅读全文': 'Read more', '篇内容': 'pieces', '返回 post': 'Back to post', '返回顶部': 'Back to top'
     },
     'ko': {
-      'oo的主页': 'oo의 홈', '作品': '작품', '10 问': '10가지 질문', '书单': '추천 도서', '阅读': '읽기', 'post': 'post',
+      'oo的主页': 'oo의 홈', '作品': '작품', '问题': '질문', '书单': '추천 도서', '阅读': '읽기', 'post': 'post',
       '跳到主要内容': '본문으로 건너뛰기', 'oo的主页，返回主页': 'oo의 홈, 홈으로 돌아가기', '主导航': '주 메뉴',
       '把读过、想过、写过的东西放在这里——知识笔记、长文与问答，持续更新。': '읽고 생각하고 쓴 것을 모아 둔 곳 — 지식 노트, 장문의 글, Q&A, 계속 업데이트됩니다.',
       '栏目导航': '섹션', '正在整理': '정리 중',
@@ -53,7 +53,7 @@
       '阅读全文': '더 읽기', '篇内容': '개 콘텐츠', '返回 post': 'post로 돌아가기', '返回顶部': '맨 위로'
     },
     'ja': {
-      'oo的主页': 'oo のホーム', '作品': '作品', '10 问': '10 の問い', '书单': '推薦図書', '阅读': '読書', 'post': 'post',
+      'oo的主页': 'oo のホーム', '作品': '作品', '问题': '問い', '书单': '推薦図書', '阅读': '読書', 'post': 'post',
       '跳到主要内容': 'メインコンテンツへスキップ', 'oo的主页，返回主页': 'oo のホーム、ホームへ戻る', '主导航': 'メインナビ',
       '把读过、想过、写过的东西放在这里——知识笔记、长文与问答，持续更新。': '読んだこと、考えたこと、書いたことをここに — 知識ノート、長文、Q&A、継続更新中。',
       '栏目导航': 'セクション', '正在整理': '整理中',
@@ -66,6 +66,7 @@
   var attrTargets = [];
   document.querySelectorAll('body *').forEach(function (el) {
     if (el.id === 'themeToggle' || el.id === 'langBtn') return;
+    if (el.closest('.nav-menu')) return;
     Array.prototype.forEach.call(el.childNodes, function (n) {
       if (n.nodeType === 3 && n.nodeValue.trim()) textNodes.push({ node: n, orig: n.nodeValue, key: n.nodeValue.trim() });
     });

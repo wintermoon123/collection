@@ -115,6 +115,37 @@
       padding: 10px 14px; border-radius: 8px; min-height: 44px; display: inline-flex; align-items: center;
     }
     .site-nav a:hover { background: var(--surface-2); color: var(--text); }
+    /* ============ 作品下拉栏目 ============ */
+    .nav-has-menu { position: relative; display: inline-flex; align-items: center; }
+    .nav-caret {
+      display: inline-grid; place-items: center; flex: none;
+      width: 26px; height: 44px; margin-left: -6px; padding: 0;
+      border: 0; border-radius: 8px; background: none; color: var(--text-muted); cursor: pointer;
+    }
+    .nav-caret:hover { background: var(--surface-2); color: var(--text); }
+    .nav-caret svg { width: 12px; height: 12px; opacity: .7; transition: transform .18s ease; }
+    .nav-has-menu.open .nav-caret svg { transform: rotate(180deg); }
+    .nav-menu {
+      position: absolute; top: calc(100% + 8px); left: 0; z-index: 60;
+      display: none; width: max-content; min-width: 460px;
+      grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+      margin: 0; padding: 14px;
+      background: var(--surface); border: 2px solid var(--border); border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    .nav-menu::before { content: ""; position: absolute; top: -10px; left: 0; right: 0; height: 10px; }
+    .nav-has-menu.open .nav-menu { display: grid; }
+    .nav-menu-group { min-width: 0; }
+    .nav-menu-title {
+      margin: 0 0 6px; padding: 0 10px 6px;
+      font-size: .76rem; font-weight: 800; letter-spacing: .06em;
+      color: var(--text-muted); border-bottom: 1px solid var(--border-soft);
+    }
+    .site-nav .nav-menu a {
+      display: block; min-height: 0; padding: 8px 10px; border-radius: 8px;
+      color: var(--text-muted); font-size: .9rem; font-weight: 600; white-space: nowrap;
+    }
+    .site-nav .nav-menu a:hover, .site-nav .nav-menu a:focus-visible { background: var(--surface-2); color: var(--text); }
     .site-nav a[aria-current="page"] { color: var(--primary); background: var(--tag-blue-bg); }
     .icon-btn {
       width: 44px; height: 44px; display: grid; place-items: center;
@@ -483,7 +514,8 @@
       .wrap { width: min(var(--wrap), calc(100% - 32px)); }
       .header-inner { flex-wrap: wrap; gap: 8px 12px; padding: 10px 0; min-height: 0; }
       .header-tools { margin-left: auto; }
-      .site-nav { order: 3; width: 100%; margin-left: 0; gap: 2px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .site-nav { order: 3; width: 100%; margin-left: 0; gap: 2px; overflow: visible; flex-wrap: wrap; }
+      .nav-menu { min-width: 0; width: min(340px, calc(100vw - 32px)); grid-template-columns: 1fr; gap: 10px; max-height: 60vh; overflow-y: auto; }
       .site-nav a { padding: 8px 10px; font-size: .9rem; white-space: nowrap; }
       .books { grid-template-columns: repeat(2, 1fr); gap: 14px 12px; }
       #wantGrid { grid-template-columns: 1fr; }
@@ -525,8 +557,31 @@
         <span>oo的主页</span>
       </a>
       <nav class="site-nav" aria-label="主导航">
-        <a href="../index.html#works">作品</a>
-        <a href="../index.html#questions">10 问</a>
+        <div class="nav-has-menu">
+          <a href="../index.html#works">作品</a>
+          <button class="nav-caret" type="button" aria-label="展开作品栏目" aria-expanded="false" aria-controls="worksMenu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-menu" id="worksMenu" aria-label="作品栏目">
+            <div class="nav-menu-group">
+              <p class="nav-menu-title">应用</p>
+              <a href="https://lia-community-ops-d8d0uj220d6c66-1499054183.tcloudbaseapp.com/resident/activities.html" target="_blank" rel="noopener noreferrer">活动管理</a>
+              <a href="https://wintermoon123.github.io/findQ/" target="_blank" rel="noopener noreferrer">找问卷</a>
+            </div>
+            <div class="nav-menu-group">
+              <p class="nav-menu-title">测试</p>
+              <a href="https://wintermoon123.github.io/readmbti/" target="_blank" rel="noopener noreferrer">当阅读遇到 MBTI</a>
+              <a href="https://wintermoon123.github.io/mingchao/" target="_blank" rel="noopener noreferrer">重生之明朝官场</a>
+              <a href="https://wintermoon123.github.io/constitution/" target="_blank" rel="noopener noreferrer">解锁你的中医体质</a>
+            </div>
+            <div class="nav-menu-group">
+              <p class="nav-menu-title">游戏</p>
+              <a href="https://wintermoon123.github.io/baibianyumi" target="_blank" rel="noopener noreferrer">百变玉米</a>
+              <a href="https://wintermoon123.github.io/tea/" target="_blank" rel="noopener noreferrer">东方茶韵</a>
+            </div>
+          </div>
+        </div>
+        <a href="../index.html#questions">问题</a>
         <a href="../post/index.html">post</a>
         <a href="./index.html" aria-current="page">阅读</a>
       </nav>
@@ -632,6 +687,7 @@
   </dialog>
 
   <!-- 想读数据：由「推荐书单/want-to-read.js」提供，新增一条即加一张卡 -->
+  <script src="../assets/nav.js"></script>
   <script src="./want-to-read.js"></script>
   <!-- 读过数据：由「推荐书单/read-books.js」提供 -->
   <script src="./read-books.js"></script>
@@ -705,7 +761,7 @@
 
       var TEXT = {
         'zh-Hant': {
-          'oo的主页': 'oo 的首頁', '作品': '作品', '10 问': '10 問', '书单': '書單',
+          'oo的主页': 'oo 的首頁', '作品': '作品', '问题': '問題', '书单': '書單',
           '跳到主要内容': '跳到主要內容', '推荐书单': '推薦書單',
           '阅读': '閱讀', '想读': '想讀', '读过': '讀過', '摘录': '摘錄', '推荐': '推薦', '阅读栏目': '閱讀欄目',
           '社会科学': '社會科學', '自助': '自助', '书单分类': '書單分類', '出版年份': '出版年份', '领域': '領域', '按出版年份筛选': '依出版年份篩選',
@@ -713,7 +769,7 @@
           '书单正在加载……': '書單正在載入……', '关闭': '關閉'
         },
         'en': {
-          'oo的主页': "oo's home", '作品': 'Works', '10 问': '10 questions', '书单': 'Reading list',
+          'oo的主页': "oo's home", '作品': 'Works', '问题': 'Questions', '书单': 'Reading list',
           '跳到主要内容': 'Skip to main content', '推荐书单': 'Reading list',
           '阅读': 'Reading', '想读': 'Want to read', '读过': 'Read', '摘录': 'Quotes', '推荐': 'Picks', '阅读栏目': 'Reading sections',
           '社会科学': 'Social science', '自助': 'Self-help', '书单分类': 'Book categories', '出版年份': 'Publication year', '领域': 'Category', '按出版年份筛选': 'Filter by publication year',
@@ -721,7 +777,7 @@
           '书单正在加载……': 'Loading the list…', '关闭': 'Close'
         },
         'ko': {
-          'oo的主页': 'oo의 홈', '作品': '작품', '10 问': '10가지 질문', '书单': '추천 도서',
+          'oo的主页': 'oo의 홈', '作品': '작품', '问题': '질문', '书单': '추천 도서',
           '跳到主要内容': '본문으로 건너뛰기', '推荐书单': '추천 도서 목록',
           '阅读': '읽기', '想读': '읽고 싶은 책', '读过': '읽은 책', '摘录': '발췌', '推荐': '추천', '阅读栏目': '읽기 섹션',
           '社会科学': '사회과학', '自助': '자기계발', '书单分类': '도서 분류', '出版年份': '출판 연도', '领域': '분야', '按出版年份筛选': '출판 연도별 필터',
@@ -729,7 +785,7 @@
           '书单正在加载……': '목록을 불러오는 중…', '关闭': '닫기'
         },
         'ja': {
-          'oo的主页': 'oo のホーム', '作品': '作品', '10 问': '10 の問い', '书单': '推薦図書',
+          'oo的主页': 'oo のホーム', '作品': '作品', '问题': '問い', '书单': '推薦図書',
           '跳到主要内容': 'メインコンテンツへスキップ', '推荐书单': '推薦図書リスト',
           '阅读': '読書', '想读': '読みたい本', '读过': '読んだ本', '摘录': '抜粋', '推荐': 'おすすめ', '阅读栏目': '読書セクション',
           '社会科学': '社会科学', '自助': '自己啓発', '书单分类': '図書の分類', '出版年份': '出版年', '领域': '分野', '按出版年份筛选': '出版年で絞り込む',
@@ -748,7 +804,7 @@
           acceptNode: function (n) {
             if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
             var p = n.parentElement;
-            if (!p || p.closest('.tab-count')) return NodeFilter.FILTER_REJECT;
+            if (!p || p.closest('.tab-count, .nav-menu')) return NodeFilter.FILTER_REJECT;
             if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
             return NodeFilter.FILTER_ACCEPT;
           }

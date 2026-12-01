@@ -107,6 +107,37 @@
       padding: 10px 14px; border-radius: 8px; min-height: 44px; display: inline-flex; align-items: center;
     }
     .site-nav a:hover { background: var(--surface-2); color: var(--text); }
+    /* ============ 作品下拉栏目 ============ */
+    .nav-has-menu { position: relative; display: inline-flex; align-items: center; }
+    .nav-caret {
+      display: inline-grid; place-items: center; flex: none;
+      width: 26px; height: 44px; margin-left: -6px; padding: 0;
+      border: 0; border-radius: 8px; background: none; color: var(--text-muted); cursor: pointer;
+    }
+    .nav-caret:hover { background: var(--surface-2); color: var(--text); }
+    .nav-caret svg { width: 12px; height: 12px; opacity: .7; transition: transform .18s ease; }
+    .nav-has-menu.open .nav-caret svg { transform: rotate(180deg); }
+    .nav-menu {
+      position: absolute; top: calc(100% + 8px); left: 0; z-index: 60;
+      display: none; width: max-content; min-width: 460px;
+      grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+      margin: 0; padding: 14px;
+      background: var(--surface); border: 2px solid var(--border); border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    .nav-menu::before { content: ""; position: absolute; top: -10px; left: 0; right: 0; height: 10px; }
+    .nav-has-menu.open .nav-menu { display: grid; }
+    .nav-menu-group { min-width: 0; }
+    .nav-menu-title {
+      margin: 0 0 6px; padding: 0 10px 6px;
+      font-size: .76rem; font-weight: 800; letter-spacing: .06em;
+      color: var(--text-muted); border-bottom: 1px solid var(--border-soft);
+    }
+    .site-nav .nav-menu a {
+      display: block; min-height: 0; padding: 8px 10px; border-radius: 8px;
+      color: var(--text-muted); font-size: .9rem; font-weight: 600; white-space: nowrap;
+    }
+    .site-nav .nav-menu a:hover, .site-nav .nav-menu a:focus-visible { background: var(--surface-2); color: var(--text); }
     .icon-btn {
       width: 44px; height: 44px; display: grid; place-items: center;
       background: var(--surface); color: var(--text); border: 2px solid var(--border);
@@ -261,7 +292,8 @@
       .wrap { width: min(var(--wrap), calc(100% - 32px)); }
       .header-inner { flex-wrap: wrap; gap: 8px 12px; padding: 10px 0; min-height: 0; }
       .header-tools { margin-left: auto; }
-      .site-nav { order: 3; width: 100%; margin-left: 0; gap: 2px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .site-nav { order: 3; width: 100%; margin-left: 0; gap: 2px; overflow: visible; flex-wrap: wrap; }
+      .nav-menu { min-width: 0; width: min(340px, calc(100vw - 32px)); grid-template-columns: 1fr; gap: 10px; max-height: 60vh; overflow-y: auto; }
       .site-nav a { padding: 8px 10px; font-size: .9rem; white-space: nowrap; }
       .hero { padding: 40px 0 56px; }
       .hero-grid { grid-template-columns: 1fr; }
@@ -287,8 +319,31 @@
         <span>oo的主页</span>
       </a>
       <nav class="site-nav" aria-label="主导航">
-        <a href="#works">作品</a>
-        <a href="#questions">10 问</a>
+        <div class="nav-has-menu">
+          <a href="#works">作品</a>
+          <button class="nav-caret" type="button" aria-label="展开作品栏目" aria-expanded="false" aria-controls="worksMenu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-menu" id="worksMenu" aria-label="作品栏目">
+            <div class="nav-menu-group">
+              <p class="nav-menu-title">应用</p>
+              <a href="https://lia-community-ops-d8d0uj220d6c66-1499054183.tcloudbaseapp.com/resident/activities.html" target="_blank" rel="noopener noreferrer">活动管理</a>
+              <a href="https://wintermoon123.github.io/findQ/" target="_blank" rel="noopener noreferrer">找问卷</a>
+            </div>
+            <div class="nav-menu-group">
+              <p class="nav-menu-title">测试</p>
+              <a href="https://wintermoon123.github.io/readmbti/" target="_blank" rel="noopener noreferrer">当阅读遇到 MBTI</a>
+              <a href="https://wintermoon123.github.io/mingchao/" target="_blank" rel="noopener noreferrer">重生之明朝官场</a>
+              <a href="https://wintermoon123.github.io/constitution/" target="_blank" rel="noopener noreferrer">解锁你的中医体质</a>
+            </div>
+            <div class="nav-menu-group">
+              <p class="nav-menu-title">游戏</p>
+              <a href="https://wintermoon123.github.io/baibianyumi" target="_blank" rel="noopener noreferrer">百变玉米</a>
+              <a href="https://wintermoon123.github.io/tea/" target="_blank" rel="noopener noreferrer">东方茶韵</a>
+            </div>
+          </div>
+        </div>
+        <a href="#questions">问题</a>
         <a href="./post/index.html" title="post">post</a>
         <a href="./推荐书单/index.html" title="阅读">阅读</a>
       </nav>
@@ -475,6 +530,7 @@
     </div>
   </footer>
 
+  <script src="./assets/nav.js"></script>
   <script>
     (function () {
       'use strict';
@@ -532,7 +588,7 @@
           '英语情境闯关真实界面截图': '英語情境闖關真實介面截圖',
           '韩语情境闯关真实界面截图': '韓語情境闖關真實介面截圖',
           'oo 的头像：一只穿绿色和服、手捧花束的白色小狐狸插画': 'oo 的頭像：一隻穿綠色和服、手捧花束的白色小狐狸插畫',
-          '10 问': '10 問', '书单': '書單', '阅读': '閱讀', '推荐书单': '推薦書單', '我的费曼 10 问': '我的費曼 10 問',
+          '问题': '問題', '书单': '書單', '阅读': '閱讀', '推荐书单': '推薦書單', '我的费曼 10 问': '我的費曼 10 問',
           '如何搭建可长期使用的 Life OS？': '如何搭建可長期使用的 Life OS？',
           '如何更好地进行复盘？': '如何更好地進行復盤？',
           '如何搭建可长期运营的第三空间？': '如何搭建可長期營運的第三空間？',
@@ -573,7 +629,7 @@
           '英语情境闯关真实界面截图': 'Screenshot of the English scenario game',
           '韩语情境闯关真实界面截图': 'Screenshot of the Korean scenario game',
           'oo 的头像：一只穿绿色和服、手捧花束的白色小狐狸插画': 'Avatar of oo: an illustration of a white fox in a green kimono holding a bouquet',
-          '10 问': '10 Questions', '书单': 'Booklist', '阅读': 'Reading', '推荐书单': 'Recommended reading list', '我的费曼 10 问': 'My Feynman 10 Questions',
+          '问题': 'Questions', '书单': 'Booklist', '阅读': 'Reading', '推荐书单': 'Recommended reading list', '我的费曼 10 问': 'My Feynman 10 Questions',
           '如何搭建可长期使用的 Life OS？': 'How to build a Life OS that lasts?',
           '如何更好地进行复盘？': 'How to review and reflect better?',
           '如何搭建可长期运营的第三空间？': 'How to build a third space that runs for the long term?',
@@ -614,7 +670,7 @@
           '英语情境闯关真实界面截图': '영어 상황 게임 실제 화면',
           '韩语情境闯关真实界面截图': '한국어 상황 게임 실제 화면',
           'oo 的头像：一只穿绿色和服、手捧花束的白色小狐狸插画': 'oo의 아바타: 초록 기모노를 입고 꽃다발을 든 흰 여우 일러스트',
-          '10 问': '10 질문', '书单': '책 목록', '阅读': '읽기', '推荐书单': '추천 도서 목록', '我的费曼 10 问': '나의 파인만 10 질문',
+          '问题': '질문', '书单': '책 목록', '阅读': '읽기', '推荐书单': '추천 도서 목록', '我的费曼 10 问': '나의 파인만 10 질문',
           '如何搭建可长期使用的 Life OS？': '오래 쓸 수 있는 Life OS는 어떻게 만드는가?',
           '如何更好地进行复盘？': '회고를 더 잘하는 방법은?',
           '如何搭建可长期运营的第三空间？': '오래 운영할 수 있는 제3의 공간은 어떻게 만드는가?',
@@ -655,7 +711,7 @@
           '英语情境闯关真实界面截图': '英語シナリオゲームの画面',
           '韩语情境闯关真实界面截图': '韓国語シナリオゲームの画面',
           'oo 的头像：一只穿绿色和服、手捧花束的白色小狐狸插画': 'oo のアバター：緑の着物を着て花束を持つ白いキツネのイラスト',
-          '10 问': '10 の問い', '书单': 'ブックリスト', '阅读': '読書', '推荐书单': '推薦図書リスト', '我的费曼 10 问': '私のファインマン 10 問',
+          '问题': '問い', '书单': 'ブックリスト', '阅读': '読書', '推荐书单': '推薦図書リスト', '我的费曼 10 问': '私のファインマン 10 問',
           '如何搭建可长期使用的 Life OS？': '長く使える Life OS はどう作るか？',
           '如何更好地进行复盘？': '振り返りをうまく行うには？',
           '如何搭建可长期运营的第三空间？': '長く運営できる第三の場所はどう作るか？',
@@ -680,7 +736,7 @@
           acceptNode: function (n) {
             if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
             var p = n.parentElement;
-            if (!p || p.closest('.card-preview')) return NodeFilter.FILTER_REJECT;
+            if (!p || p.closest('.card-preview, .nav-menu')) return NodeFilter.FILTER_REJECT;
             if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
             return NodeFilter.FILTER_ACCEPT;
           }

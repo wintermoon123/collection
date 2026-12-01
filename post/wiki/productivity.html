@@ -19,8 +19,31 @@
         <span>oo的主页</span>
       </a>
       <nav class="site-nav" aria-label="主导航">
-        <a href="../../index.html#works">作品</a>
-        <a href="../../index.html#questions">10 问</a>
+        <div class="nav-has-menu">
+          <a href="../../index.html#works">作品</a>
+          <button class="nav-caret" type="button" aria-label="展开作品栏目" aria-expanded="false" aria-controls="worksMenu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-menu" id="worksMenu" aria-label="作品栏目">
+            <div class="nav-menu-group">
+              <p class="nav-menu-title">应用</p>
+              <a href="https://lia-community-ops-d8d0uj220d6c66-1499054183.tcloudbaseapp.com/resident/activities.html" target="_blank" rel="noopener noreferrer">活动管理</a>
+              <a href="https://wintermoon123.github.io/findQ/" target="_blank" rel="noopener noreferrer">找问卷</a>
+            </div>
+            <div class="nav-menu-group">
+              <p class="nav-menu-title">测试</p>
+              <a href="https://wintermoon123.github.io/readmbti/" target="_blank" rel="noopener noreferrer">当阅读遇到 MBTI</a>
+              <a href="https://wintermoon123.github.io/mingchao/" target="_blank" rel="noopener noreferrer">重生之明朝官场</a>
+              <a href="https://wintermoon123.github.io/constitution/" target="_blank" rel="noopener noreferrer">解锁你的中医体质</a>
+            </div>
+            <div class="nav-menu-group">
+              <p class="nav-menu-title">游戏</p>
+              <a href="https://wintermoon123.github.io/baibianyumi" target="_blank" rel="noopener noreferrer">百变玉米</a>
+              <a href="https://wintermoon123.github.io/tea/" target="_blank" rel="noopener noreferrer">东方茶韵</a>
+            </div>
+          </div>
+        </div>
+        <a href="../../index.html#questions">问题</a>
         <a href="../index.html" aria-current="page">post</a>
         <a href="../../推荐书单/index.html">阅读</a>
       </nav>
@@ -96,6 +119,7 @@
     </div>
   </footer>
 
+  <script src="../../assets/nav.js"></script>
   <script src="../assets/post.js"></script>
 </body>
 </html>

@@ -97,6 +97,37 @@ p { margin: 0 0 16px; }
   padding: 10px 14px; border-radius: 8px; min-height: 44px; display: inline-flex; align-items: center;
 }
 .site-nav a:hover { background: var(--surface-2); color: var(--text); }
+/* ============ 作品下拉栏目 ============ */
+.nav-has-menu { position: relative; display: inline-flex; align-items: center; }
+.nav-caret {
+  display: inline-grid; place-items: center; flex: none;
+  width: 26px; height: 44px; margin-left: -6px; padding: 0;
+  border: 0; border-radius: 8px; background: none; color: var(--text-muted); cursor: pointer;
+}
+.nav-caret:hover { background: var(--surface-2); color: var(--text); }
+.nav-caret svg { width: 12px; height: 12px; opacity: .7; transition: transform .18s ease; }
+.nav-has-menu.open .nav-caret svg { transform: rotate(180deg); }
+.nav-menu {
+  position: absolute; top: calc(100% + 8px); left: 0; z-index: 60;
+  display: none; width: max-content; min-width: 460px;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+  margin: 0; padding: 14px;
+  background: var(--surface); border: 2px solid var(--border); border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.nav-menu::before { content: ""; position: absolute; top: -10px; left: 0; right: 0; height: 10px; }
+.nav-has-menu.open .nav-menu { display: grid; }
+.nav-menu-group { min-width: 0; }
+.nav-menu-title {
+  margin: 0 0 6px; padding: 0 10px 6px;
+  font-size: .76rem; font-weight: 800; letter-spacing: .06em;
+  color: var(--text-muted); border-bottom: 1px solid var(--border-soft);
+}
+.site-nav .nav-menu a {
+  display: block; min-height: 0; padding: 8px 10px; border-radius: 8px;
+  color: var(--text-muted); font-size: .9rem; font-weight: 600; white-space: nowrap;
+}
+.site-nav .nav-menu a:hover, .site-nav .nav-menu a:focus-visible { background: var(--surface-2); color: var(--text); }
 .site-nav a[aria-current="page"] { color: var(--primary); background: var(--tag-blue-bg); }
 .icon-btn {
   width: 44px; height: 44px; display: grid; place-items: center;
@@ -300,7 +331,8 @@ section.block { padding: 56px 0; scroll-margin-top: calc(var(--hdr-h, 0px) + 78p
   .wrap { width: min(var(--wrap), calc(100% - 32px)); }
   .header-inner { flex-wrap: wrap; gap: 8px 12px; padding: 10px 0; min-height: 0; }
   .header-tools { margin-left: auto; }
-  .site-nav { order: 3; width: 100%; margin-left: 0; gap: 2px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .site-nav { order: 3; width: 100%; margin-left: 0; gap: 2px; overflow: visible; flex-wrap: wrap; }
+  .nav-menu { min-width: 0; width: min(340px, calc(100vw - 32px)); grid-template-columns: 1fr; gap: 10px; max-height: 60vh; overflow-y: auto; }
   .site-nav a { padding: 8px 10px; font-size: .9rem; white-space: nowrap; }
   .sub-nav-inner { padding: 8px 0; gap: 4px; }
   .sub-nav a { min-height: 38px; padding: 6px 14px; font-size: .9rem; }
