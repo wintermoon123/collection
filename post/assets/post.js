@@ -168,4 +168,53 @@
     }, { threshold: 0.12 });
     items.forEach(function (el) { io.observe(el); });
   }
+
+  /* ===== 二级导航：header 高度变量 + 当前栏目高亮（仅首页有 .sub-nav） ===== */
+  var siteHeader = document.querySelector('.site-header');
+  var subNav = document.querySelector('.sub-nav');
+
+  function syncHeaderH() {
+    if (!siteHeader) return;
+    root.style.setProperty('--hdr-h', Math.round(siteHeader.getBoundingClientRect().height) + 'px');
+  }
+  syncHeaderH();
+  window.addEventListener('resize', syncHeaderH, { passive: true });
+  window.addEventListener('orientationchange', syncHeaderH, { passive: true });
+
+  if (subNav) {
+    var subLinks = Array.prototype.slice.call(subNav.querySelectorAll('a[href^="#"]'));
+    var subTargets = subLinks.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    var ticking = false;
+
+    function highlightSubNav() {
+      ticking = false;
+      var offset = (siteHeader ? siteHeader.getBoundingClientRect().height : 0) +
+                   subNav.getBoundingClientRect().height + 24;
+      var y = window.scrollY + offset;
+      var active = 0;
+      subTargets.forEach(function (t, i) {
+        if (t && t.getBoundingClientRect().top + window.scrollY <= y) active = i;
+      });
+      /* 滚到底时高亮最后一项（末栏较短，常到不了判定线） */
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        active = subTargets.length - 1;
+      }
+      subLinks.forEach(function (a, i) {
+        if (i === active) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    }
+
+    function onSubScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(highlightSubNav);
+    }
+
+    window.addEventListener('scroll', onSubScroll, { passive: true });
+    window.addEventListener('resize', onSubScroll, { passive: true });
+    highlightSubNav();
+  }
 })();

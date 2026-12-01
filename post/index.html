@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="./assets/post.css">
 </head>
 <body>
+  <!-- 回到顶部的静态锚点：必须位于 header 之前，否则只能滚到 header 下沿 -->
+  <div id="top" aria-hidden="true"></div>
   <a class="skip-link" href="#main">跳到主要内容</a>
 
   <header class="site-header">
@@ -47,39 +49,22 @@
   </header>
 
   <main id="main">
-    <!-- HERO -->
-    <section id="top" class="hero" aria-labelledby="page-title">
+    <!-- 页面说明（原「post」大标题与栏目卡片已移除） -->
+    <section class="page-intro">
       <div class="wrap">
-        <h1 id="page-title">post</h1>
         <p class="hero-sub">把读过、想过、写过的东西放在这里——知识笔记、长文与问答，持续更新。</p>
-        <ul class="section-cards" aria-label="栏目导航">
-          <li>
-            <a href="#wiki">
-              <span class="card-top"><span class="dot dot-wiki" aria-hidden="true"></span><span class="card-name">wiki</span></span>
-              <span class="card-count">2 篇内容</span>
-            </a>
-          </li>
-          <li>
-            <a href="#blog">
-              <span class="card-top"><span class="dot dot-blog" aria-hidden="true"></span><span class="card-name">blog</span></span>
-              <span class="card-count">2 篇内容</span>
-            </a>
-          </li>
-          <li>
-            <a href="#digest">
-              <span class="card-top"><span class="dot dot-digest" aria-hidden="true"></span><span class="card-name">digest</span></span>
-              <span class="card-count">2 篇内容</span>
-            </a>
-          </li>
-          <li>
-            <a href="#qa">
-              <span class="card-top"><span class="dot dot-qa" aria-hidden="true"></span><span class="card-name">Q&amp;A</span></span>
-              <span class="card-count">持续更新</span>
-            </a>
-          </li>
-        </ul>
       </div>
     </section>
+
+    <!-- 二级导航：wiki / blog / digest / Q&amp;A -->
+    <nav class="sub-nav" aria-label="栏目导航">
+      <div class="wrap sub-nav-inner">
+        <a href="#wiki">wiki</a>
+        <a href="#blog">blog</a>
+        <a href="#digest">digest</a>
+        <a href="#qa">Q&amp;A</a>
+      </div>
+    </nav>
 
     <!-- WIKI -->
     <section id="wiki" class="block" aria-labelledby="wiki-title">

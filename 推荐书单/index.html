@@ -153,9 +153,33 @@
     .lang-menu button[aria-checked="true"] { font-weight: 800; }
     .lang-menu button[aria-checked="true"]::after { content: "✓"; font-weight: 800; color: var(--primary); }
 
-    /* ============ Hero ============ */
-    .hero { padding: 64px 0 44px; }
-    .hero h1 { margin-bottom: 0; }
+    /* ============ 二级导航（仅移动端：想读 / 读过 / 摘录 / 推荐） ============ */
+    .sub-nav { display: none; }
+    @media (max-width: 680px) {
+      .sub-nav {
+        display: block;
+        position: sticky; top: var(--hdr-h, 0px); z-index: 40;
+        background: color-mix(in srgb, var(--bg) 94%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .sub-nav-inner {
+        display: flex; gap: 6px; align-items: center;
+        padding: 8px 0;
+        overflow-x: auto; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .sub-nav-inner::-webkit-scrollbar { display: none; }
+      .sub-nav a {
+        flex: none; display: inline-flex; align-items: center;
+        min-height: 38px; padding: 6px 15px; border-radius: 999px;
+        color: var(--text-muted); text-decoration: none;
+        font-weight: 700; font-size: .92rem; white-space: nowrap;
+        transition: background .16s ease, color .16s ease;
+      }
+      .sub-nav a[aria-current="true"] { background: var(--primary); color: var(--on-primary); }
+      .sub-nav a:active { background: var(--surface-2); }
+    }
 
     /* ============ Quote notes（标题下便签） ============ */
     .notes {
@@ -353,7 +377,8 @@
     }
 
     /* ============ Reading blocks（想读 / 读过 / 摘录 / 推荐，从上至下铺开） ============ */
-    section.block { padding: 56px 0; }
+    /* 锚点定位避开 sticky header；移动端另有二级导航，见下方 680px 媒体查询 */
+    section.block { padding: 56px 0; scroll-margin-top: calc(var(--hdr-h, 0px) + 16px); }
     .block-head { margin-bottom: 30px; max-width: 62ch; }
 
     /* ============ Read books（读过） ============ */
@@ -453,12 +478,13 @@
     @media (max-width: 900px) { .books { grid-template-columns: repeat(3, 1fr); } #wantGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 680px) {
       body { font-size: 16px; }
+      /* 移动端双层 sticky（header 116px + 二级导航 55px），锚点需多留出导航高度 */
+      section.block { scroll-margin-top: calc(var(--hdr-h, 0px) + 78px); }
       .wrap { width: min(var(--wrap), calc(100% - 32px)); }
       .header-inner { flex-wrap: wrap; gap: 8px 12px; padding: 10px 0; min-height: 0; }
       .header-tools { margin-left: auto; }
       .site-nav { order: 3; width: 100%; margin-left: 0; gap: 2px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
       .site-nav a { padding: 8px 10px; font-size: .9rem; white-space: nowrap; }
-      .hero { padding: 40px 0 44px; }
       .books { grid-template-columns: repeat(2, 1fr); gap: 14px 12px; }
       #wantGrid { grid-template-columns: 1fr; }
       /* 窄屏继续保持横向卡，避免 15 本把页面拉得过长 */
@@ -486,6 +512,8 @@
   </style>
 </head>
 <body>
+  <!-- 回到顶部的静态锚点：必须位于 header 之前，否则只能滚到 header 下沿 -->
+  <div id="top" aria-hidden="true"></div>
   <a class="skip-link" href="#main">跳到主要内容</a>
 
   <header class="site-header">
@@ -525,12 +553,15 @@
   </header>
 
   <main id="main">
-    <!-- HERO -->
-    <section id="top" class="hero" aria-labelledby="page-title">
-      <div class="wrap">
-        <h1 id="page-title">阅读</h1>
+    <!-- 二级导航（仅移动端显示）：想读 / 读过 / 摘录 / 推荐 -->
+    <nav class="sub-nav" aria-label="阅读栏目">
+      <div class="wrap sub-nav-inner">
+        <a href="#want">想读</a>
+        <a href="#read">读过</a>
+        <a href="#quotes">摘录</a>
+        <a href="#recommend">推荐</a>
       </div>
-    </section>
+    </nav>
 
     <!-- 想读（顺序在最前） -->
     <section id="want" class="block" aria-labelledby="want-title">
@@ -1342,6 +1373,58 @@
           });
         }, { threshold: 0.12 });
         items.forEach(function (el) { io.observe(el); });
+      }
+
+      // ===== 移动端二级导航：header 高度变量 + 当前栏目高亮 =====
+      var subNav = document.querySelector('.sub-nav');
+      (function () {
+        var header = document.querySelector('.site-header');
+        if (!header) return;
+        function syncHeaderH() {
+          root.style.setProperty('--hdr-h', Math.round(header.getBoundingClientRect().height) + 'px');
+        }
+        syncHeaderH();
+        window.addEventListener('resize', syncHeaderH, { passive: true });
+        window.addEventListener('orientationchange', syncHeaderH, { passive: true });
+      })();
+
+      if (subNav) {
+        var subLinks = Array.prototype.slice.call(subNav.querySelectorAll('a[href^="#"]'));
+        var subTargets = subLinks.map(function (a) {
+          return document.getElementById(a.getAttribute('href').slice(1));
+        });
+        var ticking = false;
+
+        function highlight() {
+          ticking = false;
+          var header = document.querySelector('.site-header');
+          var offset = (header ? header.getBoundingClientRect().height : 0) + subNav.getBoundingClientRect().height + 24;
+          var y = window.scrollY + offset;
+          var active = 0;
+          for (var i = 0; i < subTargets.length; i++) {
+            var t = subTargets[i];
+            if (!t) continue;
+            if (t.getBoundingClientRect().top + window.scrollY <= y) active = i;
+          }
+          /* 滚到页面底部时高亮最后一项（末栏通常较短，永远到不了判定线） */
+          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+            active = subTargets.length - 1;
+          }
+          subLinks.forEach(function (a, i) {
+            if (i === active) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
+          });
+        }
+
+        function onScroll() {
+          if (ticking) return;
+          ticking = true;
+          window.requestAnimationFrame(highlight);
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll, { passive: true });
+        highlight();
       }
     })();
   </script>

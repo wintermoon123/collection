@@ -135,13 +135,12 @@ p { margin: 0 0 16px; }
 .lang-menu button[aria-checked="true"] { font-weight: 800; }
 .lang-menu button[aria-checked="true"]::after { content: "✓"; font-weight: 800; color: var(--primary); }
 
-/* ============ Hero ============ */
-.hero { padding: 64px 0 56px; }
-.hero h1 { margin-bottom: 0; }
-/* 标题下的说明：同一行显示 */
+/* ============ 页面说明（原「post」大标题已移除） ============ */
+.page-intro { padding: 44px 0 22px; }
+/* 页面说明：宽屏单行滚动，窄屏换行 */
 .hero-sub {
   color: var(--text-muted);
-  margin-top: 14px;
+  margin: 0;
   white-space: nowrap;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -149,36 +148,33 @@ p { margin: 0 0 16px; }
 }
 .hero-sub::-webkit-scrollbar { display: none; }
 
-/* ============ Section cards（wiki / blog / Q&A 三个小卡片） ============ */
-.section-cards {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px; list-style: none; padding: 0; margin: 30px 0 0;
+/* ============ 二级导航（wiki / blog / digest / Q&A） ============ */
+.sub-nav {
+  position: sticky; top: var(--hdr-h, 0px); z-index: 40;
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--border-soft);
 }
-.section-cards a {
-  display: flex; flex-direction: column; gap: 10px;
-  padding: 20px 20px 18px; min-height: 132px;
-  background: var(--surface); border: 2px solid var(--border-soft);
-  border-radius: var(--radius); text-decoration: none; color: var(--text);
-  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+.sub-nav-inner {
+  display: flex; gap: 6px; align-items: center;
+  padding: 10px 0;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
-.section-cards a:hover { transform: translateY(-4px); border-color: var(--text); box-shadow: var(--shadow); }
-.section-cards .card-top { display: flex; align-items: center; gap: 10px; }
-.section-cards .dot { width: 12px; height: 12px; border-radius: 999px; flex: none; }
-.dot-wiki { background: var(--tag-blue-text); }
-.dot-blog { background: var(--tag-peach-text); }
-.dot-digest { background: var(--tag-purple-text); }
-.dot-qa { background: var(--tag-mint-text); }
-.section-cards .card-name { font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; }
-.section-cards .card-desc { color: var(--text-muted); font-size: .9rem; line-height: 1.55; margin: 0; }
-.section-cards .card-count {
-  margin-top: auto; align-self: flex-start;
-  font-size: .78rem; font-weight: 800;
-  padding: 2px 10px; border-radius: 999px;
-  background: var(--surface-2); color: var(--text-muted);
+.sub-nav-inner::-webkit-scrollbar { display: none; }
+.sub-nav a {
+  flex: none; display: inline-flex; align-items: center;
+  min-height: 40px; padding: 6px 16px; border-radius: 999px;
+  color: var(--text-muted); text-decoration: none;
+  font-weight: 700; font-size: .95rem; white-space: nowrap;
+  transition: background .16s ease, color .16s ease;
 }
+.sub-nav a:hover { background: var(--surface-2); color: var(--text); }
+.sub-nav a[aria-current="true"] { background: var(--primary); color: var(--on-primary); }
 
 /* ============ Content sections ============ */
-section.block { padding: 56px 0; }
+/* 锚点定位避开双层 sticky（header + 二级导航），否则栏目标题会被压在导航下面 */
+section.block { padding: 56px 0; scroll-margin-top: calc(var(--hdr-h, 0px) + 78px); }
 .block-head { margin-bottom: 30px; max-width: 62ch; }
 .block-head .lead { color: var(--text-muted); margin: 0; }
 .label {
@@ -310,8 +306,6 @@ section.block { padding: 56px 0; }
   .article-body p, .article-body li { line-height: 1.85; }
 }
 @media (max-width: 780px) {
-  .section-cards { grid-template-columns: 1fr; gap: 12px; }
-  .section-cards a { min-height: 0; }
   .overviews { grid-template-columns: 1fr; max-width: var(--reading); }
 }
 @media (max-width: 680px) {
@@ -321,8 +315,10 @@ section.block { padding: 56px 0; }
   .header-tools { margin-left: auto; }
   .site-nav { order: 3; width: 100%; margin-left: 0; gap: 2px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .site-nav a { padding: 8px 10px; font-size: .9rem; white-space: nowrap; }
-  .hero { padding: 42px 0 44px; }
+  .page-intro { padding: 26px 0 16px; }
   .hero-sub { white-space: normal; }
+  .sub-nav-inner { padding: 8px 0; gap: 4px; }
+  .sub-nav a { min-height: 38px; padding: 6px 14px; font-size: .9rem; }
   section.block { padding: 44px 0; }
   .overview { padding: 20px 18px 18px; }
   .overview h3 { font-size: 1.2rem; }
