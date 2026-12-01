@@ -28,17 +28,6 @@
       --radius: 14px;
       --wrap: 1120px;
 
-      /* ---- Journal / scrapbook palette ---- */
-      --paper: #FDFBF3;
-      --paper-rule: rgba(120, 108, 84, .10);
-      --kraft: #E3D1A7; --kraft-ink: #5B4322;
-      --tape-yellow: rgba(250, 214, 108, .62);
-      --tape-mint:   rgba(150, 214, 188, .58);
-      --tape-pink:   rgba(246, 176, 176, .55);
-      --tape-blue:   rgba(150, 196, 236, .55);
-      --sticky: #FFF4B8; --sticky-ink: #4A3B12;
-      --ink-red: #C1483E; --ink-blue: #3559A8; --ink-green: #2F7A5B;
-      --font-hand: "Kaiti SC", "STKaiti", "楷体", "KaiTi", "Segoe Print", "Bradley Hand", cursive;
     }
     [data-theme="dark"] {
       --bg: #0C1424;
@@ -59,16 +48,6 @@
       --tag-purple-bg: #5B21B6; --tag-purple-text: #EDE9FE;
       --ok: #86EFAC; --bad: #FCA5A5; --cur: #FCD34D;
 
-      /* ---- Journal / scrapbook palette (dark) ---- */
-      --paper: #16233A;
-      --paper-rule: rgba(155, 175, 210, .09);
-      --kraft: #4A4130; --kraft-ink: #F1E5C4;
-      --tape-yellow: rgba(250, 214, 108, .28);
-      --tape-mint:   rgba(150, 214, 188, .26);
-      --tape-pink:   rgba(246, 176, 176, .26);
-      --tape-blue:   rgba(150, 196, 236, .26);
-      --sticky: #4A4022; --sticky-ink: #F6EECB;
-      --ink-red: #F0A79E; --ink-blue: #9CC5F5; --ink-green: #86D8AE;
     }
 
     /* ============ Base ============ */
@@ -171,20 +150,9 @@
     .hero-copy { position: relative; }
     .hero-lead { font-size: clamp(1.1rem, 2.4vw, 1.3rem); color: var(--text-muted); max-width: 42ch; margin-bottom: 10px; }
     .hero-sub { color: var(--text-muted); max-width: 46ch; }
-    .hl { position: relative; white-space: nowrap; }
-    .hl::after {
-      content: ""; position: absolute; left: -2px; right: -2px; bottom: 3px; height: 12px;
-      background: var(--tag-peach-bg); z-index: -1;
-      border-radius: 6px 3px 7px 2px;
-      transform: rotate(-1.2deg);
-      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M1 7 Q 12 3 25 6 T 50 5 T 75 6 T 99 4 L 99 10 Q 75 11 50 10 T 1 10 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M1 7 Q 12 3 25 6 T 50 5 T 75 6 T 99 4 L 99 10 Q 75 11 50 10 T 1 10 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
-    }
     .hero-email { display: inline-flex; align-items: center; gap: 8px; margin: 16px 0 0; font-size: .98rem; font-weight: 700; color: var(--text-muted); }
     .hero-email svg { width: 17px; height: 17px; color: var(--primary); }
     .hero-email-text { color: var(--text); font-variant-numeric: tabular-nums; }
-    .hero-hand-note { font-family: var(--font-hand); color: var(--ink-red); font-size: .96em; white-space: nowrap; }
-    .hero-doodle-star { width: 46px; height: 46px; left: -34px; top: -6px; }
 
     .hero-art { position: relative; display: grid; justify-items: center; }
     .avatar-frame {
@@ -192,16 +160,6 @@
       border-radius: 24px; background: var(--surface); border: 3px solid var(--text);
       box-shadow: 10px 10px 0 var(--primary);
       display: grid; place-items: center;
-    }
-    /* polaroid-style mat + slightly rotated sheet behind the photo */
-    .avatar-tape { top: -14px; left: 50%; transform: translateX(-50%) rotate(-3deg); min-width: 130px; }
-    .avatar-stamp { right: -30px; bottom: -22px; }
-    .photo-doodle-star { width: 54px; height: 54px; top: -18px; right: -18px; color: var(--ink-red); }
-    .photo-doodle-swirl { width: 62px; height: 62px; bottom: -24px; left: -22px; color: var(--ink-blue); }
-    .avatar-frame::before {
-      content: ""; position: absolute; inset: 0; border-radius: 21px;
-      background-image: radial-gradient(var(--border-soft) 1.4px, transparent 1.4px);
-      background-size: 18px 18px; opacity: .7;
     }
     .avatar-frame img { position: relative; width: 88%; height: 88%; object-fit: contain; }
 
@@ -275,124 +233,14 @@
     }
     .q-title { flex: 1; font-weight: 700; line-height: 1.45; padding-top: 3px; font-size: .97rem; }
 
-    /* Handwritten note tucked beside the question list */
-    .q-note {
-      margin: 26px 0 0; max-width: 340px; display: flex; align-items: center; gap: 14px;
-      transform: rotate(-1.5deg);
-    }
-    .q-note .sticky { font-size: .96rem; line-height: 1.5; }
-    .q-note-arrow { width: 56px; height: 46px; flex: none; color: var(--ink-red); }
-
     /* ============ Footer ============ */
     .site-footer { padding: 26px 0; color: var(--text-muted); font-size: .9rem; }
     .footer-inner { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
     .footer-inner a { color: var(--text-muted); text-decoration: none; font-weight: 600; }
     .footer-inner a:hover { color: var(--primary); }
-    .footer-sig { font-family: var(--font-hand); }
 
-    /* ============ Journal / Doodle visual layer ============ */
-    .doodle { position: absolute; pointer-events: none; line-height: 0; }
-    .doodle svg { width: 100%; height: 100%; overflow: visible; }
-    .ink-red { color: var(--ink-red); }
-    .ink-blue { color: var(--ink-blue); }
-    .ink-green { color: var(--ink-green); }
-
-    /* Washi tape — translucent strip with torn, uneven edges */
-    .tape {
-      position: absolute; z-index: 3; pointer-events: none;
-      height: 28px; min-width: 96px;
-      background-color: var(--tape-yellow);
-      background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.16) 0 2px, transparent 2px 7px);
-      clip-path: polygon(0 8%, 4% 0, 96% 5%, 100% 15%, 97% 90%, 93% 100%, 5% 95%, 1% 85%);
-      box-shadow: 0 1px 2px rgba(0,0,0,.07);
-    }
-    .tape-mint  { background-color: var(--tape-mint); }
-    .tape-pink  { background-color: var(--tape-pink); }
-    .tape-blue  { background-color: var(--tape-blue); }
-    .tape-yellow{ background-color: var(--tape-yellow); }
-    .tape::after {
-      content: ""; position: absolute; inset: 0;
-      background: repeating-linear-gradient(90deg, transparent 0 11px, rgba(255,255,255,.22) 11px 12px);
-      opacity: .7;
-    }
-
-    /* Hand-drawn underline sitting under a heading / word */
-    .scribble { display: inline-block; position: relative; }
-    .scribble > .scribble-line {
-      position: absolute; left: -2%; right: -2%; bottom: -.28em; width: 104%; height: .42em;
-      pointer-events: none;
-    }
-
-    /* Round ink stamp / washi seal */
-    .stamp {
-      position: absolute; z-index: 4; display: grid; place-items: center; text-align: center;
-      width: 92px; height: 92px; border-radius: 50%;
-      color: var(--ink-red); border: 2.5px solid currentColor;
-      font-family: var(--font-hand); font-weight: 700; line-height: 1.1;
-      transform: rotate(-12deg); opacity: .82;
-      box-shadow: inset 0 0 0 4px var(--bg), inset 0 0 0 5.5px currentColor;
-    }
-    .stamp small { display: block; font-size: .62rem; letter-spacing: .08em; }
-    .stamp .stamp-day { font-size: 1.35rem; }
-
-    /* Sticky note */
-    .sticky {
-      position: relative; font-family: var(--font-hand);
-      background: var(--sticky); color: var(--sticky-ink);
-      padding: 14px 16px; border-radius: 3px;
-      box-shadow: 2px 5px 14px rgba(0,0,0,.14);
-    }
-    .sticky::before {
-      content: ""; position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-2deg);
-      width: 62px; height: 22px; background-color: var(--tape-pink);
-      clip-path: polygon(0 8%, 5% 0, 95% 4%, 100% 16%, 96% 92%, 92% 100%, 6% 95%, 2% 84%);
-    }
-
-
-    /* Small tape tab on cards */
-    .card { position: relative; }
-    .card .tape { top: -13px; left: 24px; transform: rotate(-4deg); min-width: 78px; height: 24px; }
-
-    /* Question number as a journal sticker */
-    .q-num { position: relative; }
-    .q-num::after {
-      content: ""; position: absolute; inset: -3px; border-radius: 11px;
-      border: 1.5px dashed currentColor; opacity: .35; pointer-events: none;
-    }
-
-    /* Hand-drawn divider between sections */
-    .doodle-divider { display: block; width: min(240px, 60%); height: 22px; margin: 0 auto 18px; color: var(--ink-blue); }
-    .doodle-divider svg { width: 100%; height: 100%; }
-    .doodle-divider.pink { color: var(--ink-red); }
-
-    /* Notebook page: faint ruled lines + margin rule behind the notes */
-    #questions {
-      position: relative;
-      background-color: var(--paper);
-      background-image: repeating-linear-gradient(
-        to bottom,
-        transparent 0, transparent 35px,
-        var(--paper-rule) 35px, var(--paper-rule) 36px
-      );
-      background-position: 0 24px;
-    }
-    #questions > .wrap { position: relative; }
-    #questions > .wrap::before {
-      content: ""; position: absolute; top: 0; bottom: 0; left: 9px;
-      width: 2px; pointer-events: none;
-      background: color-mix(in srgb, var(--ink-red) 30%, transparent);
-      opacity: .55;
-    }
-
-    /* Tiny hand-drawn mark beside each question, like a bullet-journal list */
-    .q-title { position: relative; padding-left: 22px; }
-    .q-title::before {
-      content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 14px;
-      background-color: var(--ink-green);
-      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13l5 5L20 6'/%3E%3C/svg%3E") center/contain no-repeat;
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13l5 5L20 6'/%3E%3C/svg%3E") center/contain no-repeat;
-      opacity: .75;
-    }
+    /* ============ Questions section ============ */
+    #questions { background: var(--surface-2); }
 
     /* Reveal */
     .reveal { opacity: 0; transform: translateY(16px); transition: opacity .45s ease, transform .45s ease; }
@@ -414,17 +262,10 @@
       .hero-grid { grid-template-columns: 1fr; }
       .hero-art { order: -1; }
       .avatar-frame { width: min(78%, 320px); box-shadow: 7px 7px 0 var(--primary); }
-      .avatar-stamp { right: -6px; bottom: -14px; width: 74px; height: 74px; }
-      .photo-doodle-star { right: -4px; width: 42px; height: 42px; }
-      .photo-doodle-swirl { left: -6px; width: 46px; height: 46px; }
-      .hero-doodle-star { left: -8px; top: -22px; width: 38px; height: 38px; }
-      .hero-hand-note { display: inline-block; }
       .cards { grid-template-columns: 1fr; }
       .q-list { grid-template-columns: 1fr; }
-      .q-title { padding-left: 20px; }
-      #questions > .wrap::before { left: 2px; }
       section { padding: 64px 0; }
-      #questions { padding: 48px 0 56px; background-position: 0 18px; }
+      #questions { padding: 48px 0 56px; }
     }
   </style>
 </head>
@@ -472,20 +313,15 @@
     <section id="top" class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <span class="doodle ink-red hero-doodle-star" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6l4.7 15.3L52 26l-15.3 4.7L32 46l-4.7-15.3L12 26l15.3-4.7z"/><path d="M52 44l1.6 4.4L58 50l-4.4 1.6L52 56l-1.6-4.4L46 50l4.4-1.6z"/></svg></span>
-          <h1 id="hero-title">你好，我是 <span class="hl">oo</span>。</h1>
-          <p class="hero-lead">社会学背景的斜杠青年 <span class="hero-hand-note">— 边走边记 ✎</span></p>
+          <h1 id="hero-title">你好，我是 oo。</h1>
+          <p class="hero-lead">社会学背景的斜杠青年</p>
           <p class="hero-sub">网站展示我的AI作品、费曼问题、推荐书单<br>持续更新中...</p>
           <p class="hero-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="hero-email-text">671066720@qq.com</span></p>
         </div>
         <div class="hero-art">
-          <span class="doodle photo-doodle-star" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6l4.7 15.3L52 26l-15.3 4.7L32 46l-4.7-15.3L12 26l15.3-4.7z"/></svg></span>
-          <span class="doodle photo-doodle-swirl" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 40c8-14 22-20 34-14 9 4 8 16-1 17-7 1-11-7-5-11 6-4 15 0 18 9"/></svg></span>
           <div class="avatar-frame">
-            <span class="tape tape-yellow avatar-tape" aria-hidden="true"></span>
             <img src="./assets/avatar.jpeg" alt="oo 的头像：一只穿绿色和服、手捧花束的白色小狐狸插画" width="1080" height="1080">
           </div>
-          <div class="stamp avatar-stamp" aria-hidden="true"><span><small>HELLO</small><span class="stamp-day">oo</span><small>2026 ✦</small></span></div>
         </div>
       </div>
     </section>
@@ -493,15 +329,13 @@
     <!-- WORKS -->
     <section id="works" aria-labelledby="works-title">
       <div class="wrap">
-        <span class="doodle-divider" aria-hidden="true"><svg viewBox="0 0 240 22" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 13c14-9 26 7 40 0s26 7 40 0 26 7 40 0 26 7 40 0 24 6 34-1"/></svg></span>
         <header class="section-head reveal">
-          <h2 id="works-title"><span class="scribble">AI作品<span class="doodle scribble-line ink-blue" aria-hidden="true"><svg viewBox="0 0 240 16" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 9 Q 40 3 80 8 T 160 7 T 237 6"/></svg></span></span></h2>
+          <h2 id="works-title">AI作品</h2>
         </header>
 
         <div class="cards">
           <!-- Card 1 -->
           <article class="card reveal">
-            <span class="tape tape-pink" aria-hidden="true"></span>
             <div class="card-preview preview-lia">
               <img src="./assets/previews/lia.jpg" alt="LIA 社区运营平台真实界面截图" loading="lazy">
             </div>
@@ -523,7 +357,6 @@
 
           <!-- Card 2 -->
           <article class="card reveal">
-            <span class="tape tape-mint" aria-hidden="true"></span>
             <div class="card-preview preview-corn">
               <img src="./assets/previews/corn.jpg" alt="百变玉米真实界面截图" loading="lazy">
             </div>
@@ -589,9 +422,8 @@
     <!-- QUESTIONS -->
     <section id="questions" aria-labelledby="questions-title">
       <div class="wrap">
-        <span class="doodle-divider pink" aria-hidden="true"><svg viewBox="0 0 240 22" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 9c14 9 26-7 40 0s26-7 40 0 26-7 40 0 26-7 40 0 24-6 34 1"/></svg></span>
         <header class="section-head reveal">
-          <h2 id="questions-title"><span class="scribble">我的费曼 10 问<span class="doodle scribble-line ink-red" aria-hidden="true"><svg viewBox="0 0 260 16" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 10 Q 50 4 95 9 T 185 8 T 257 7"/></svg></span></span></h2>
+          <h2 id="questions-title">我的费曼 10 问</h2>
         </header>
 
         <div class="q-list reveal">
@@ -627,10 +459,6 @@
           </div>
         </div>
 
-        <div class="q-note reveal">
-          <span class="doodle q-note-arrow" aria-hidden="true"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10c14-4 34 0 46 12"/><path d="M42 16l9 7-9 6"/></svg></span>
-          <div class="sticky">未完待续…<br>答案都在路上 ✎</div>
-        </div>
       </div>
     </section>
   </main>
@@ -638,7 +466,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span><a href="#top">回到顶部 ↑</a></span>
-      <span class="footer-sig" aria-hidden="true">made with <span class="ink-red">♥</span> &amp; 手帐 — oo</span>
+      <span>made with ♥ — oo</span>
     </div>
   </footer>
 
