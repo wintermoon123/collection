@@ -199,57 +199,35 @@
     #works { padding: 60px 0 68px; }
     .section-head { margin-bottom: 28px; max-width: 60ch; }
 
-    /* ============ Work cards ============ */
-    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .card {
+    /* ============ Works groups ============ */
+    .works-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .works-group {
+      min-width: 0;
       background: var(--surface); border: 2px solid var(--border-soft);
-      border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
-      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+      border-radius: var(--radius); padding: 20px 20px 6px;
     }
-    .card:hover { transform: translateY(-4px); border-color: var(--text); box-shadow: var(--shadow); }
-    .card-preview {
-      height: 220px; position: relative; overflow: hidden;
-      border-bottom: 2px solid var(--border-soft);
-      background: var(--surface-2);
+    .works-group-head {
+      display: flex; align-items: baseline; gap: 10px;
+      padding-bottom: 13px; border-bottom: 2px solid var(--border-soft);
     }
-    .card-preview img {
-      display: block; width: 100%; height: 100%;
-      object-fit: cover; object-position: top center;
+    .works-group.app .works-group-head { border-bottom-color: var(--tag-blue-text); }
+    .works-group.test .works-group-head { border-bottom-color: var(--tag-purple-text); }
+    .works-group.game .works-group-head { border-bottom-color: var(--tag-mint-text); }
+    .works-group-num { font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--primary); }
+    .works-group.test .works-group-num { color: var(--tag-purple-text); }
+    .works-group.game .works-group-num { color: var(--tag-mint-text); }
+    .works-group-head h3 { margin: 0; font-size: 1.28rem; letter-spacing: -.02em; }
+    .works-group-count { margin-left: auto; font-size: .78rem; font-weight: 700; color: var(--text-muted); }
+    .work-item { padding: 15px 0 16px; border-bottom: 1px dashed var(--border-soft); }
+    .work-item:last-child { border-bottom: 0; }
+    .work-item h4 { margin: 0 0 6px; font-size: 1.02rem; }
+    .work-item p { margin: 0 0 9px; font-size: .87rem; line-height: 1.62; color: var(--text-muted); }
+    .work-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: .84rem; font-weight: 800; color: var(--primary); text-decoration: none;
     }
-    /* 超宽截图（1280×364）按高度放大后左右会裁切，改为居中保留主体 */
-    .preview-lia img, .preview-en img, .preview-ko img { object-position: center center; }
-    /* 竖幅截图（600×364）保留顶部标题栏与首屏内容 */
-    .preview-corn img { object-position: top center; }
-    .card-body { padding: 18px 20px; display: flex; flex-direction: column; flex: 1; }
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 11px; list-style: none; padding: 0; }
-    .tag {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: .8rem; font-weight: 800; padding: 4px 11px; border-radius: 999px;
-    }
-    .tag svg { width: 14px; height: 14px; }
-    .tag-blue { background: var(--tag-blue-bg); color: var(--tag-blue-text); }
-    .tag-mint { background: var(--tag-mint-bg); color: var(--tag-mint-text); }
-    .tag-peach { background: var(--tag-peach-bg); color: var(--tag-peach-text); }
-    .tag-purple { background: var(--tag-purple-bg); color: var(--tag-purple-text); }
-    .card h3 { font-size: 1.18rem; margin: 0 0 7px; }
-    .card p { color: var(--text-muted); font-size: .9rem; margin-bottom: 14px; line-height: 1.55; }
-    .features { list-style: none; padding: 0; margin: 0 0 15px; display: flex; flex-wrap: wrap; gap: 6px; }
-    .features li { font-size: .78rem; font-weight: 600; color: var(--text-muted); background: var(--surface-2); padding: 3px 9px; border-radius: 6px; }
-    .card p.card-award {
-      display: flex; align-items: flex-start; gap: 7px;
-      background: var(--tag-peach-bg); color: var(--tag-peach-text);
-      padding: 7px 10px; margin: 0 0 14px; border-radius: 8px;
-      font-size: .8rem; font-weight: 700; line-height: 1.5;
-    }
-    .card-award svg { width: 14px; height: 14px; flex: 0 0 auto; margin-top: 2px; }
-    .card p.card-award.award-mint { background: var(--tag-mint-bg); color: var(--tag-mint-text); }
-    .card-link {
-      margin-top: auto; display: inline-flex; align-items: center; justify-content: space-between; gap: 10px;
-      min-height: 42px; padding: 8px 14px; border: 2px solid var(--primary); border-radius: 9px;
-      color: var(--primary); font-weight: 800; text-decoration: none; font-size: .92rem;
-    }
-    .card-link:hover { background: var(--primary); color: var(--on-primary); }
-    .card-link svg { width: 18px; height: 18px; }
+    .work-link:hover { text-decoration: underline; }
+    .work-link svg { width: 14px; height: 14px; }
 
     /* ============ Feynman questions ============ */
     #questions { padding: 64px 0 72px; }
@@ -283,8 +261,7 @@
 
     /* ============ Responsive ============ */
     @media (max-width: 960px) {
-      .cards { grid-template-columns: repeat(2, 1fr); }
-      .card-preview { height: 195px; }
+      .works-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .hero-grid { gap: 36px; }
     }
     @media (max-width: 680px) {
@@ -299,8 +276,7 @@
       .hero-grid { grid-template-columns: 1fr; }
       .hero-art { order: -1; }
       .avatar-frame { width: min(78%, 320px); box-shadow: 7px 7px 0 var(--primary); }
-      .cards { grid-template-columns: 1fr; }
-      .card-preview { height: 190px; }
+      .works-groups { grid-template-columns: 1fr; }
       .q-list { grid-template-columns: 1fr; }
       section { padding: 64px 0; }
       #questions { padding: 48px 0 56px; }
@@ -391,91 +367,66 @@
     <section id="works" aria-labelledby="works-title">
       <div class="wrap">
         <header class="section-head reveal">
-          <h2 id="works-title">AI作品</h2>
+          <h2 id="works-title">作品</h2>
         </header>
 
-        <div class="cards">
-          <!-- Card 1 -->
-          <article class="card reveal">
-            <div class="card-preview preview-lia">
-              <img src="./assets/previews/lia.jpg" alt="LIA 社区运营平台真实界面截图" loading="lazy">
+        <div class="works-groups">
+          <section class="works-group app reveal" aria-labelledby="wg-app">
+            <div class="works-group-head">
+              <span class="works-group-num">01</span>
+              <h3 id="wg-app">应用</h3>
+              <span class="works-group-count">2 个</span>
             </div>
-            <div class="card-body">
-              <ul class="tags" aria-label="作品分类">
-                <li class="tag tag-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>社区运营</li>
-                <li class="tag tag-mint">Web App</li>
-              </ul>
-              <h3>LIA 社区运营平台</h3>
-              <p>面向住客的社区活动平台：活动浏览、报名与回顾一站式呈现，让社区运营更有序、居民参与更方便。</p>
-              <ul class="features" aria-label="作品特点"><li>活动管理</li><li>在线报名</li><li>云端部署</li></ul>
-              <p class="card-award"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>获 ABC 美好社会咨询社 AI 向善实战营最佳作品、最佳个人</p>
-              <a class="card-link" href="https://lia-community-ops-d8d0uj220d6c66-1499054183.tcloudbaseapp.com/resident/activities.html" target="_blank" rel="noopener noreferrer" aria-label="查看 LIA 社区运营平台（在新窗口打开）">
-                查看作品
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-              </a>
+            <article class="work-item">
+              <h4>活动管理</h4>
+              <p>面向住客的社区活动平台，活动浏览、报名与回顾一站式呈现，让社区运营更有序、居民参与更方便。</p>
+              <a class="work-link" href="https://lia-community-ops-d8d0uj220d6c66-1499054183.tcloudbaseapp.com/resident/activities.html" target="_blank" rel="noopener noreferrer" aria-label="查看 活动管理（在新窗口打开）">查看作品 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            </article>
+            <article class="work-item">
+              <h4>找问卷</h4>
+              <p>面向社科学生的问卷与量表检索平台，收录 140 个条目、覆盖 14 个学科，支持多词检索与三份量表并排对比。</p>
+              <a class="work-link" href="https://wintermoon123.github.io/findQ/" target="_blank" rel="noopener noreferrer" aria-label="查看 找问卷（在新窗口打开）">查看作品 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            </article>
+          </section>
+          <section class="works-group test reveal" aria-labelledby="wg-test">
+            <div class="works-group-head">
+              <span class="works-group-num">02</span>
+              <h3 id="wg-test">测试</h3>
+              <span class="works-group-count">3 个</span>
             </div>
-          </article>
-
-          <!-- Card 2 -->
-          <article class="card reveal">
-            <div class="card-preview preview-corn">
-              <img src="./assets/previews/corn.jpg" alt="百变玉米真实界面截图" loading="lazy">
+            <article class="work-item">
+              <h4>当阅读遇到 MBTI</h4>
+              <p>基于阅读倾向四元模型，24 道题探索你和文本相遇的方式，并匹配专属书单；趣味偏好测试，非人格测评。</p>
+              <a class="work-link" href="https://wintermoon123.github.io/readmbti/" target="_blank" rel="noopener noreferrer" aria-label="查看 当阅读遇到 MBTI（在新窗口打开）">查看作品 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            </article>
+            <article class="work-item">
+              <h4>重生之明朝官场</h4>
+              <p>15 题五维特质趣味测试，穿越明朝官场，看看你会成为哪一类人物。</p>
+              <a class="work-link" href="https://wintermoon123.github.io/mingchao/" target="_blank" rel="noopener noreferrer" aria-label="查看 重生之明朝官场（在新窗口打开）">查看作品 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            </article>
+            <article class="work-item">
+              <h4>解锁你的中医体质</h4>
+              <p>依据《中医体质分类与判定》九种体质框架，27 题辨识主导体质、兼夹倾向与日常调养方向。</p>
+              <a class="work-link" href="https://wintermoon123.github.io/constitution/" target="_blank" rel="noopener noreferrer" aria-label="查看 解锁你的中医体质（在新窗口打开）">查看作品 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            </article>
+          </section>
+          <section class="works-group game reveal" aria-labelledby="wg-game">
+            <div class="works-group-head">
+              <span class="works-group-num">03</span>
+              <h3 id="wg-game">游戏</h3>
+              <span class="works-group-count">2 个</span>
             </div>
-            <div class="card-body">
-              <ul class="tags" aria-label="作品分类">
-                <li class="tag tag-peach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3c2 3 3 6 3 9a3 3 0 0 1-6 0c0-3 1-6 3-9z"/><path d="M12 21v-5"/></svg>环保教育</li>
-                <li class="tag tag-mint">互动游戏</li>
-              </ul>
-              <h3>百变玉米</h3>
+            <article class="work-item">
+              <h4>百变玉米</h4>
               <p>把农产品与环保理念装进卡牌收集游戏：卡牌、商店、农户故事、每日一题，让公益变得可玩、可分享。</p>
-              <ul class="features" aria-label="作品特点"><li>卡牌收集</li><li>每日答题</li><li>积分体系</li></ul>
-              <p class="card-award award-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c0-6 4-11 12-12"/><path d="M16 8c2-2 4-2 5-2 0 4-2 7-6 8"/><path d="M4 20c3-1 6-3 8-6"/></svg>诺路环保循塑 100 项目</p>
-              <a class="card-link" href="https://wintermoon123.github.io/baibianyumi" target="_blank" rel="noopener noreferrer" aria-label="查看百变玉米（在新窗口打开）">
-                查看作品
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <!-- Card 3：暂时隐藏，去掉 hidden 即可恢复 -->
-          <article class="card reveal" hidden>
-            <div class="card-preview preview-en">
-              <img src="./assets/previews/en.jpg" alt="英语情境闯关真实界面截图" loading="lazy">
-            </div>
-            <div class="card-body">
-              <ul class="tags" aria-label="作品分类">
-                <li class="tag tag-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>语言学习</li>
-                <li class="tag tag-blue">AI 应用</li>
-              </ul>
-              <h3>英语情境闯关</h3>
-              <p>十个真实情境，用英语把一件事办成。进度条反映任务完成度，决策点用符号区分对错，AI 点评即时反馈。</p>
-              <ul class="features" aria-label="作品特点"><li>情境闯关</li><li>AI 点评</li><li>生词本</li></ul>
-              <a class="card-link" href="https://wintermoon123.github.io/Englishroleplay" target="_blank" rel="noopener noreferrer" aria-label="查看英语情境闯关（在新窗口打开）">
-                查看作品
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <!-- Card 4：暂时隐藏，去掉 hidden 即可恢复 -->
-          <article class="card reveal" hidden>
-            <div class="card-preview preview-ko">
-              <img src="./assets/previews/ko.jpg" alt="韩语情境闯关真实界面截图" loading="lazy">
-            </div>
-            <div class="card-body">
-              <ul class="tags" aria-label="作品分类">
-                <li class="tag tag-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>语言学习</li>
-                <li class="tag tag-blue">AI 应用</li>
-              </ul>
-              <h3>韩语情境闯关</h3>
-              <p>十个真实情境，用韩语把一件事办成。不只说对，还要说得体——进度条反映任务完成度，AI 点评即时反馈。</p>
-              <ul class="features" aria-label="作品特点"><li>情境闯关</li><li>AI 点评</li><li>生词本</li></ul>
-              <a class="card-link" href="https://wintermoon123.github.io/Koreanroleplay" target="_blank" rel="noopener noreferrer" aria-label="查看韩语情境闯关（在新窗口打开）">
-                查看作品
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-              </a>
-            </div>
-          </article>
+              <a class="work-link" href="https://wintermoon123.github.io/baibianyumi" target="_blank" rel="noopener noreferrer" aria-label="查看 百变玉米（在新窗口打开）">查看作品 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            </article>
+            <article class="work-item">
+              <h4>东方茶韵</h4>
+              <p>以中国茶为背景的文化小游戏，走完种茶、采茶、制茶、泡茶四章，另有六大茶类科普与茶韵图鉴。</p>
+              <a class="work-link" href="https://wintermoon123.github.io/tea/" target="_blank" rel="noopener noreferrer" aria-label="查看 东方茶韵（在新窗口打开）">查看作品 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            </article>
+          </section>
         </div>
       </div>
     </section>
@@ -564,7 +515,6 @@
           '社会学背景的斜杠青年': '社會學背景的斜槓青年',
           '网站展示我的AI作品、费曼问题、推荐书单': '網站展示我的AI作品、費曼問題、推薦書單',
           '持续更新中...': '持續更新中...',
-          'AI作品': 'AI作品',
           '社区运营': '社區營運', 'LIA 社区运营平台': 'LIA 社區營運平台',
           '面向住客的社区活动平台：活动浏览、报名与回顾一站式呈现，让社区运营更有序、居民参与更方便。': '面向住客的社區活動平台：活動瀏覽、報名與回顧一站式呈現，讓社區營運更有秩序、居民參與更方便。',
           '获 ABC 美好社会咨询社 AI 向善实战营最佳作品、最佳个人': '獲 ABC 美好社會諮詢社 AI 向善實戰營最佳作品、最佳個人',
@@ -605,7 +555,6 @@
           '社会学背景的斜杠青年': 'A slash career rooted in sociology',
           '网站展示我的AI作品、费曼问题、推荐书单': 'This site shows my AI projects, Feynman questions, and reading list',
           '持续更新中...': 'Continuously updated...',
-          'AI作品': 'AI Works',
           '社区运营': 'Community Ops', 'LIA 社区运营平台': 'LIA Community Platform',
           '面向住客的社区活动平台：活动浏览、报名与回顾一站式呈现，让社区运营更有序、居民参与更方便。': 'A community activity platform for residents: browse, sign up for and review events in one place, so operations stay organized and participation stays easy.',
           '获 ABC 美好社会咨询社 AI 向善实战营最佳作品、最佳个人': 'Best Project and Best Individual at the ABC AI for Good Bootcamp',
@@ -646,7 +595,6 @@
           '社会学背景的斜杠青年': '사회학 배경을 가진 슬래셔',
           '网站展示我的AI作品、费曼问题、推荐书单': '이 사이트는 제 AI 작품, 파인만 질문, 추천 도서를 보여줍니다',
           '持续更新中...': '계속 업데이트 중...',
-          'AI作品': 'AI 작품',
           '社区运营': '커뮤니티 운영', 'LIA 社区运营平台': 'LIA 커뮤니티 플랫폼',
           '面向住客的社区活动平台：活动浏览、报名与回顾一站式呈现，让社区运营更有序、居民参与更方便。': '입주민을 위한 커뮤니티 활동 플랫폼입니다. 활동 조회·신청·후기를 한곳에서 제공해 운영은 더 질서 있게, 참여는 더 쉽게 만듭니다.',
           '获 ABC 美好社会咨询社 AI 向善实战营最佳作品、最佳个人': 'ABC 美好社会咨询社 AI 선의 실전 캠프 최우수 작품·최우수 개인 수상',
@@ -687,7 +635,6 @@
           '社会学背景的斜杠青年': '社会学背景を持つスラッシュワーカー',
           '网站展示我的AI作品、费曼问题、推荐书单': 'このサイトでは AI 作品、ファインマン質問、推薦書を紹介しています',
           '持续更新中...': '継続的に更新中...',
-          'AI作品': 'AI 作品',
           '社区运营': 'コミュニティ運営', 'LIA 社区运营平台': 'LIA コミュニティプラットフォーム',
           '面向住客的社区活动平台：活动浏览、报名与回顾一站式呈现，让社区运营更有序、居民参与更方便。': '住民向けのコミュニティ活動プラットフォームです。活動の閲覧・申し込み・振り返りを一か所にまとめ、運営を整え、参加をもっと手軽にします。',
           '获 ABC 美好社会咨询社 AI 向善实战营最佳作品、最佳个人': 'ABC 美好社会咨询社 AI 向善実践キャンプで最優秀作品・最優秀個人を受賞',
@@ -736,7 +683,7 @@
           acceptNode: function (n) {
             if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
             var p = n.parentElement;
-            if (!p || p.closest('.card-preview, .nav-menu')) return NodeFilter.FILTER_REJECT;
+            if (!p || p.closest('.card-preview, .nav-menu, .works-groups')) return NodeFilter.FILTER_REJECT;
             if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
             return NodeFilter.FILTER_ACCEPT;
           }
