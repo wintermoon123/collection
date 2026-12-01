@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>阅读 · oo的主页</title>
-  <meta name="description" content="oo 的阅读：读过、摘录与推荐——读过的书与评分、喜欢的句子、跨领域的推荐书单。">
+  <meta name="description" content="oo 的阅读：想读、读过、摘录与推荐——想读的书、读过的书与评分、喜欢的句子、跨领域的推荐书单。">
   <style>
     /* ============ Design tokens（与主页同一套） ============ */
     :root {
@@ -196,23 +196,60 @@
     }
     html[lang="ja"] .note blockquote { font-size: .95rem; }
 
-    /* 同一出处的多条摘录：默认只显示第一条，其余折叠（按钮配色贴合便签纸） */
-    .quote-fold { margin-top: 14px; }
-    .quote-fold > summary {
-      list-style: none; cursor: pointer;
+    /* 同一出处：卡片只显示第一条，点按钮弹出完整摘录窗口（按钮配色贴合便签纸） */
+    .quote-open-btn {
+      margin-top: 14px; cursor: pointer; font-family: inherit;
       display: inline-flex; align-items: center; gap: 8px;
       min-height: 36px; padding: 5px 12px;
       border: 1px solid var(--note-line); border-radius: 6px;
       background: var(--note-tape);
       color: var(--note-ink); font-weight: 800; font-size: .82rem;
     }
-    .quote-fold > summary::-webkit-details-marker { display: none; }
-    .quote-fold > summary::after { content: "\25BE"; font-size: .9em; transition: transform .18s ease; }
-    .quote-fold[open] > summary::after { transform: rotate(180deg); }
-    .quote-fold > summary:hover { background: var(--note-bg-2); }
-    .quote-fold:not([open]) > .quote-extra { display: none; }
-    .quote-extra .note-quote {
-      margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--note-line);
+    .quote-open-btn::after { content: "\2197"; font-size: .95em; }
+    .quote-open-btn:hover { background: var(--note-bg-2); }
+
+    /* ============ 摘录弹窗（原生 dialog，独立窗口全量展示） ============ */
+    .quote-modal {
+      width: min(720px, calc(100% - 32px)); max-width: none;
+      padding: 0; border: 1px solid var(--border-soft); border-radius: 14px;
+      background: var(--surface); color: var(--text);
+      box-shadow: 0 24px 64px rgba(0,0,0,.28);
+    }
+    .quote-modal::backdrop { background: rgba(9,14,26,.58); backdrop-filter: blur(3px); }
+    .quote-modal-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+      padding: 22px 26px 18px; border-bottom: 1px solid var(--border-soft);
+    }
+    .quote-modal-head h3 { margin: 0; font-size: 1.15rem; font-weight: 800; }
+    .quote-modal-head p { margin: 6px 0 0; font-size: .78rem; color: var(--text-muted); font-weight: 600; }
+    .quote-modal-close {
+      flex: none; width: 34px; height: 34px; cursor: pointer; font-family: inherit;
+      border: 1px solid var(--border-soft); border-radius: 8px;
+      background: var(--surface-2); color: var(--text);
+      font-size: 1.3rem; line-height: 1;
+    }
+    .quote-modal-close:hover { border-color: var(--primary); color: var(--primary); }
+    .quote-modal-body {
+      padding: 22px 26px 26px; max-height: calc(82vh - 110px);
+      overflow-y: auto; overscroll-behavior: contain;
+    }
+    .quote-modal :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .quote-modal .quote-modal-body:focus,
+    .quote-modal .quote-modal-body:focus-visible { outline: none; }
+    .modal-quote {
+      margin: 0 0 14px; padding: 16px 18px;
+      background: linear-gradient(160deg, var(--note-bg) 0%, var(--note-bg-2) 100%);
+      border: 1px solid var(--note-line); border-radius: 3px 10px 3px 10px;
+      color: var(--note-ink);
+      font-size: .98rem; line-height: 1.85; letter-spacing: .01em;
+      white-space: pre-line;
+    }
+    .modal-quote:last-child { margin-bottom: 0; }
+    html[lang="ja"] .modal-quote { font-size: .92rem; }
+    @media (max-width: 680px) {
+      .quote-modal { width: calc(100% - 24px); }
+      .quote-modal-head { padding: 18px 18px 14px; }
+      .quote-modal-body { padding: 16px 18px 20px; max-height: calc(88vh - 96px); }
     }
 
     /* ============ Book quote cards（按书聚合的摘录卡，全文平铺） ============ */
@@ -290,7 +327,7 @@
       background: var(--tag-blue-bg); color: var(--tag-blue-text);
     }
 
-    /* ============ Reading blocks（读过 / 摘录 / 推荐，从上至下铺开） ============ */
+    /* ============ Reading blocks（想读 / 读过 / 摘录 / 推荐，从上至下铺开） ============ */
     section.block { padding: 56px 0; }
     .block-head { margin-bottom: 30px; max-width: 62ch; }
 
@@ -351,6 +388,31 @@
       border: 2px solid var(--border); border-radius: var(--radius);
     }
 
+    /* ============ Want to read（想读） ============ */
+    /* 条目带「想读理由」等较长文字，用横向宽卡；两列排布，窄屏单列 */
+    #wantGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .want-card { flex-direction: row; }
+    .want-card .book-cover {
+      flex: 0 0 34%; width: 34%; align-self: flex-start;
+      border-bottom: 0; border-right: 2px solid var(--border-soft);
+    }
+    .want-card .book-body { flex: 1 1 auto; min-width: 0; padding: 16px 18px 18px; }
+    .want-meta { color: var(--text-muted); font-size: .74rem; font-weight: 600; margin: 0 0 10px; }
+    .want-reason {
+      color: var(--text-muted); font-size: .8rem; line-height: 1.55; margin: 0 0 14px;
+      padding-left: 10px; border-left: 3px solid var(--tag-blue-bg);
+    }
+    .want-reason strong { color: var(--primary); font-weight: 800; margin-right: 6px; }
+    .want-foot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+    .want-foot .book-link { flex: 1 1 auto; }
+    .want-source {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      min-height: 38px; padding: 6px 10px; border: 2px solid var(--border-soft); border-radius: 8px;
+      color: var(--text-muted); font-weight: 800; font-size: .78rem; text-decoration: none;
+    }
+    .want-source:hover { border-color: var(--primary); color: var(--primary); }
+    .want-source svg { width: 13px; height: 13px; }
+
     /* ============ Footer ============ */
     .site-footer { padding: 26px 0; color: var(--text-muted); font-size: .9rem; }
     .footer-inner { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
@@ -363,7 +425,7 @@
 
     /* ============ Responsive ============ */
     @media (max-width: 1080px) { .books { grid-template-columns: repeat(4, 1fr); } }
-    @media (max-width: 900px) { .books { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 900px) { .books { grid-template-columns: repeat(3, 1fr); } #wantGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 680px) {
       body { font-size: 16px; }
       .wrap { width: min(var(--wrap), calc(100% - 32px)); }
@@ -373,11 +435,16 @@
       .site-nav a { padding: 8px 10px; font-size: .9rem; white-space: nowrap; }
       .hero { padding: 40px 0 44px; }
       .books { grid-template-columns: repeat(2, 1fr); gap: 14px 12px; }
+      #wantGrid { grid-template-columns: 1fr; }
+      /* 窄屏继续保持横向卡，避免 15 本把页面拉得过长 */
+      .want-card .book-cover { flex-basis: 30%; width: 30%; max-height: 240px; }
+      .want-card .book-body { padding: 11px 12px 13px; }
       .book-body { padding: 11px 12px 13px; }
       .book-title { font-size: .92rem; }
       .book-author { font-size: .75rem; margin-bottom: 7px; }
       .book-desc { font-size: .78rem; margin-bottom: 10px; }
       .book-link { font-size: .8rem; min-height: 36px; padding: 6px 10px; }
+      .want-source { font-size: .76rem; min-height: 36px; padding: 6px 9px; }
       .note { flex-basis: 100%; max-width: none; }
       .book-note-head { margin-bottom: 10px; padding-bottom: 8px; }
       .filter-row { flex-direction: column; gap: 14px; }
@@ -440,6 +507,16 @@
       </div>
     </section>
 
+    <!-- 想读（顺序在最前） -->
+    <section id="want" class="block" aria-labelledby="want-title">
+      <div class="wrap">
+        <div class="block-head reveal">
+          <h2 id="want-title">想读</h2>
+        </div>
+        <div class="books" id="wantGrid" aria-label="想读"></div>
+      </div>
+    </section>
+
     <!-- 读过 -->
     <section id="read" class="block" aria-labelledby="read-title">
       <div class="wrap">
@@ -486,6 +563,20 @@
     </div>
   </footer>
 
+  <!-- 摘录弹窗：点开后完整显示这本书 / 这个作者的所有摘录 -->
+  <dialog id="quoteModal" class="quote-modal" aria-labelledby="quoteModalTitle">
+    <div class="quote-modal-head">
+      <div>
+        <h3 id="quoteModalTitle"></h3>
+        <p id="quoteModalCount"></p>
+      </div>
+      <button type="button" class="quote-modal-close" id="quoteModalClose" aria-label="关闭">×</button>
+    </div>
+    <div class="quote-modal-body" id="quoteModalBody" tabindex="-1"></div>
+  </dialog>
+
+  <!-- 想读数据：由「推荐书单/want-to-read.js」提供，新增一条即加一张卡 -->
+  <script src="./want-to-read.js"></script>
   <!-- 读过数据：由「推荐书单/read-books.js」提供 -->
   <script src="./read-books.js"></script>
   <!-- 书单数据：由「推荐书单/books.js」提供，更新数据文件即可更新本页 -->
@@ -512,11 +603,11 @@
       ];
 
       var UI = {
-        'zh-Hans': { themeDark: '切换到深色模式', themeLight: '切换到浅色模式', langAria: '切换语言', langMenuLabel: '语言', title: '阅读 · oo的主页', desc: 'oo 的阅读：读过、摘录与推荐——读过的书与评分、喜欢的句子、跨领域的推荐书单。' },
-        'zh-Hant': { themeDark: '切換到深色模式', themeLight: '切換到淺色模式', langAria: '切換語言', langMenuLabel: '語言', title: '閱讀 · oo 的首頁', desc: 'oo 的閱讀：讀過、摘錄與推薦——讀過的書與評分、喜歡的句子、跨領域的推薦書單。' },
-        'en': { themeDark: 'Switch to dark mode', themeLight: 'Switch to light mode', langAria: 'Change language', langMenuLabel: 'Language', title: "Reading · oo's home", desc: "oo's reading: read, quotes and picks — books with ratings, favorite lines and a reading list across fields." },
-        'ko': { themeDark: '어두운 모드로 전환', themeLight: '밝은 모드로 전환', langAria: '언어 변경', langMenuLabel: '언어', title: '읽기 · oo의 홈', desc: 'oo의 읽기: 읽은 책, 발췌, 추천 — 별점이 있는 읽은 책, 좋아하는 문장, 여러 분야의 추천 도서.' },
-        'ja': { themeDark: 'ダークモードに切り替え', themeLight: 'ライトモードに切り替え', langAria: '言語を変更', langMenuLabel: '言語', title: '読書 · oo のホーム', desc: 'oo の読書：読んだ本、抜粋、おすすめ —— 評価付きの読書記録、好きな一節、さまざまな分野の推薦図書。' }
+        'zh-Hans': { themeDark: '切换到深色模式', themeLight: '切换到浅色模式', langAria: '切换语言', langMenuLabel: '语言', title: '阅读 · oo的主页', desc: 'oo 的阅读：想读、读过、摘录与推荐——想读的书、读过的书与评分、喜欢的句子、跨领域的推荐书单。' },
+        'zh-Hant': { themeDark: '切換到深色模式', themeLight: '切換到淺色模式', langAria: '切換語言', langMenuLabel: '語言', title: '閱讀 · oo 的首頁', desc: 'oo 的閱讀：想讀、讀過、摘錄與推薦——想讀的書、讀過的書與評分、喜歡的句子、跨領域的推薦書單。' },
+        'en': { themeDark: 'Switch to dark mode', themeLight: 'Switch to light mode', langAria: 'Change language', langMenuLabel: 'Language', title: "Reading · oo's home", desc: "oo's reading: want to read, read, quotes and picks — a wishlist, books with ratings, favorite lines and a reading list across fields." },
+        'ko': { themeDark: '어두운 모드로 전환', themeLight: '밝은 모드로 전환', langAria: '언어 변경', langMenuLabel: '언어', title: '읽기 · oo의 홈', desc: 'oo의 읽기: 읽고 싶은 책, 읽은 책, 발췌, 추천 — 위시리스트, 별점이 있는 읽은 책, 좋아하는 문장, 여러 분야의 추천 도서.' },
+        'ja': { themeDark: 'ダークモードに切り替え', themeLight: 'ライトモードに切り替え', langAria: '言語を変更', langMenuLabel: '言語', title: '読書 · oo のホーム', desc: 'oo の読書：読みたい本、読んだ本、抜粋、おすすめ —— 積読リスト、評価付きの読書記録、好きな一節、さまざまな分野の推薦図書。' }
       };
 
       /* 书卡里的文字由 JS 渲染，切语言时按这里取词并重绘 */
@@ -538,20 +629,29 @@
       };
       var MONTH_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-      /* 摘录卡与折叠按钮的文字（JS 动态渲染，切语言时按这里取词） */
+      /* 摘录卡与弹窗的文字（JS 动态渲染，切语言时按这里取词） */
       var QUOTE_UI = {
-        'zh-Hans': { count: '{n} 条摘录', more: '展开其余 {n} 条', less: '收起' },
-        'zh-Hant': { count: '{n} 條摘錄', more: '展開其餘 {n} 條', less: '收起' },
-        'en': { count: '{n} quotes', more: 'Show {n} more', less: 'Show less' },
-        'ko': { count: '인용 {n}개', more: '나머지 {n}개 보기', less: '접기' },
-        'ja': { count: '引用 {n}件', more: '残り {n}件を表示', less: '閉じる' }
+        'zh-Hans': { count: '{n} 条摘录', viewAll: '查看全部 {n} 条摘录', modalCount: '共 {n} 条摘录', close: '关闭' },
+        'zh-Hant': { count: '{n} 條摘錄', viewAll: '查看全部 {n} 條摘錄', modalCount: '共 {n} 條摘錄', close: '關閉' },
+        'en': { count: '{n} quotes', viewAll: 'View all {n} quotes', modalCount: '{n} quotes in total', close: 'Close' },
+        'ko': { count: '인용 {n}개', viewAll: '인용 {n}개 모두 보기', modalCount: '총 {n}개의 인용', close: '닫기' },
+        'ja': { count: '引用 {n}件', viewAll: '引用 {n}件をすべて見る', modalCount: '全 {n}件の引用', close: '閉じる' }
+      };
+
+      /* 「想读」卡片文字（JS 动态渲染，切语言时按这里取词） */
+      var WANT_UI = {
+        'zh-Hans': { added: '{d} 加入', reason: '想读理由', view: '去豆瓣查看', source: '新书首发', empty: '还没有想读的书。', aria: '查看《{t}》在豆瓣的页面（在新窗口打开）', ariaSource: '查看《{t}》的来源文章（在新窗口打开）' },
+        'zh-Hant': { added: '{d} 加入', reason: '想讀理由', view: '去豆瓣查看', source: '新書首發', empty: '還沒有想讀的書。', aria: '查看《{t}》在豆瓣的頁面（在新視窗開啟）', ariaSource: '查看《{t}》的來源文章（在新視窗開啟）' },
+        'en': { added: 'Added {d}', reason: 'Why', view: 'View on Douban', source: 'Announcement', empty: 'Nothing on the wishlist yet.', aria: 'Open {t} on Douban (opens in a new window)', ariaSource: 'Read the announcement for {t} (opens in a new window)' },
+        'ko': { added: '{d} 추가', reason: '읽고 싶은 이유', view: '더우반에서 보기', source: '신간 소식', empty: '아직 읽고 싶은 책이 없습니다.', aria: '{t}의 더우반 페이지 열기(새 창에서 열림)', ariaSource: '{t}의 출처 글 열기(새 창에서 열림)' },
+        'ja': { added: '{d} 追加', reason: '読みたい理由', view: '豆瓣で見る', source: '新刊案内', empty: 'まだ読みたい本がありません。', aria: '『{t}』の豆瓣ページを開く（新しいウィンドウで開きます）', ariaSource: '『{t}』の紹介記事を開く（新しいウィンドウで開きます）' }
       };
 
       var TEXT = {
         'zh-Hant': {
           'oo的主页': 'oo 的首頁', '作品': '作品', '10 问': '10 問', '书单': '書單',
           '跳到主要内容': '跳到主要內容', '推荐书单': '推薦書單',
-          '阅读': '閱讀', '读过': '讀過', '摘录': '摘錄', '推荐': '推薦', '阅读栏目': '閱讀欄目',
+          '阅读': '閱讀', '想读': '想讀', '读过': '讀過', '摘录': '摘錄', '推荐': '推薦', '阅读栏目': '閱讀欄目',
           '社会科学': '社會科學', '自助': '自助', '书单分类': '書單分類', '出版年份': '出版年份', '领域': '領域', '按出版年份筛选': '依出版年份篩選',
           '回到顶部 ↑': '回到頂端 ↑', 'oo的主页，返回主页': 'oo 的首頁，返回首頁', '主导航': '主要導覽',
           '书单正在加载……': '書單正在載入……', '关闭': '關閉'
@@ -559,7 +659,7 @@
         'en': {
           'oo的主页': "oo's home", '作品': 'Works', '10 问': '10 questions', '书单': 'Reading list',
           '跳到主要内容': 'Skip to main content', '推荐书单': 'Reading list',
-          '阅读': 'Reading', '读过': 'Read', '摘录': 'Quotes', '推荐': 'Picks', '阅读栏目': 'Reading sections',
+          '阅读': 'Reading', '想读': 'Want to read', '读过': 'Read', '摘录': 'Quotes', '推荐': 'Picks', '阅读栏目': 'Reading sections',
           '社会科学': 'Social science', '自助': 'Self-help', '书单分类': 'Book categories', '出版年份': 'Publication year', '领域': 'Category', '按出版年份筛选': 'Filter by publication year',
           '回到顶部 ↑': 'Back to top ↑', 'oo的主页，返回主页': "oo's home, back to home", '主导航': 'Main navigation',
           '书单正在加载……': 'Loading the list…', '关闭': 'Close'
@@ -567,7 +667,7 @@
         'ko': {
           'oo的主页': 'oo의 홈', '作品': '작품', '10 问': '10가지 질문', '书单': '추천 도서',
           '跳到主要内容': '본문으로 건너뛰기', '推荐书单': '추천 도서 목록',
-          '阅读': '읽기', '读过': '읽은 책', '摘录': '발췌', '推荐': '추천', '阅读栏目': '읽기 섹션',
+          '阅读': '읽기', '想读': '읽고 싶은 책', '读过': '읽은 책', '摘录': '발췌', '推荐': '추천', '阅读栏目': '읽기 섹션',
           '社会科学': '사회과학', '自助': '자기계발', '书单分类': '도서 분류', '出版年份': '출판 연도', '领域': '분야', '按出版年份筛选': '출판 연도별 필터',
           '回到顶部 ↑': '맨 위로 ↑', 'oo的主页，返回主页': 'oo의 홈, 홈으로 돌아가기', '主导航': '주 메뉴',
           '书单正在加载……': '목록을 불러오는 중…', '关闭': '닫기'
@@ -575,7 +675,7 @@
         'ja': {
           'oo的主页': 'oo のホーム', '作品': '作品', '10 问': '10 の問い', '书单': '推薦図書',
           '跳到主要内容': 'メインコンテンツへスキップ', '推荐书单': '推薦図書リスト',
-          '阅读': '読書', '读过': '読んだ本', '摘录': '抜粋', '推荐': 'おすすめ', '阅读栏目': '読書セクション',
+          '阅读': '読書', '想读': '読みたい本', '读过': '読んだ本', '摘录': '抜粋', '推荐': 'おすすめ', '阅读栏目': '読書セクション',
           '社会科学': '社会科学', '自助': '自己啓発', '书单分类': '図書の分類', '出版年份': '出版年', '领域': '分野', '按出版年份筛选': '出版年で絞り込む',
           '回到顶部 ↑': 'トップへ戻る ↑', 'oo的主页，返回主页': 'oo のホーム、ホームへ戻る', '主导航': 'メインナビ',
           '书单正在加载……': 'リストを読み込み中…', '关闭': '閉じる'
@@ -693,8 +793,72 @@
         return groups;
       }
 
-      /* 记录每组的展开状态，切换语言重绘后保持 */
-      var quoteOpen = Object.create(null);
+      /* 摘录弹窗：记录当前打开的出处，切语言时重绘窗口内容 */
+      var quoteModal = document.getElementById('quoteModal');
+      var quoteModalTitle = document.getElementById('quoteModalTitle');
+      var quoteModalCount = document.getElementById('quoteModalCount');
+      var quoteModalBody = document.getElementById('quoteModalBody');
+      var quoteModalClose = document.getElementById('quoteModalClose');
+      var activeQuoteKey = null;
+      var prevBodyOverflow = '';
+      var modalScrollLocked = false;
+
+      function fillQuoteModal(lang) {
+        if (activeQuoteKey == null) return;
+        var g = groupQuotes().filter(function (x) { return x.key === activeQuoteKey; })[0];
+        if (!g) return;
+        var U = QUOTE_UI[lang] || QUOTE_UI['zh-Hans'];
+        quoteModalTitle.textContent = localized(g.items[0].author, lang);
+        quoteModalCount.textContent = U.modalCount.replace('{n}', String(g.items.length));
+        quoteModalClose.setAttribute('aria-label', U.close);
+        quoteModalBody.innerHTML = '';
+        g.items.forEach(function (q) {
+          quoteModalBody.appendChild(el('blockquote', 'modal-quote', localized(q.text, lang)));
+        });
+        quoteModalBody.scrollTop = 0;
+      }
+
+      function onQuoteModalClosed() {
+        if (modalScrollLocked) {
+          document.body.style.overflow = prevBodyOverflow;
+          modalScrollLocked = false;
+        }
+        activeQuoteKey = null;
+      }
+
+      function openQuoteModal(key, lang) {
+        activeQuoteKey = key;
+        fillQuoteModal(lang);
+        if (quoteModal && !quoteModal.open) {
+          if (!modalScrollLocked) {
+            prevBodyOverflow = document.body.style.overflow;
+            document.body.style.overflow = 'hidden';
+            modalScrollLocked = true;
+          }
+          if (typeof quoteModal.showModal === 'function') quoteModal.showModal();
+          else quoteModal.setAttribute('open', '');
+          /* 焦点落在可滚动正文区，便于键盘滚动，也避免关闭按钮出现醒目焦点框 */
+          if (quoteModalBody) quoteModalBody.focus();
+        }
+      }
+
+      function closeQuoteModal() {
+        if (!quoteModal || !quoteModal.open) return;
+        if (typeof quoteModal.close === 'function') quoteModal.close();
+        else quoteModal.removeAttribute('open');
+        /* 同步复原，close 事件再兜底 Esc（onQuoteModalClosed 幂等） */
+        onQuoteModalClosed();
+      }
+
+      if (quoteModalClose) quoteModalClose.addEventListener('click', closeQuoteModal);
+      if (quoteModal) {
+        /* 点击遮罩 / 空白处关闭；Esc 由原生 dialog 处理，统一在 close 事件收尾 */
+        quoteModal.addEventListener('click', function (e) {
+          if (e.target === quoteModal) closeQuoteModal();
+        });
+        quoteModal.addEventListener('close', onQuoteModalClosed);
+      }
+
       function renderQuotes(lang) {
         if (!quoteBoard) return;
         var U = QUOTE_UI[lang] || QUOTE_UI['zh-Hans'];
@@ -709,27 +873,18 @@
           head.appendChild(el('span', 'book-note-count', U.count.replace('{n}', String(count))));
           card.appendChild(head);
 
-          /* 同一出处默认只显示第一条，其余折叠在 details 中 */
+          /* 卡片只显示第一条；点按钮弹出独立窗口，完整展示该出处全部摘录 */
           card.appendChild(el('blockquote', 'note-quote', localized(g.items[0].text, lang)));
           if (count > 1) {
-            var det = el('details', 'quote-fold');
-            det.open = !!quoteOpen[g.key];
-            var sum = el('summary', 'quote-fold-btn');
-            var extra = el('div', 'quote-extra');
-            g.items.slice(1).forEach(function (q) {
-              extra.appendChild(el('blockquote', 'note-quote', localized(q.text, lang)));
-            });
-            function sync() {
-              sum.textContent = det.open ? U.less : U.more.replace('{n}', String(count - 1));
-            }
-            det.addEventListener('toggle', function () { quoteOpen[g.key] = det.open; sync(); });
-            sync();
-            det.appendChild(sum);
-            det.appendChild(extra);
-            card.appendChild(det);
+            var btn = el('button', 'quote-open-btn', U.viewAll.replace('{n}', String(count)));
+            btn.type = 'button';
+            btn.addEventListener('click', function () { openQuoteModal(g.key, lang); });
+            card.appendChild(btn);
           }
           quoteBoard.appendChild(card);
         });
+        /* 弹窗打开时切语言，同步重绘窗口内容 */
+        if (quoteModal && quoteModal.open) fillQuoteModal(lang);
       }
 
       function makeBook(b) {
@@ -763,6 +918,77 @@
         body.appendChild(link);
         a.appendChild(body);
         return a;
+      }
+
+      // ===== 「想读」渲染：数据来自 want-to-read.js =====
+      var wantGrid = document.getElementById('wantGrid');
+      var wants = window.WANT_TO_READ || [];
+      function makeWantCard(b, lang) {
+        var U = WANT_UI[lang] || WANT_UI['zh-Hans'];
+        var card = el('article', 'book want-card reveal');
+
+        var coverBox = el('div', 'book-cover');
+        if (b.cover) {
+          var img = el('img');
+          img.src = b.cover; img.alt = b.title; img.loading = 'lazy';
+          coverBox.appendChild(img);
+        } else {
+          coverBox.appendChild(el('div', 'cover-fallback', b.title));
+        }
+        card.appendChild(coverBox);
+
+        var body = el('div', 'book-body');
+        body.appendChild(el('h3', 'book-title', b.title));
+        var byline = [b.author, b.year].filter(Boolean).join(' · ');
+        if (byline) body.appendChild(el('p', 'book-author', byline));
+
+        var note = localized(b.note, lang);
+        var added = b.added ? U.added.replace('{d}', b.added) : '';
+        var meta = [note, added].filter(Boolean).join(' · ');
+        if (meta) body.appendChild(el('p', 'want-meta', meta));
+
+        var desc = localized(b.desc, lang);
+        if (desc) body.appendChild(el('p', 'book-desc', desc));
+
+        var reason = localized(b.reason, lang);
+        if (reason) {
+          var rp = el('p', 'want-reason');
+          rp.appendChild(el('strong', '', U.reason));
+          rp.appendChild(document.createTextNode(reason));
+          body.appendChild(rp);
+        }
+
+        var foot = el('div', 'want-foot');
+        if (b.url) {
+          var dl = el('a', 'book-link');
+          dl.href = b.url; dl.target = '_blank'; dl.rel = 'noopener noreferrer';
+          dl.setAttribute('aria-label', U.aria.replace('{t}', b.title));
+          dl.appendChild(el('span', '', U.view));
+          dl.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>');
+          foot.appendChild(dl);
+        }
+        if (b.source) {
+          var sl = el('a', 'want-source');
+          sl.href = b.source; sl.target = '_blank'; sl.rel = 'noopener noreferrer';
+          sl.setAttribute('aria-label', U.ariaSource.replace('{t}', b.title));
+          sl.appendChild(document.createTextNode(U.source));
+          sl.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>');
+          foot.appendChild(sl);
+        }
+        body.appendChild(foot);
+        card.appendChild(body);
+        return card;
+      }
+      function renderWants(lang) {
+        if (!wantGrid) return;
+        var U = WANT_UI[lang] || WANT_UI['zh-Hans'];
+        wantGrid.innerHTML = '';
+        if (!wants.length) {
+          wantGrid.appendChild(el('p', 'book-empty', U.empty));
+          return;
+        }
+        wants.forEach(function (b) { wantGrid.appendChild(makeWantCard(b, lang)); });
+        revealIn(wantGrid);
       }
 
       // ===== 出版年份筛选（数据来自 books.js 的 year 字段，每 5 年一组） =====
@@ -1039,6 +1265,7 @@
 
         applyTheme(theme);
         try { localStorage.setItem('oo-design-lang', code); } catch (e) {}
+        renderWants(code);
         renderReads(code);
         renderQuotes(code);
         renderYears();
