@@ -110,9 +110,10 @@
       a.el.setAttribute(a.attr, (tr != null) ? tr : a.orig);
     });
 
-    document.title = ui.title;
+    // 文章页可用 data-page-title / data-page-desc 保留自己的标题与描述；栏目页沿用字典文案
+    document.title = root.getAttribute('data-page-title') || ui.title;
     var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute('content', ui.desc);
+    if (md) md.setAttribute('content', root.getAttribute('data-page-desc') || ui.desc);
     langCurrent.textContent = lang.short;
     langBtn.setAttribute('aria-label', ui.langAria);
     langMenu.setAttribute('aria-label', ui.langMenuLabel);
