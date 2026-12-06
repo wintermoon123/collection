@@ -348,5 +348,21 @@ window.RECOMMEND_QUOTES = [
       ko: 'Company of One',
       ja: 'Company of One'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '今天的数字化运营已经通过核心产品的研发以及用户体验等工作获得更快速的业务成长。特别在用户的留存上，需要提高各个环节的转化效率，同时在各种渠道上进行优化，迅速用数据找到优化的方式，不断进化和迭代。因此，未来的数字化运营，将不再单纯以市场营销为核心，而是贯穿整个客户生命周期，通过各个部门间的协作为客户提供一个整体的、持续的最佳体验。',
+      'zh-Hant': '今天的數位化營運已經透過核心產品的研發以及使用者體驗等工作獲得更快速的業務成長。特別在使用者的留存上，需要提高各個環節的轉化效率，同時在各種通路上進行優化，迅速用數據找到優化的方式，不斷進化和迭代。因此，未來的數位化營運，將不再單純以市場行銷為核心，而是貫穿整個客戶生命週期，透過各個部門間的協作為客戶提供一個整體的、持續的最佳體驗。',
+      en: 'Today\'s digital operations already drive faster business growth through core product development and user experience work. User retention in particular calls for higher conversion efficiency at every stage, optimization across channels, and rapid, data-driven discovery of how to improve — with continuous evolution and iteration. The digital operations of the future, therefore, will no longer center solely on marketing; they will span the entire customer lifecycle, with departments collaborating to deliver an integrated, consistently excellent experience.',
+      ko: '오늘날의 디지털 운영은 핵심 제품 개발과 사용자 경험 개선 등을 통해 더 빠른 비즈니스 성장을 거두고 있다. 특히 사용자 유지 측면에서는 각 단계의 전환 효율을 높이고, 다양한 채널을 최적화하며, 데이터를 활용해 개선 방식을 신속히 찾아내 지속적으로 진화하고 반복해야 한다. 따라서 미래의 디지털 운영은 더 이상 마케팅만을 핵심으로 삼지 않고, 고객 생애 주기 전체에 걸쳐 부서 간 협력을 통해 고객에게 통합적이고 지속적인 최적의 경험을 제공할 것이다.',
+      ja: '今日のデジタル運用は、中核製品の開発やユーザー体験の改善などによって、より速い事業成長を実現している。特にユーザーの定着については、各段階の転換効率を高めるとともに、あらゆるチャネルで最適化を行い、データをもとに改善策を迅速に見つけ、進化と反復を続ける必要がある。したがって、今後のデジタル運用はもはやマーケティングだけを中心とするのではなく、顧客のライフサイクル全体にわたり、部門間の連携によって顧客に一貫した、継続的な最良の体験を提供するものとなる。'
+    },
+    author: {
+      'zh-Hans': '《增长黑客》',
+      'zh-Hant': '《增長黑客》',
+      en: 'Growth Hacker',
+      ko: '그로스 해커',
+      ja: 'グロースハッカー'
+    }
   }
 ];
