@@ -364,5 +364,21 @@ window.RECOMMEND_QUOTES = [
       ko: '그로스 해커',
       ja: 'グロースハッカー'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '倒金字塔结构：最重要的信息位于最顶端（常用于新闻行业）',
+      'zh-Hant': '倒金字塔結構：最重要的資訊位於最頂端（常用於新聞行業）',
+      en: 'The inverted pyramid structure: the most important information goes at the very top (a common structure in journalism).',
+      ko: '거꾸로 된 피라미드 구조: 가장 중요한 정보를 맨 위에 둔다(언론계에서 흔히 쓰는 방식).',
+      ja: '逆ピラミッド構造：最も重要な情報をいちばん上に置く（新聞業界でよく使われる）'
+    },
+    author: {
+      'zh-Hans': '《行为设计学：让创意更有黏性》',
+      'zh-Hant': '《行為設計學：讓創意更有黏性》',
+      en: 'Made to Stick',
+      ko: 'Made to Stick',
+      ja: 'Made to Stick'
+    }
   }
 ];
