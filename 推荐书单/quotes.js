@@ -396,5 +396,21 @@ window.RECOMMEND_QUOTES = [
       ko: 'Made to Stick',
       ja: 'Made to Stick'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '不确定性（即使是毫不相干的不确定性）会让人决策瘫痪',
+      'zh-Hant': '不確定性（即使是毫不相干的不確定性）會讓人決策癱瘓',
+      en: 'Uncertainty — even uncertainty that is completely irrelevant — can paralyze decision-making.',
+      ko: '불확실성은 (아무리 무관한 불확실성이라도) 사람의 의사결정을 마비시킨다.',
+      ja: '不確実性は（たとえまったく関係のない不確実性でも）人の意思決定を麻痺させる。'
+    },
+    author: {
+      'zh-Hans': '《行为设计学：让创意更有黏性》',
+      'zh-Hant': '《行為設計學：讓創意更有黏性》',
+      en: 'Made to Stick',
+      ko: 'Made to Stick',
+      ja: 'Made to Stick'
+    }
   }
 ];
