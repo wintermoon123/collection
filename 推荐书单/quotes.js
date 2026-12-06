@@ -380,5 +380,21 @@ window.RECOMMEND_QUOTES = [
       ko: 'Made to Stick',
       ja: 'Made to Stick'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '一篇稿子写得越久，就越容易迷失方向，会变得像盲人摸象一样，只见树木不见森林，最后连文章主旨都给忘了。',
+      'zh-Hant': '一篇稿子寫得越久，就越容易迷失方向，會變得像盲人摸象一樣，只見樹木不見森林，最後連文章主旨都給忘了。',
+      en: 'The longer you work on a piece of writing, the easier it is to lose your way — like the blind men and the elephant, seeing only the trees and not the forest, until at last you forget the main point of the article altogether.',
+      ko: '원고를 오래 쓸수록 방향을 잃기 쉽다. 장님이 코끼리를 만지는 것처럼 나무만 보고 숲은 보지 못하게 되고, 결국에는 글의 주제조차 잊어버린다.',
+      ja: '原稿を書き続けるほど、方向を見失いやすくなる。盲人が象を触るように木々ばかり見て森を見ず、最後には記事の主旨そのものを忘れてしまう。'
+    },
+    author: {
+      'zh-Hans': '《行为设计学：让创意更有黏性》',
+      'zh-Hant': '《行為設計學：讓創意更有黏性》',
+      en: 'Made to Stick',
+      ko: 'Made to Stick',
+      ja: 'Made to Stick'
+    }
   }
 ];
