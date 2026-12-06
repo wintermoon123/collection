@@ -5,7 +5,7 @@
    页面会自动更新，无需改 HTML。
 
    数据来源：豆瓣账号 mooon（165057710）「想读」标记，
-   通过 Frodo API 抓取（status=mark），同步时间 2026-12-01。
+   通过 Frodo API 抓取（status=mark），同步时间 2026-12-06。
    第一条《问题的力量》为手动添加（来自微信新书首发文章），
    不在豆瓣想读列表内。
 
@@ -32,7 +32,6 @@ window.WANT_TO_READ = [
     year:   "2026",
     cover:  "covers/39062027.jpg",
     url:    "https://book.douban.com/subject/39062027/",
-    source: "https://mp.weixin.qq.com/s/lJZg-8YOBq_GYeAqcVdZ-g",
     added:  "2026-12-01",
     note: {
       'zh-Hans': "机械工业出版社 · 2026-11 · 豆瓣暂无评分",
@@ -48,13 +47,7 @@ window.WANT_TO_READ = [
       ko: "AI 시대에는 답이 넘치지만 좋은 질문은 드물다. 어려운 비즈니스 문제를 다시 정의하는 25가지 사고 렌즈.",
       ja: "AI 時代には答えがあふれ、良き問いは希少になる。難題を組み替える 25 の思考レンズ。"
     },
-    reason: {
-      'zh-Hans': "想看看「提问」怎样被拆成一套可复制的团队方法，而不只是一次灵感。",
-      'zh-Hant': "想看看「提問」怎樣被拆成一套可複製的團隊方法，而不只是一次靈感。",
-      en: "Curious how questioning turns into a repeatable team practice, not a one-off flash of insight.",
-      ko: "질문이 어떻게 우연한 통찰이 아닌, 반복 가능한 팀의 방법론이 되는지 보고 싶다.",
-      ja: "「問い」が一瞬のひらめきではなく、再現可能なチームの方法になる過程を知りたい。"
-    }
+
   },
   {
     title:  "我在电诈园区当卧底",
