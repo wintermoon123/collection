@@ -1,13 +1,54 @@
 /* ============================================================
    阅读 · 读过 数据文件
    ------------------------------------------------------------
-   来源：豆瓣账号 mooon 的「读过」标记，导出时间为 2026-12-06。
+   来源：豆瓣账号 mooon 的「读过」标记，导出时间为 2026-12-17。
    stars  = 我的豆瓣星级（1–5）；rating = 豆瓣条目评分（可能为空）。
    comment = 我的豆瓣短评（有则全量展示）。
    新增月份只需在数组里追加对象，页面会按 date 自动分组。
    ============================================================ */
 
 window.RECENT_READS = [
+  {
+    date:   "2026-12-17",
+    title:  "敢于冲突",
+    author: "黄玉玲",
+    year:   "2025",
+    stars:  3,
+    rating: "7.1",
+    cover:  "covers/37287950.jpg",
+    url:    "https://book.douban.com/subject/37287950/"
+  },
+  {
+    date:   "2026-12-17",
+    title:  "零成本冲击",
+    author: "钵岭登",
+    year:   "2026",
+    stars:  3,
+    rating: "",
+    cover:  "",
+    url:    "https://book.douban.com/subject/39141303/"
+  },
+  {
+    date:   "2026-12-12",
+    title:  "增长黑客",
+    author: "Sean Ellis",
+    year:   "2017",
+    stars:  4,
+    rating: "8.2",
+    cover:  "covers/27593848.jpg",
+    comment: "可以直接看实战部分的内容",
+    url:    "https://book.douban.com/subject/27593848/"
+  },
+  {
+    date:   "2026-12-12",
+    title:  "一个人就是一个团队",
+    author: "萧大业 / 艾乐",
+    year:   "2026",
+    stars:  4,
+    rating: "9.6",
+    cover:  "covers/38548869.jpg",
+    url:    "https://book.douban.com/subject/38548869/"
+  },
   {
     date:   "2026-12-06",
     title:  "小而美",
