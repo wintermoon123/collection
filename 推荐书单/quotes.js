@@ -444,5 +444,21 @@ window.RECOMMEND_QUOTES = [
       ko: 'Made to Stick',
       ja: 'Made to Stick'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '要让学生投入某个新主题，你就得先点出一些他们已知的事情。',
+      'zh-Hant': '要讓學生投入某個新主題，你就得先點出一些他們已知的事情。',
+      en: 'To get students engaged with a new topic, you have to point out something they already know first.',
+      ko: '학생들이 새로운 주제에 몰입하게 하려면, 먼저 그들이 이미 알고 있는 것을 짚어 주어야 한다.',
+      ja: '学生を新しいテーマに引き込むには、まず彼らがすでに知っていることを指摘する必要がある。'
+    },
+    author: {
+      'zh-Hans': '《行为设计学：让创意更有黏性》',
+      'zh-Hant': '《行為設計學：讓創意更有黏性》',
+      en: 'Made to Stick',
+      ko: 'Made to Stick',
+      ja: 'Made to Stick'
+    }
   }
 ];
