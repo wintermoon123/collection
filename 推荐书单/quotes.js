@@ -412,5 +412,21 @@ window.RECOMMEND_QUOTES = [
       ko: 'Made to Stick',
       ja: 'Made to Stick'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '要想有效运用统计数字，请务必把握这个关键道理。统计数据本身多半没有意义，统计数据应该用来阐明某种关联。重要的是要让人记住这种关联，而不是数字本身。',
+      'zh-Hant': '要想有效運用統計數字，請務必把握這個關鍵道理。統計數據本身多半沒有意義，統計數據應該用來闡明某種關聯。重要的是要讓人記住這種關聯，而不是數字本身。',
+      en: 'To use statistics effectively, you must grasp this key principle: statistics are mostly meaningless in themselves; they should be used to illuminate a connection. What matters is that people remember the connection, not the numbers.',
+      ko: '통계를 효과적으로 활용하려면 이 핵심 원칙을 반드시 기억해야 한다. 통계 그 자체는 대부분 아무 의미가 없으며, 통계는 어떤 연관성을 밝히는 데 쓰여야 한다. 중요한 것은 숫자 자체가 아니라 사람들이 그 연관성을 기억하도록 만드는 것이다.',
+      ja: '統計数字を効果的に使うには、この重要な原則をしっかり押さえなければならない。統計そのものはたいてい意味を持たない。統計は何らかの関連を明らかにするために使うべきだ。大切なのは数字そのものではなく、その関連を人に覚えてもらうことである。'
+    },
+    author: {
+      'zh-Hans': '《行为设计学：让创意更有黏性》',
+      'zh-Hant': '《行為設計學：讓創意更有黏性》',
+      en: 'Made to Stick',
+      ko: 'Made to Stick',
+      ja: 'Made to Stick'
+    }
   }
 ];
