@@ -476,5 +476,21 @@ window.RECOMMEND_QUOTES = [
       ko: 'Made to Stick',
       ja: 'Made to Stick'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '有些事我们记得比较清楚，可能是因为它们唤起我们比较多的情感，而不是因为它们常发生；也可能是因为媒体报道得比较多（或许是它们有比较生动的画面），而不是因为它们比较普遍。“可获得性偏差”常会误导我们的直觉，让我们把不寻常的事当作寻常，把不可能的事当作可能。',
+      'zh-Hant': '有些事我們記得比較清楚，可能是因為它們喚起我們比較多的情感，而不是因為它們常發生；也可能是因為媒體報道得比較多（或許是它們有比較生動的畫面），而不是因為它們比較普遍。「可獲得性偏差」常會誤導我們的直覺，讓我們把不尋常的事當作尋常，把不可能的事當作可能。',
+      en: 'Some things we remember more clearly may be because they evoke more emotion in us, not because they happen often; or because the media covers them more (perhaps because they have more vivid images), not because they are more common. "Availability bias" often misleads our intuition, causing us to treat the unusual as usual and the impossible as possible.',
+      ko: '어떤 일을 더 또렷이 기억하는 것은 그 일이 자주 일어나서가 아니라 우리의 감정을 더 많이 자극하기 때문일 수 있고, 또 더 흔해서가 아니라 언론이 더 많이 보도해서(아마도 더 생생한 화면이 있어서)일 수 있다. "가용성 편향"은 우리의 직관을 자주 오도하여, 드문 일을 흔한 일로, 불가능한 일을 가능한 일로 착각하게 만든다.',
+      ja: 'あることをより鮮明に覚えているのは、それが頻繁に起こるからではなく、私たちの感情を強く呼び起こすからかもしれない。あるいは、より一般的だからではなく、メディアがより多く報道するから(おそらくより生動した映像があるから)かもしれない。「利用可能性バイアス」はしばしば直感を誤らせ、珍しいことを当たり前と、不可能なことを可能だと捉えさせる。'
+    },
+    author: {
+      'zh-Hans': '《行为设计学：让创意更有黏性》',
+      'zh-Hant': '《行為設計學：讓創意更有黏性》',
+      en: 'Made to Stick',
+      ko: 'Made to Stick',
+      ja: 'Made to Stick'
+    }
   }
 ];
