@@ -492,5 +492,21 @@ window.RECOMMEND_QUOTES = [
       ko: 'Made to Stick',
       ja: 'Made to Stick'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '要让他人关心，我们不一定要捏造情感。事实上，很多创意都是用一种所谓借景生情的手法，将创意与已有的情感产生联结。',
+      'zh-Hant': '要讓他人關心，我們不一定要捏造情感。事實上，很多創意都是用一種所謂借景生情的手法，將創意與已有的情感產生連結。',
+      en: 'To make others care, we don\'t necessarily have to fabricate emotion. In fact, many ideas use a technique of "borrowing the scene to stir the feeling," linking the idea to emotions that already exist.',
+      ko: '다른 사람이 관심을 갖게 하려고 반드시 감정을 만들어 낼 필요는 없다. 실제로 많은 아이디어는 이른바 "경치를 빌려 감정을 불러일으키는" 기법을 통해, 아이디어를 이미 존재하는 감정과 연결한다.',
+      ja: '他人に関心を持ってもらうために、情感和造る必要は必ずしもない。実際、多くのアイデアはいわゆる「景を借りて情を生む」という手法で、アイデアをすでに存在する感情と結びつけている。'
+    },
+    author: {
+      'zh-Hans': '《行为设计学：让创意更有黏性》',
+      'zh-Hant': '《行為設計學：讓創意更有黏性》',
+      en: 'Made to Stick',
+      ko: 'Made to Stick',
+      ja: 'Made to Stick'
+    }
   }
 ];
