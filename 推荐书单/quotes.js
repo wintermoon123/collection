@@ -460,5 +460,21 @@ window.RECOMMEND_QUOTES = [
       ko: 'Made to Stick',
       ja: 'Made to Stick'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '让顾客自己去验证某个说法，这项挑战就是一种“可检验性认证”。可检验性认证是威力极强的可信增强剂，因为它本质上是让你的听众“先试再买”。',
+      'zh-Hant': '讓顧客自己去驗證某個說法，這項挑戰就是一種「可檢驗性認證」。可檢驗性認證是威力極強的可信增強劑，因為它本質上是讓你的聽眾「先試再買」。',
+      en: 'Challenging customers to verify a claim for themselves is a form of "testability credential." A testability credential is a powerful credibility booster, because it essentially lets your audience "try before they buy."',
+      ko: '고객이 직접 어떤 주장을 검증해 보도록 하는 도전은 일종의 "검증 가능성 인증"이다. 검증 가능성 인증은 청중에게 "먼저 써 보고 나서 사게" 하기 때문에 매우 강력한 신뢰도 강화제다.',
+      ja: '顧客自身に主張を検証させるような挑戦は、いわば「検証可能性の証明」である。検証可能性の証明は、聞き手に「試してから買う」ことを実質的に促すため、極めて強力な信頼性の強化剤である。'
+    },
+    author: {
+      'zh-Hans': '《行为设计学：让创意更有黏性》',
+      'zh-Hant': '《行為設計學：讓創意更有黏性》',
+      en: 'Made to Stick',
+      ko: 'Made to Stick',
+      ja: 'Made to Stick'
+    }
   }
 ];
