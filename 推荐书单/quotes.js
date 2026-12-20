@@ -428,5 +428,21 @@ window.RECOMMEND_QUOTES = [
       ko: 'Made to Stick',
       ja: 'Made to Stick'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '如果我们想要传达的信息无法从纷乱无序中突出重围，吸引他人的注意，那就无法获得成功。',
+      'zh-Hant': '如果我們想要傳達的訊息無法從紛亂無序中突出重圍，吸引他人的注意，那就無法獲得成功。',
+      en: 'If the message we want to convey cannot break through the clutter and chaos to capture the attention of others, then we cannot succeed.',
+      ko: '우리가 전달하려는 메시지가 혼란과 무질서 속에서 두각을 나타내 다른 사람의 주의를 끌지 못한다면, 우리는 성공할 수 없다.',
+      ja: '伝えたいメッセージが混沌とした中から抜け出して人々の注意を引くことができなければ、私たちは成功できない。'
+    },
+    author: {
+      'zh-Hans': '《行为设计学：让创意更有黏性》',
+      'zh-Hant': '《行為設計學：讓創意更有黏性》',
+      en: 'Made to Stick',
+      ko: 'Made to Stick',
+      ja: 'Made to Stick'
+    }
   }
 ];
