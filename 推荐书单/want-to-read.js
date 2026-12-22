@@ -27,6 +27,26 @@
 
 window.WANT_TO_READ = [
   {
+    title:  "不被替代的人",
+    author: "快刀青衣",
+    year:   "2026",
+    cover:  "covers/39074799.jpg",
+    url:    "https://book.douban.com/subject/39074799/",
+    added:  "2026-12-22",
+    note:   { 'zh-Hans': "人民邮电出版社 · 2026-12 · 豆瓣 8.4" },
+    desc:   { 'zh-Hans': "18 个真实职业故事，拆解 AI 时代职场人如何找到不可替代的位置，附 4 张自查清单。" }
+  },
+  {
+    title:  "现代思维工具全书",
+    author: "万维钢",
+    year:   "2026",
+    cover:  "covers/39110497.jpg",
+    url:    "https://book.douban.com/subject/39110497/",
+    added:  "2026-12-22",
+    note:   { 'zh-Hans': "北京联合出版公司 · 2026-12 · 豆瓣 8.4" },
+    desc:   { 'zh-Hans': "精选 100 个底层思维工具，在信息不全时做出高胜率决策，系统扩大人生的选择权。" }
+  },
+  {
     title:  "问题的力量：25个思维透镜工具破解商业难题",
     author: "[美] 斯蒂芬·夏彼罗",
     year:   "2026",
