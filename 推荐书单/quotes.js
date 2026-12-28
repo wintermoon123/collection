@@ -586,5 +586,57 @@ window.RECOMMEND_QUOTES = [
       'zh-Hans': '《咨询的奥秘2：咨询师的百宝箱（珍藏版）》',
       'zh-Hant': '《諮詢的奧秘2：諮詢師的百寶箱（珍藏版）》'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '如果有人让你拼死帮助他，那还是别帮他了。',
+      'zh-Hant': '如果有人讓你拼死幫助他，那還是別幫他了。',
+      en: 'If someone asks you to risk everything to help them, don\'t help them.',
+      ko: '누군가 목숨을 걸고 도와 달라고 한다면, 차라리 돕지 마라.',
+      ja: '誰かが命がけで助けてくれと頼むなら、助けないほうがいい。'
+    },
+    author: {
+      'zh-Hans': '《咨询的奥秘2：咨询师的百宝箱（珍藏版）》',
+      'zh-Hant': '《諮詢的奧秘2：諮詢師的百寶箱（珍藏版）》'
+    }
+  },
+  {
+    text: {
+      'zh-Hans': '合同谈判是双方审视自我的绝佳时机。',
+      'zh-Hant': '合同談判是雙方審視自我的絕佳時機。',
+      en: 'Contract negotiation is an excellent opportunity for both sides to examine themselves.',
+      ko: '계약 협상은 양쪽 모두가 자신을 돌아보는 절호의 기회다.',
+      ja: '契約交渉は、双方が自分自身を見つめ直す絶好の機会である。'
+    },
+    author: {
+      'zh-Hans': '《咨询的奥秘2：咨询师的百宝箱（珍藏版）》',
+      'zh-Hant': '《諮詢的奧秘2：諮詢師的百寶箱（珍藏版）》'
+    }
+  },
+  {
+    text: {
+      'zh-Hans': '在人际交往中，悲剧不是源于误解了话语，而是源于未能理解沉默。',
+      'zh-Hant': '在人際交往中，悲劇不是源於誤解了話語，而是源於未能理解沉默。',
+      en: 'In human relationships, tragedy comes not from misunderstanding words, but from failing to understand silence.',
+      ko: '인간관계에서 비극은 말을 오해해서가 아니라, 침묵을 이해하지 못해서 생긴다.',
+      ja: '人間関係における悲劇は、言葉を誤解することからではなく、沈黙を理解できないことから生じる。'
+    },
+    author: {
+      'zh-Hans': '《咨询的奥秘2：咨询师的百宝箱（珍藏版）》',
+      'zh-Hant': '《諮詢的奧秘2：諮詢師的百寶箱（珍藏版）》'
+    }
+  },
+  {
+    text: {
+      'zh-Hans': '不管客户在做什么，告诉他们做点别的。',
+      'zh-Hant': '不管客戶在做什麼，告訴他們做點別的。',
+      en: 'Whatever the client is doing, tell them to do something else.',
+      ko: '고객이 무엇을 하고 있든, 다른 일을 하라고 말하라.',
+      ja: '顧客が何をしていても、別のことをするよう伝えよ。'
+    },
+    author: {
+      'zh-Hans': '《咨询的奥秘2：咨询师的百宝箱（珍藏版）》',
+      'zh-Hant': '《諮詢的奧秘2：諮詢師的百寶箱（珍藏版）》'
+    }
   }
 ];
