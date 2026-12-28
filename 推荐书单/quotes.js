@@ -508,5 +508,83 @@ window.RECOMMEND_QUOTES = [
       ko: 'Made to Stick',
       ja: 'Made to Stick'
     }
+  },
+  {
+    text: {
+      'zh-Hans': '要想学会一件事，就不能什么都学。',
+      'zh-Hant': '要想學會一件事，就不能什麼都學。',
+      en: 'To learn one thing, you must give up trying to learn everything.',
+      ko: '하나를 배우려면 모든 것을 배우려 하지 말아야 한다.',
+      ja: '一つのことを学ぶには、何でもかんでも学ぼうとしてはいけない。'
+    },
+    author: {
+      'zh-Hans': '《咨询的奥秘2：咨询师的百宝箱（珍藏版）》',
+      'zh-Hant': '《諮詢的奧秘2：諮詢師的百寶箱（珍藏版）》'
+    }
+  },
+  {
+    text: {
+      'zh-Hans': '你要是不知道自己想要什么，那就不太可能得到它。',
+      'zh-Hant': '你要是不知道自己想要什麼，那就不太可能得到它。',
+      en: 'If you don\'t know what you want, you are unlikely to get it.',
+      ko: '자신이 무엇을 원하는지 모른다면, 그것을 얻을 가능성은 거의 없다.',
+      ja: '自分が何を欲しているか分からなければ、それを手に入れることはまずできない。'
+    },
+    author: {
+      'zh-Hans': '《咨询的奥秘2：咨询师的百宝箱（珍藏版）》',
+      'zh-Hant': '《諮詢的奧秘2：諮詢師的百寶箱（珍藏版）》'
+    }
+  },
+  {
+    text: {
+      'zh-Hans': '圣诞节收到一把锤子的孩子会发现所有东西都需要敲打。',
+      'zh-Hant': '聖誕節收到一把錘子的孩子會發現所有東西都需要敲打。',
+      en: 'A child who gets a hammer for Christmas will discover that everything needs hammering.',
+      ko: '크리스마스에 망치를 선물받은 아이는 모든 것이 망치로 두드려져야 한다고 발견한다.',
+      ja: 'クリスマスにハンマーをもらった子どもは、何にでも叩く必要があると気づく。'
+    },
+    author: {
+      'zh-Hans': '《咨询的奥秘2：咨询师的百宝箱（珍藏版）》',
+      'zh-Hant': '《諮詢的奧秘2：諮詢師的百寶箱（珍藏版）》'
+    }
+  },
+  {
+    text: {
+      'zh-Hans': '从对方问你的问题中获得你需要的信息。',
+      'zh-Hant': '從對方問你的問題中獲得你需要的資訊。',
+      en: 'Get the information you need from the questions the other person asks you.',
+      ko: '상대가 당신에게 던지는 질문에서 필요한 정보를 얻어라.',
+      ja: '相手があなたに投げかける質問から、必要な情報を得よ。'
+    },
+    author: {
+      'zh-Hans': '《咨询的奥秘2：咨询师的百宝箱（珍藏版）》',
+      'zh-Hant': '《諮詢的奧秘2：諮詢師的百寶箱（珍藏版）》'
+    }
+  },
+  {
+    text: {
+      'zh-Hans': '要是你不是特别善于思考，就别想太多了。',
+      'zh-Hant': '要是你不是特別善於思考，就別想太多了。',
+      en: 'If you\'re not especially good at thinking, don\'t think too much.',
+      ko: '생각하는 데 특히 능하지 않다면, 너무 많이 생각하지 마라.',
+      ja: '思索が得意でないのなら、考えすぎないことだ。'
+    },
+    author: {
+      'zh-Hans': '《咨询的奥秘2：咨询师的百宝箱（珍藏版）》',
+      'zh-Hant': '《諮詢的奧秘2：諮詢師的百寶箱（珍藏版）》'
+    }
+  },
+  {
+    text: {
+      'zh-Hans': '面对客户的第一个邀约不要说“是”，但也绝不要说“不”。',
+      'zh-Hant': '面對客戶的第一個邀約不要說「是」，但也絕不要說「不」。',
+      en: 'Don\'t say "yes" to a client\'s first offer — but never say "no" either.',
+      ko: '고객의 첫 제안에 "예"라고 말하지 마라. 그러나 결코 "아니오"라고도 말하지 마라.',
+      ja: '顧客の最初の申し出に「はい」と言うな。だが「いいえ」とも決して言うな。'
+    },
+    author: {
+      'zh-Hans': '《咨询的奥秘2：咨询师的百宝箱（珍藏版）》',
+      'zh-Hant': '《諮詢的奧秘2：諮詢師的百寶箱（珍藏版）》'
+    }
   }
 ];
