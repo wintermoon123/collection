@@ -984,4 +984,36 @@ window.RECOMMEND_BOOKS = [
     cover:  "covers/4894485.jpg",
     url:    "https://book.douban.com/subject/4894485/",
   },
+  {
+    title:  "第一性原理思考法",
+    author: "王晓辉",
+    year:   "2026",
+    cat:    "思考工具",
+    rating: "7.4",
+    desc: {
+      'zh-Hans': "用第一性原理拆解问题，练习回到最基本的条件再重新推演。",
+      'zh-Hant': "用第一性原理拆解問題，練習回到最基本的條件再重新推演。",
+      en: "Break a problem down to its basic conditions with first-principles thinking, then reason up again.",
+      ko: "제1원리 사고로 문제를 기본 조건까지 쪼개고 다시 추론하는 법을 연습한다.",
+      ja: "第一原理で問題を基本条件まで分解し、そこから組み立て直す練習をする。"
+    },
+    cover:  "covers/38914933.jpg",
+    url:    "https://book.douban.com/subject/38914933/",
+  },
+  {
+    title:  "绿色助推",
+    author: "卢乐书",
+    year:   "2024",
+    cat:    "社会科学",
+    rating: "",
+    desc: {
+      'zh-Hans': "用行为经济学的助推思路，看消费端的低碳选择怎么被政策与设计改变。",
+      'zh-Hant': "用行為經濟學的助推思路，看消費端的低碳選擇怎麼被政策與設計改變。",
+      en: "How behavioral economics and nudges shape low-carbon choices in everyday consumption.",
+      ko: "행동경제학의 넛지로 일상 소비의 저탄소 선택이 어떻게 바뀌는지 살펴본다.",
+      ja: "行動経済学のナッジで、日常の消費における低炭素な選択がどう変わるかを読み解く。"
+    },
+    cover:  "covers/37122544.jpg",
+    url:    "https://book.douban.com/subject/37122544/",
+  },
 ];
