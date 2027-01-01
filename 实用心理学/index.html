@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>实用心理学 · oo的主页</title>
+  <meta name="description" content="实用心理学：学习科学、实验心态、情绪与自我关系、金钱与消费心理。从本地资料里整理出的日常练习，非治疗、非诊断。">
+  <style>
+    :root {
+      --bg: #FAFAF8;
+      --surface: #FFFFFF;
+      --surface-2: #F2F2EE;
+      --text: #111827;
+      --text-muted: #374151;
+      --border: #6B7280;
+      --border-soft: #D4D4CE;
+      --primary: #1E40AF;
+      --primary-hover: #172E7E;
+      --on-primary: #FFFFFF;
+      --focus: #B91C1C;
+      --shadow: 0 1px 2px rgba(17,24,39,.06), 0 8px 24px rgba(17,24,39,.05);
+      --tag-blue-bg: #DBEAFE; --tag-blue-text: #1E3A8A;
+      --tag-mint-bg: #D1FAE5; --tag-mint-text: #14532D;
+      --radius: 14px;
+      --wrap: 1120px;
+    }
+    [data-theme="dark"] {
+      --bg: #0C1424;
+      --surface: #142033;
+      --surface-2: #1B2A41;
+      --text: #F8FAFC;
+      --text-muted: #D5DEEB;
+      --border: #94A3B8;
+      --border-soft: #334155;
+      --primary: #93C5FD;
+      --primary-hover: #BFDBFE;
+      --on-primary: #0C1424;
+      --focus: #FCA5A5;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.25);
+      --tag-blue-bg: #1E3A8A; --tag-blue-text: #DBEAFE;
+      --tag-mint-bg: #14532D; --tag-mint-text: #D1FAE5;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px; z-index: 100;
+      padding: 10px 14px; background: var(--surface); color: var(--text);
+      border: 2px solid var(--border); border-radius: 8px;
+    }
+    .skip-link:focus { left: 12px; }
+    .wrap { width: min(var(--wrap), calc(100% - 48px)); margin: 0 auto; }
+
+    /* ============ Header ============ */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(10px);
+    }
+    .header-inner { display: flex; align-items: center; gap: 24px; min-height: 72px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; font-size: 1.2rem; letter-spacing: -0.03em; }
+    .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; background: none; color: var(--text); }
+    .brand-mark svg { width: 26px; height: 26px; }
+    .site-nav { margin-left: auto; display: flex; gap: 4px; align-items: center; }
+    .site-nav a {
+      color: var(--text-muted); text-decoration: none; font-weight: 600;
+      padding: 10px 14px; border-radius: 8px; min-height: 44px; display: inline-flex; align-items: center;
+      white-space: nowrap;
+    }
+    .site-nav a:hover { background: var(--surface-2); color: var(--text); }
+    .site-nav a[aria-current="page"] { color: var(--primary); background: var(--tag-blue-bg); }
+    .nav-has-menu { position: relative; display: inline-flex; align-items: center; }
+    .nav-caret {
+      display: inline-grid; place-items: center; flex: none;
+      width: 26px; height: 44px; margin-left: -6px; padding: 0;
+      border: 0; border-radius: 8px; background: none; color: var(--text-muted); cursor: pointer;
+    }
+    .nav-caret:hover { background: var(--surface-2); color: var(--text); }
+    .nav-caret svg { width: 12px; height: 12px; opacity: .7; transition: transform .18s ease; }
+    .nav-has-menu.open .nav-caret svg { transform: rotate(180deg); }
+    .nav-menu {
+      position: absolute; top: calc(100% + 8px); left: 0; z-index: 60;
+      display: none; width: max-content; min-width: 460px;
+      grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+      margin: 0; padding: 14px;
+      background: var(--surface); border: 2px solid var(--border); border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    .nav-menu::before { content: ""; position: absolute; top: -10px; left: 0; right: 0; height: 10px; }
+    .nav-has-menu.open .nav-menu { display: grid; }
+    .nav-menu-group { min-width: 0; }
+    .nav-menu-title {
+      margin: 0 0 6px; padding: 0 10px 6px;
+      font-size: .76rem; font-weight: 800; letter-spacing: .06em;
+      color: var(--text-muted); border-bottom: 1px solid var(--border-soft);
+    }
+    .site-nav .nav-menu a {
+      display: block; min-height: 0; padding: 8px 10px; border-radius: 8px;
+      color: var(--text-muted); font-size: .9rem; font-weight: 600; white-space: nowrap;
+    }
+    .site-nav .nav-menu a:hover, .site-nav .nav-menu a:focus-visible { background: var(--surface-2); color: var(--text); }
+
+    /* ============ Tools ============ */
+    .header-tools { display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+      width: 44px; height: 44px; display: grid; place-items: center;
+      background: var(--surface); color: var(--text); border: 2px solid var(--border);
+      border-radius: 10px; cursor: pointer;
+    }
+    .icon-btn:hover { background: var(--surface-2); }
+    .icon-btn svg { width: 20px; height: 20px; }
+    .lang-wrap { position: relative; }
+    .lang-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      height: 44px; padding: 0 11px; border: 2px solid var(--border); border-radius: 10px;
+      background: var(--surface); color: var(--text); font-weight: 700; font-size: .92rem;
+      cursor: pointer; font-family: inherit;
+    }
+    .lang-btn:hover { background: var(--surface-2); }
+    .lang-btn .globe { width: 18px; height: 18px; flex: none; }
+    .lang-btn .chev { width: 12px; height: 12px; flex: none; opacity: .65; transition: transform .18s ease; }
+    .lang-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+    .lang-menu {
+      position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
+      min-width: 168px; margin: 0; padding: 6px; list-style: none;
+      background: var(--surface); border: 2px solid var(--border); border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    .lang-menu[hidden] { display: none; }
+    .lang-menu button {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border: 0; border-radius: 8px; background: none; color: var(--text);
+      font-family: inherit; font-size: .92rem; font-weight: 600; text-align: left; cursor: pointer;
+    }
+    .lang-menu button:hover, .lang-menu button:focus-visible { background: var(--surface-2); }
+    .lang-menu button[aria-checked="true"] { font-weight: 800; }
+    .lang-menu button[aria-checked="true"]::after { content: "✓"; font-weight: 800; color: var(--primary); }
+
+    /* ============ 二级导航 ============ */
+    .sub-nav {
+      position: sticky; top: var(--hdr-h, 0px); z-index: 40;
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--border-soft);
+    }
+    .sub-nav-inner {
+      display: flex; gap: 6px; align-items: center;
+      padding: 10px 0;
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .sub-nav-inner::-webkit-scrollbar { display: none; }
+    .sub-nav a {
+      flex: none; display: inline-flex; align-items: center;
+      min-height: 40px; padding: 6px 16px; border-radius: 999px;
+      color: var(--text-muted); text-decoration: none;
+      font-weight: 700; font-size: .95rem; white-space: nowrap;
+      transition: background .16s ease, color .16s ease;
+    }
+    .sub-nav a:hover { background: var(--surface-2); color: var(--text); }
+    .sub-nav a[aria-current="true"] { background: var(--primary); color: var(--on-primary); }
+
+    /* ============ Intro & Blocks ============ */
+    .intro { padding: 40px 0 4px; max-width: 66ch; margin: 0; }
+    .intro p { margin: 0 0 10px; color: var(--text-muted); font-size: 1.02rem; }
+    .intro p:first-child { color: var(--text); font-size: 1.12rem; font-weight: 700; }
+    section.block { padding: 48px 0; scroll-margin-top: calc(var(--hdr-h, 0px) + 78px); }
+    .block-head { margin-bottom: 26px; max-width: 66ch; }
+    .block-num { color: var(--primary); font-size: .8rem; font-weight: 800; letter-spacing: .08em; }
+    .block-head h2 { margin: 2px 0 6px; font-size: 1.65rem; letter-spacing: -0.02em; }
+    .block-head p { margin: 0; color: var(--text-muted); font-size: .96rem; }
+
+    .tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .tool-card {
+      background: var(--surface); border: 2px solid var(--border-soft);
+      border-radius: var(--radius); padding: 20px 22px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .tool-card h3 { margin: 0; font-size: 1.06rem; line-height: 1.4; }
+    .tool-card p { margin: 0; color: var(--text-muted); font-size: .92rem; }
+    .tool-tag {
+      align-self: flex-start; font-size: .72rem; font-weight: 800;
+      padding: 2px 9px; border-radius: 999px;
+      background: var(--tag-blue-bg); color: var(--tag-blue-text);
+    }
+    .tool-tag.mint { background: var(--tag-mint-bg); color: var(--tag-mint-text); }
+    .sources {
+      margin: 22px 0 0; padding-top: 14px; border-top: 1px solid var(--border-soft);
+      color: var(--text-muted); font-size: .84rem; line-height: 1.6;
+    }
+    .boundary {
+      margin: 12px 0 0; padding: 18px 20px;
+      background: var(--surface); border: 2px solid var(--border-soft); border-radius: var(--radius);
+      color: var(--text-muted); font-size: .88rem; line-height: 1.65;
+    }
+    .site-footer { padding: 26px 0; color: var(--text-muted); font-size: .9rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+    .footer-inner a { color: var(--text-muted); text-decoration: none; font-weight: 600; }
+    .footer-inner a:hover { color: var(--primary); }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .45s ease, transform .45s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      .tool-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      body { font-size: 16px; }
+      .wrap { width: min(var(--wrap), calc(100% - 32px)); }
+      .header-inner { flex-wrap: wrap; gap: 8px 12px; padding: 10px 0; min-height: 0; }
+      .header-tools { margin-left: auto; }
+      .site-nav { order: 3; width: 100%; margin-left: 0; gap: 2px; overflow: visible; flex-wrap: wrap; }
+      .nav-menu { min-width: 0; width: min(340px, calc(100vw - 32px)); grid-template-columns: 1fr; gap: 10px; max-height: 60vh; overflow-y: auto; }
+      .site-nav a { padding: 8px 10px; font-size: .9rem; }
+      .sub-nav { border-bottom-width: 1px; }
+      .sub-nav-inner { padding: 8px 0; gap: 4px; }
+      .sub-nav a { min-height: 38px; padding: 6px 14px; font-size: .9rem; }
+      .intro { padding-top: 28px; }
+      section.block { padding: 36px 0; }
+      .tool-card { padding: 16px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="top"></div>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="14"/><path d="M18 10v16M10 18h16"/></svg>
+        </span>
+        <span>oo的主页</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <div class="nav-has-menu">
+          <a href="../index.html#works">作品</a>
+          <button class="nav-caret" type="button" aria-label="展开作品栏目" aria-expanded="false" aria-controls="worksMenu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-menu" id="worksMenu" aria-label="作品栏目">
+            <div class="nav-menu-group">
+              <p class="nav-menu-title">应用</p>
+              <a href="https://lia-community-ops-d8d0uj220d6c66-1499054183.tcloudbaseapp.com/resident/activities.html" target="_blank" rel="noopener noreferrer">活动管理</a>
+              <a href="https://wintermoon123.github.io/findQ/" target="_blank" rel="noopener noreferrer">找问卷</a>
+              <a href="https://volunteer-share-card-74740.app.workbuddy.host/?sharecode=BGICZYB7M4" target="_blank" rel="noopener noreferrer">拾光成卡</a>
+              <a href="https://37qu4qr6nc8ag7lclhw.traesite.cn/" target="_blank" rel="noopener noreferrer">英语加油站</a>
+              <a href="https://annual-plan-studio.app.workbuddy.host/?sharecode=57YJ4PLWQH" target="_blank" rel="noopener noreferrer">新年计划生成器</a>
+            </div>
+            <div class="nav-menu-group">
+              <p class="nav-menu-title">测试</p>
+              <a href="https://wintermoon123.github.io/readmbti/" target="_blank" rel="noopener noreferrer">当阅读遇到 MBTI</a>
+              <a href="https://wintermoon123.github.io/mingchao/" target="_blank" rel="noopener noreferrer">重生之明朝官场</a>
+              <a href="https://wintermoon123.github.io/constitution/" target="_blank" rel="noopener noreferrer">解锁你的中医体质</a>
+              <a href="https://wintermoon123.github.io/germanpolitics/" target="_blank" rel="noopener noreferrer">重生之魏玛共和国</a>
+            </div>
+            <div class="nav-menu-group">
+              <p class="nav-menu-title">游戏</p>
+              <a href="https://wintermoon123.github.io/baibianyumi" target="_blank" rel="noopener noreferrer">百变玉米</a>
+              <a href="https://wintermoon123.github.io/tea/" target="_blank" rel="noopener noreferrer">东方茶韵</a>
+            </div>
+          </div>
+        </div>
+        <a href="../index.html#questions">问题</a>
+        <a href="./index.html" aria-current="page">实用心理学</a>
+        <a href="../post/index.html">post</a>
+        <a href="../推荐书单/index.html">阅读</a>
+      </nav>
+      <div class="header-tools">
+        <div class="lang-wrap">
+          <button id="langBtn" class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="切换语言">
+            <svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 2.8a13.5 13.5 0 0 0 0 18.4 13.5 13.5 0 0 0 0-18.4M2.8 12h18.4"/></svg>
+            <span id="langCurrent">简</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <ul id="langMenu" class="lang-menu" role="menu" aria-label="语言" hidden>
+            <li role="none"><button type="button" role="menuitemradio" data-lang="zh-Hans" aria-checked="true">简体中文</button></li>
+            <li role="none"><button type="button" role="menuitemradio" data-lang="zh-Hant" aria-checked="false">繁體中文</button></li>
+            <li role="none"><button type="button" role="menuitemradio" data-lang="en" aria-checked="false">English</button></li>
+            <li role="none"><button type="button" role="menuitemradio" data-lang="ko" aria-checked="false">한국어</button></li>
+            <li role="none"><button type="button" role="menuitemradio" data-lang="ja" aria-checked="false">日本語</button></li>
+          </ul>
+        </div>
+        <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="切换到深色模式" title="切换深浅色模式">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="sub-nav" aria-label="实用心理学模块">
+      <div class="wrap sub-nav-inner">
+        <a href="#learning">学习科学</a>
+        <a href="#experiment">实验心态</a>
+        <a href="#emotion">情绪与自我关系</a>
+        <a href="#money">金钱与消费心理</a>
+      </div>
+    </nav>
+
+    <div class="wrap intro">
+      <p>把心理学练成用得上的本事。</p>
+      <p>这四个模块是从本地资料里挑出来的，每张卡只讲一个能上手的动作。先看哪个更贴合眼前的处境，再挑一张试一次，不用从头学起。</p>
+    </div>
+
+    <section id="learning" class="block" aria-labelledby="learning-title">
+      <div class="wrap">
+        <div class="block-head reveal">
+          <div class="block-num">01</div>
+          <h2 id="learning-title">学习科学</h2>
+          <p>把「看懂了」变成过几天还想得起、能用出来。只谈方法，不涉及具体科目、押题或升学建议。</p>
+        </div>
+        <div class="tool-grid">
+          <article class="tool-card reveal">
+            <span class="tool-tag">练习</span>
+            <h3>方法体检</h3>
+            <p>重读和划重点最舒服，也最容易骗人。先写下自己预估要花多久，再掐表做一次，看看差多少。</p>
+          </article>
+          <article class="tool-card reveal">
+            <span class="tool-tag">工具卡</span>
+            <h3>提取与自测</h3>
+            <p>合上材料，自己写三个问题再答。答不上来的地方，就是下一轮该回看的地方。</p>
+          </article>
+          <article class="tool-card reveal">
+            <span class="tool-tag">工具卡</span>
+            <h3>间隔与交错</h3>
+            <p>把一次两小时的长复习拆成几次短块；读书可以按 1 天、3 天、7 天各回取一次。混着做不同题型比连刷同一类更费劲，也更记得住。</p>
+          </article>
+          <article class="tool-card reveal">
+            <span class="tool-tag mint">输出</span>
+            <h3>输出与教给他人</h3>
+            <p>用一句话说清一页讲了什么，再讲给没读过的人听。卡住的地方回去补，比多划两遍线有用。睡眠和手机离桌也别省。</p>
+          </article>
+        </div>
+        <p class="sources">资料依据：《如何科学地帮助孩子学习：77 项教育知识》《效率脑科学》、SEL 讲座逐字稿、《自信的陷阱》《自我关怀的力量》。</p>
+      </div>
+    </section>
+
+    <section id="experiment" class="block" aria-labelledby="experiment-title">
+      <div class="wrap">
+        <div class="block-head reveal">
+          <div class="block-num">02</div>
+          <h2 id="experiment-title">实验心态</h2>
+          <p>把「成了才算数」换成「先试一下，结果都是数据」。目标失灵时，先看自己掉进了哪种剧本。</p>
+        </div>
+        <div class="tool-grid">
+          <article class="tool-card reveal">
+            <span class="tool-tag">识别</span>
+            <h3>三种认知剧本</h3>
+            <p>续集、取悦、传奇。先认出自己常按哪一种过日子，再看它替你做了哪些决定。</p>
+          </article>
+          <article class="tool-card reveal">
+            <span class="tool-tag">工具卡</span>
+            <h3>观察，不评判</h3>
+            <p>Field Notes 记下带时间戳的事实，再分三栏写：我观察到什么、我想问什么、我可以试什么。把模糊的不适写成能动手的问题。</p>
+          </article>
+          <article class="tool-card reveal">
+            <span class="tool-tag">工具卡</span>
+            <h3>行动契约</h3>
+            <p>I will [action] for [duration]。只承诺去做，不承诺做成。焦虑换成好奇，梯子换成循环，结果换成输出。</p>
+          </article>
+          <article class="tool-card reveal">
+            <span class="tool-tag mint">复盘</span>
+            <h3>Plus-Minus-Next</h3>
+            <p>一轮结束，记下有用的、没用的、下一步改什么，然后在 Persist / Pivot / Pause 之间选一个。遇到打断先用 Two-Step Reset 命名情绪。</p>
+          </article>
+        </div>
+        <p class="sources">资料依据：《小实验》分享 PPT 与 Ness Labs 官方 12 工具 Toolkit、《用故事思维设计你的人生》《驱动力》。原版 Toolkit 仅作个人练习与学习卡引用，不批量转售。</p>
+      </div>
+    </section>
+
+    <section id="emotion" class="block" aria-labelledby="emotion-title">
+      <div class="wrap">
+        <div class="block-head reveal">
+          <div class="block-num">03</div>
+          <h2 id="emotion-title">情绪与自我关系</h2>
+          <p>情绪上来时先稳住三分钟，平时少对自己下狠手。两张面合成一套卡包，即取即用，不设打卡。</p>
+        </div>
+        <div class="tool-grid">
+          <article class="tool-card reveal">
+            <span class="tool-tag">急救</span>
+            <h3>情绪温度计</h3>
+            <p>先说清楚「我现在是 __，强度 __ 分」。能叫出名字，就已经和情绪拉开一点距离。</p>
+          </article>
+          <article class="tool-card reveal">
+            <span class="tool-tag">急救</span>
+            <h3>身体着陆</h3>
+            <p>4-6 延长呼气，或者 5-4-3-2-1 找东西看、摸、听。先把身体放回当下，再处理念头。</p>
+          </article>
+          <article class="tool-card reveal">
+            <span class="tool-tag">工具卡</span>
+            <h3>想法≠事实</h3>
+            <p>分三栏写：发生了什么、我脑补了什么、还有没有别的解释。写完再看第一反应还站不站得住。</p>
+          </article>
+          <article class="tool-card reveal">
+            <span class="tool-tag mint">练习</span>
+            <h3>善待自己三句式</h3>
+            <p>觉察、共通人性、支持性话语；把自责的话换个人称重写一遍。温柔不等于放过自己，后面仍要接一个责任行动。</p>
+          </article>
+        </div>
+        <p class="sources">资料依据：《自我关怀的力量》、Self-Compassion 两篇理论与综述论文、ChineseSCS、Self-Care Manual for Front-Line Workers、SEL 讲座逐字稿。</p>
+      </div>
+    </section>
+
+    <section id="money" class="block" aria-labelledby="money-title">
+      <div class="wrap">
+        <div class="block-head reveal">
+          <div class="block-num">04</div>
+          <h2 id="money-title">金钱与消费心理</h2>
+          <p>看消费是怎么被触发的，给自己留几条能执行的规则。不谈投资，不推荐产品，也不评价个人财务状况。</p>
+        </div>
+        <div class="tool-grid">
+          <article class="tool-card reveal">
+            <span class="tool-tag">记录</span>
+            <h3>消费触发记录</h3>
+            <p>记一周冲动消费：当时在哪、情绪如何、是谁或什么让你点开的。先看触发，先别急着自责。</p>
+          </article>
+          <article class="tool-card reveal">
+            <span class="tool-tag">识别</span>
+            <h3>豪车悖论</h3>
+            <p>有些东西买来是给别人看的。下单前问一句：如果没有人知道我买了它，我还想要吗？</p>
+          </article>
+          <article class="tool-card reveal">
+            <span class="tool-tag">工具卡</span>
+            <h3>合乎情理与容错空间</h3>
+            <p>不必每次都算到最优。给不确定性预留一点余量，也把运气和风险分开看，别把一次好结果全算成本事。</p>
+          </article>
+          <article class="tool-card reveal">
+            <span class="tool-tag mint">规则</span>
+            <h3>延迟 24 小时与个人协议</h3>
+            <p>想买先放一天。再给自己写 2—3 条可执行的消费规则，月底对照实际花销复盘。</p>
+          </article>
+        </div>
+        <p class="sources">资料依据：《金钱心理学》《宝贵的人生建议》。</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <p class="boundary reveal">边界：这里都是非治疗性的日常练习，不是心理诊断、心理治疗或理财建议，也不替代专业帮助。持续两周以上情绪低落、功能明显受损，或出现自伤念头时，请拨打 12356 心理援助热线或前往正规医疗机构。</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span><a href="#top">回到顶部 ↑</a></span>
+    </div>
+  </footer>
+
+  <script src="../assets/nav.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var root = document.documentElement;
+      var toggle = document.getElementById('themeToggle');
+      var icon = document.getElementById('themeIcon');
+      var langBtn = document.getElementById('langBtn');
+      var langMenu = document.getElementById('langMenu');
+      var langCurrent = document.getElementById('langCurrent');
+      var LANGS = [
+        { code: 'zh-Hans', tag: 'zh-CN', short: '简' },
+        { code: 'zh-Hant', tag: 'zh-TW', short: '繁' },
+        { code: 'en', tag: 'en', short: 'EN' },
+        { code: 'ko', tag: 'ko', short: '한' },
+        { code: 'ja', tag: 'ja', short: '日' }
+      ];
+      var UI = {
+        'zh-Hans': { themeDark: '切换到深色模式', themeLight: '切换到浅色模式', langAria: '切换语言', langMenuLabel: '语言', title: '实用心理学 · oo的主页', desc: '实用心理学：学习科学、实验心态、情绪与自我关系、金钱与消费心理。从本地资料里整理出的日常练习，非治疗、非诊断。' },
+        'zh-Hant': { themeDark: '切換到深色模式', themeLight: '切換到淺色模式', langAria: '切換語言', langMenuLabel: '語言', title: '實用心理學 · oo 的首頁', desc: '實用心理學：學習科學、實驗心態、情緒與自我關係、金錢與消費心理。從本地資料整理出的日常練習，非治療、非診斷。' },
+        'en': { themeDark: 'Switch to dark mode', themeLight: 'Switch to light mode', langAria: 'Change language', langMenuLabel: 'Language', title: 'Applied Psychology · oo\'s home', desc: 'Applied psychology: learning science, an experimental mindset, emotions and self-relationship, and the psychology of money. Everyday exercises from local notes, not therapy or diagnosis.' },
+        'ko': { themeDark: '어두운 모드로 전환', themeLight: '밝은 모드로 전환', langAria: '언어 변경', langMenuLabel: '언어', title: '실용 심리학 · oo의 홈', desc: '실용 심리학: 학습 과학, 실험적 마인드, 감정과 자기 관계, 돈과 소비 심리. 로컬 자료에서 정리한 일상 연습이며 치료나 진단이 아닙니다.' },
+        'ja': { themeDark: 'ダークモードに切り替え', themeLight: 'ライトモードに切り替え', langAria: '言語を変更', langMenuLabel: '言語', title: '実用心理学 · oo のホーム', desc: '実用心理学：学習科学、実験的な心構え、感情と自己との関係、お金と消費心理。ローカル資料からまとめた日常の練習で、治療や診断ではありません。' }
+      };
+      var TEXT = {
+        'zh-Hant': {
+          'oo的主页': 'oo 的首頁', '作品': '作品', '问题': '問題', '实用心理学': '實用心理學',
+          '跳到主要内容': '跳到主要內容', '回到顶部 ↑': '回到頂端 ↑', '主导航': '主要導覽'
+        },
+        'en': {
+          'oo的主页': "oo's home", '作品': 'Works', '问题': 'Questions', '实用心理学': 'Applied Psychology',
+          '跳到主要内容': 'Skip to main content', '回到顶部 ↑': 'Back to top ↑', '主导航': 'Main navigation'
+        },
+        'ko': {
+          'oo的主页': 'oo의 홈', '作品': '작품', '问题': '질문', '实用心理学': '실용 심리학',
+          '跳到主要内容': '본문으로 건너뛰기', '回到顶部 ↑': '맨 위로 ↑', '主导航': '주 메뉴'
+        },
+        'ja': {
+          'oo的主页': 'oo のホーム', '作品': '作品', '问题': '問い', '实用心理学': '実用心理学',
+          '跳到主要内容': 'メインコンテンツへスキップ', '回到顶部 ↑': 'トップへ戻る ↑', '主导航': 'メインナビ'
+        }
+      };
+      var currentLang = 'zh-Hans';
+      function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
+      var textNodes = [];
+      (function () {
+        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+          acceptNode: function (n) {
+            if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            var p = n.parentElement;
+            if (!p || p.closest('.nav-menu, .sub-nav, .intro, section.block, .boundary')) return NodeFilter.FILTER_REJECT;
+            if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        var n;
+        while ((n = walker.nextNode())) textNodes.push({ node: n, orig: n.nodeValue, key: norm(n.nodeValue) });
+      })();
+      var attrTargets = [];
+      document.querySelectorAll('[aria-label],[alt],[title]').forEach(function (el) {
+        if (el.id === 'themeToggle' || el.id === 'langBtn') return;
+        ['aria-label', 'alt', 'title'].forEach(function (a) {
+          if (el.hasAttribute(a)) attrTargets.push({ el: el, attr: a, orig: el.getAttribute(a) });
+        });
+      });
+      var stored = null;
+      try { stored = localStorage.getItem('oo-design-theme'); } catch (e) {}
+      var theme = stored === 'dark' || stored === 'light' ? stored : 'light';
+      function applyTheme(next) {
+        var ui = UI[currentLang] || UI['zh-Hans'];
+        root.setAttribute('data-theme', next);
+        var isDark = next === 'dark';
+        toggle.setAttribute('aria-pressed', String(isDark));
+        toggle.setAttribute('aria-label', isDark ? ui.themeLight : ui.themeDark);
+        toggle.setAttribute('title', isDark ? ui.themeLight : ui.themeDark);
+        icon.innerHTML = isDark
+          ? '<circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l1.4 1.4"/>'
+          : '<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>';
+        try { localStorage.setItem('oo-design-theme', next); } catch (e) {}
+      }
+      function applyLang(code) {
+        currentLang = code;
+        var dict = TEXT[code] || null;
+        var lang = LANGS.filter(function (l) { return l.code === code; })[0] || LANGS[0];
+        var ui = UI[code] || UI['zh-Hans'];
+        root.setAttribute('lang', lang.tag);
+        textNodes.forEach(function (t) {
+          if (!dict) { t.node.nodeValue = t.orig; return; }
+          var tr = dict[t.key];
+          t.node.nodeValue = (tr != null) ? tr : t.orig;
+        });
+        attrTargets.forEach(function (a) {
+          if (!dict) { a.el.setAttribute(a.attr, a.orig); return; }
+          var tr = dict[a.orig];
+          a.el.setAttribute(a.attr, (tr != null) ? tr : a.orig);
+        });
+        document.title = ui.title;
+        var md = document.querySelector('meta[name="description"]');
+        if (md) md.setAttribute('content', ui.desc);
+        langCurrent.textContent = lang.short;
+        langBtn.setAttribute('aria-label', ui.langAria);
+        langMenu.setAttribute('aria-label', ui.langMenuLabel);
+        langMenu.querySelectorAll('button[data-lang]').forEach(function (b) {
+          b.setAttribute('aria-checked', String(b.getAttribute('data-lang') === code));
+        });
+        applyTheme(theme);
+        try { localStorage.setItem('oo-design-lang', code); } catch (e) {}
+      }
+      function openMenu(open) {
+        langMenu.hidden = !open;
+        langBtn.setAttribute('aria-expanded', String(open));
+      }
+      langBtn.addEventListener('click', function (e) { e.stopPropagation(); openMenu(langMenu.hidden); });
+      document.addEventListener('click', function (e) { if (!e.target.closest('.lang-wrap')) openMenu(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') openMenu(false); });
+      langMenu.querySelectorAll('button[data-lang]').forEach(function (b) {
+        b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang')); openMenu(false); langBtn.focus(); });
+      });
+      toggle.addEventListener('click', function () {
+        theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(theme);
+      });
+      var storedLang = null;
+      try { storedLang = localStorage.getItem('oo-design-lang'); } catch (e) {}
+      var initLang = LANGS.some(function (l) { return l.code === storedLang; }) ? storedLang : 'zh-Hans';
+      applyLang(initLang);
+
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var items = document.querySelectorAll('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('in'); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+          });
+        }, { threshold: 0.12 });
+        items.forEach(function (el) { io.observe(el); });
+      }
+
+      var subNav = document.querySelector('.sub-nav');
+      (function () {
+        var header = document.querySelector('.site-header');
+        if (!header) return;
+        function syncHeaderH() { root.style.setProperty('--hdr-h', Math.round(header.getBoundingClientRect().height) + 'px'); }
+        syncHeaderH();
+        window.addEventListener('resize', syncHeaderH, { passive: true });
+        window.addEventListener('orientationchange', syncHeaderH, { passive: true });
+      })();
+      if (subNav) {
+        var subLinks = Array.prototype.slice.call(subNav.querySelectorAll('a[href^="#"]'));
+        var subTargets = subLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+        var ticking = false;
+        function highlight() {
+          ticking = false;
+          var header = document.querySelector('.site-header');
+          var offset = (header ? header.getBoundingClientRect().height : 0) + subNav.getBoundingClientRect().height + 24;
+          var y = window.scrollY + offset;
+          var active = 0;
+          for (var i = 0; i < subTargets.length; i++) {
+            var t = subTargets[i];
+            if (!t) continue;
+            if (t.getBoundingClientRect().top + window.scrollY <= y) active = i;
+          }
+          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) active = subTargets.length - 1;
+          subLinks.forEach(function (a, i) {
+            if (i === active) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
+          });
+        }
+        window.addEventListener('scroll', function () {
+          if (!ticking) { ticking = true; window.requestAnimationFrame(highlight); }
+        }, { passive: true });
+        highlight();
+      }
+    })();
+  </script>
+</body>
+</html>

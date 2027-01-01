@@ -421,11 +421,21 @@
     /* ============ Read books（读过） ============ */
     .month-group + .month-group { margin-top: 40px; }
     .month-head {
-      display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px;
-      margin: 0 0 18px; padding-bottom: 10px; border-bottom: 2px solid var(--border-soft);
+      display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+      margin: 0; padding: 8px 0 10px; border-bottom: 2px solid var(--border-soft);
+      cursor: pointer; list-style: none; user-select: none;
     }
+    .month-head::-webkit-details-marker { display: none; }
     .month-head h2 { margin: 0; font-size: 1.35rem; }
     .month-count { color: var(--text-muted); font-size: .88rem; font-weight: 700; }
+    .month-fold {
+      margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
+      font-size: .86rem; font-weight: 700; color: var(--primary);
+    }
+    .month-fold svg { width: 16px; height: 16px; transition: transform .18s ease; }
+    .month-group[open] .month-fold svg { transform: rotate(180deg); }
+    .month-group[open] .month-head { margin-bottom: 18px; }
+    .month-group:not([open]) .fold-open, .month-group[open] .fold-closed { display: none; }
     .cover-fallback {
       position: absolute; inset: 0; display: grid; place-items: center;
       padding: 18px; text-align: center;
@@ -560,6 +570,7 @@
           </div>
         </div>
         <a href="../index.html#questions">问题</a>
+        <a href="../实用心理学/index.html">实用心理学</a>
         <a href="../post/index.html">post</a>
         <a href="./index.html" aria-current="page">阅读</a>
       </nav>
@@ -701,11 +712,11 @@
 
       /* 「读过」月份分组与书卡文字（JS 动态渲染，切语言时按这里取词） */
       var READ_UI = {
-        'zh-Hans': { month: '{y} 年 {m} 月', count: '{n} 本', stars: '我的评分', douban: '豆瓣评分', date: '{m} 月 {d} 日读完', empty: '还没有读过……', aria: '查看《{t}》在豆瓣的页面（在新窗口打开）' },
-        'zh-Hant': { month: '{y} 年 {m} 月', count: '{n} 本', stars: '我的評分', douban: '豆瓣評分', date: '{m} 月 {d} 日讀完', empty: '還沒有讀過……', aria: '查看《{t}》在豆瓣的頁面（在新視窗開啟）' },
-        'en': { month: '{m2} {y}', count: '{n} books', stars: 'My rating', douban: 'Douban', date: 'Read on {m2} {d}', empty: 'Nothing here yet…', aria: 'Open {t} on Douban (opens in a new window)' },
-        'ko': { month: '{y}년 {m}월', count: '{n}권', stars: '내 별점', douban: '더우반 평점', date: '{m}월 {d}일 완독', empty: '아직 읽은 책이 없습니다…', aria: '{t}의 더우반 페이지 열기(새 창에서 열림)' },
-        'ja': { month: '{y}年{m}月', count: '{n}冊', stars: '自分の評価', douban: '豆瓣評価', date: '{m}月{d}日読了', empty: 'まだ読んだ本がありません…', aria: '『{t}』の豆瓣ページを開く（新しいウィンドウで開きます）' }
+        'zh-Hans': { month: '{y} 年 {m} 月', count: '{n} 本', stars: '我的评分', douban: '豆瓣评分', date: '{m} 月 {d} 日读完', empty: '还没有读过……', aria: '查看《{t}》在豆瓣的页面（在新窗口打开）', expand: '展开', collapse: '收起' },
+        'zh-Hant': { month: '{y} 年 {m} 月', count: '{n} 本', stars: '我的評分', douban: '豆瓣評分', date: '{m} 月 {d} 日讀完', empty: '還沒有讀過……', aria: '查看《{t}》在豆瓣的頁面（在新視窗開啟）', expand: '展開', collapse: '收起' },
+        'en': { month: '{m2} {y}', count: '{n} books', stars: 'My rating', douban: 'Douban', date: 'Read on {m2} {d}', empty: 'Nothing here yet…', aria: 'Open {t} on Douban (opens in a new window)', expand: 'Expand', collapse: 'Collapse' },
+        'ko': { month: '{y}년 {m}월', count: '{n}권', stars: '내 별점', douban: '더우반 평점', date: '{m}월 {d}일 완독', empty: '아직 읽은 책이 없습니다…', aria: '{t}의 더우반 페이지 열기(새 창에서 열림)', expand: '펼치기', collapse: '접기' },
+        'ja': { month: '{y}年{m}月', count: '{n}冊', stars: '自分の評価', douban: '豆瓣評価', date: '{m}月{d}日読了', empty: 'まだ読んだ本がありません…', aria: '『{t}』の豆瓣ページを開く（新しいウィンドウで開きます）', expand: '開く', collapse: '閉じる' }
       };
       var MONTH_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -720,7 +731,7 @@
 
       var TEXT = {
         'zh-Hant': {
-          'oo的主页': 'oo 的首頁', '作品': '作品', '问题': '問題', '书单': '書單',
+          'oo的主页': 'oo 的首頁', '作品': '作品', '问题': '問題', '实用心理学': '實用心理學', '书单': '書單',
           '跳到主要内容': '跳到主要內容', '推荐书单': '推薦書單',
           '阅读': '閱讀', '读过': '讀過', '摘录': '摘錄', '推荐': '推薦', '阅读栏目': '閱讀欄目',
           '社会科学': '社會科學', '自助': '自助', '书单分类': '書單分類', '出版年份': '出版年份', '领域': '領域', '按出版年份筛选': '依出版年份篩選',
@@ -728,7 +739,7 @@
           '书单正在加载……': '書單正在載入……', '关闭': '關閉'
         },
         'en': {
-          'oo的主页': "oo's home", '作品': 'Works', '问题': 'Questions', '书单': 'Reading list',
+          'oo的主页': "oo's home", '作品': 'Works', '问题': 'Questions', '实用心理学': 'Applied Psychology', '书单': 'Reading list',
           '跳到主要内容': 'Skip to main content', '推荐书单': 'Reading list',
           '阅读': 'Reading', '读过': 'Read', '摘录': 'Quotes', '推荐': 'Picks', '阅读栏目': 'Reading sections',
           '社会科学': 'Social science', '自助': 'Self-help', '书单分类': 'Book categories', '出版年份': 'Publication year', '领域': 'Category', '按出版年份筛选': 'Filter by publication year',
@@ -736,7 +747,7 @@
           '书单正在加载……': 'Loading the list…', '关闭': 'Close'
         },
         'ko': {
-          'oo的主页': 'oo의 홈', '作品': '작품', '问题': '질문', '书单': '추천 도서',
+          'oo的主页': 'oo의 홈', '作品': '작품', '问题': '질문', '实用心理学': '실용 심리학', '书单': '추천 도서',
           '跳到主要内容': '본문으로 건너뛰기', '推荐书单': '추천 도서 목록',
           '阅读': '읽기', '读过': '읽은 책', '摘录': '발췌', '推荐': '추천', '阅读栏目': '읽기 섹션',
           '社会科学': '사회과학', '自助': '자기계발', '书单分类': '도서 분류', '出版年份': '출판 연도', '领域': '분야', '按出版年份筛选': '출판 연도별 필터',
@@ -744,7 +755,7 @@
           '书单正在加载……': '목록을 불러오는 중…', '关闭': '닫기'
         },
         'ja': {
-          'oo的主页': 'oo のホーム', '作品': '作品', '问题': '問い', '书单': '推薦図書',
+          'oo的主页': 'oo のホーム', '作品': '作品', '问题': '問い', '实用心理学': '実用心理学', '书单': '推薦図書',
           '跳到主要内容': 'メインコンテンツへスキップ', '推荐书单': '推薦図書リスト',
           '阅读': '読書', '读过': '読んだ本', '摘录': '抜粋', '推荐': 'おすすめ', '阅读栏目': '読書セクション',
           '社会科学': '社会科学', '自助': '自己啓発', '书单分类': '図書の分類', '出版年份': '出版年', '领域': '分野', '按出版年份筛选': '出版年で絞り込む',
@@ -1126,9 +1137,11 @@
         if (next) { next.focus(); next.click(); }
       }
 
-      // ===== 「读过」渲染：按月份分组 =====
+      // ===== 「读过」渲染：按月份分组（11、12 月书多，默认收起，可点标题展开） =====
       var readGroups = document.getElementById('readGroups');
       var reads = window.RECENT_READS || [];
+      var DEFAULT_COLLAPSED = { '2026-11': true, '2026-12': true };
+      var monthOpen = {};
       function readText(key, lang) {
         var U = READ_UI[lang] || READ_UI['zh-Hans'];
         return U[key];
@@ -1193,10 +1206,17 @@
         });
         Object.keys(months).sort().reverse().forEach(function (key) {
           var list = months[key].slice().sort(function (a, b) { return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
-          var group = el('div', 'month-group');
-          var head = el('div', 'month-head');
+          var group = el('details', 'month-group');
+          group.open = Object.prototype.hasOwnProperty.call(monthOpen, key) ? monthOpen[key] : !DEFAULT_COLLAPSED[key];
+          group.addEventListener('toggle', function () { monthOpen[key] = group.open; });
+          var head = el('summary', 'month-head');
           head.appendChild(el('h2', '', fmtMonth(list[0].date, lang)));
           head.appendChild(el('span', 'month-count', readText('count', lang).replace('{n}', String(list.length))));
+          var fold = el('span', 'month-fold');
+          fold.appendChild(el('span', 'fold-closed', readText('expand', lang)));
+          fold.appendChild(el('span', 'fold-open', readText('collapse', lang)));
+          fold.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
+          head.appendChild(fold);
           group.appendChild(head);
           var gridEl = el('div', 'books');
           list.forEach(function (b) { gridEl.appendChild(makeReadCard(b, lang)); });
