@@ -694,22 +694,6 @@ window.RECOMMEND_BOOKS = [
     url:    "https://book.douban.com/subject/25963553/",
   },
   {
-    title:  "营销管理（第16版·精简版）",
-    author: "菲利普·科特勒 等",
-    year:   "2024",
-    cat:    "商业",
-    rating: "8.1",
-    desc: {
-      'zh-Hans': "一册浓缩的营销知识小百科，框架清晰、随查随用。",
-      'zh-Hant': "一冊濃縮的行銷知識小百科，框架清晰、隨查隨用。",
-      en: "A compact encyclopedia of marketing knowledge, with clear frameworks for quick reference.",
-      ko: "마케팅 지식을 압축한 소형 백과사전, 체계가 명확하고 필요할 때 바로 찾아 쓸 수 있다.",
-      ja: "マーケティング知識を凝縮した小型百科事典、枠組みが明確で必要なときにすぐ引ける。"
-    },
-    cover:  "covers/37023125.jpg",
-    url:    "https://book.douban.com/subject/37023125/",
-  },
-  {
     title:  "精益创业（全新修订版）",
     author: "埃里克·莱斯（Eric Ries）",
     year:   "2026",
