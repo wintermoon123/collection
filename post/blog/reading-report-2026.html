@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-page-title="2026 阅读报告 · post · oo的主页" data-page-desc="2026 年读完 193 本书的记录：读了哪些、哪几个月读得多、打分和摘录习惯，以及这些书是怎么围绕问题挑的。">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 阅读报告 · post · oo的主页</title>
+  <meta name="description" content="2026 年读完 193 本书的记录：读了哪些、哪几个月读得多、打分和摘录习惯，以及这些书是怎么围绕问题挑的。">
+  <link rel="stylesheet" href="../assets/post.css">
+  <style>
+    /* 页面级样式：仅本报告使用，不改共享 post.css */
+    .report-table { width: 100%; border-collapse: collapse; margin: 18px 0 22px; font-size: .94rem; }
+    .report-table caption { text-align: left; font-weight: 800; font-size: .88rem; color: var(--text-muted); margin-bottom: 8px; }
+    .report-table th, .report-table td { padding: 8px 10px; border-bottom: 1px solid var(--border-soft); text-align: left; }
+    .report-table thead th { font-size: .86rem; color: var(--text-muted); }
+    .report-table td:last-child, .report-table th:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; }
+    .report-table .bar { display: inline-block; height: 10px; border-radius: 5px; background: var(--primary); opacity: .42; vertical-align: middle; }
+    .report-table .bar.hi { opacity: 1; }
+    .report-figure { margin: 20px 0 24px; }
+    .report-figure figcaption { margin-top: 10px; font-size: .82rem; line-height: 1.5; color: var(--text-muted); }
+    .month-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; align-items: end; height: 160px; padding: 0; margin: 0; }
+    .month-grid .m { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 4px; min-width: 0; }
+    .month-grid .col { width: 100%; max-width: 34px; background: var(--primary); opacity: .5; border-radius: 4px 4px 0 0; min-height: 3px; }
+    .month-grid .col.hi { background: var(--rating); opacity: 1; }
+    .month-grid .n { font-size: .72rem; color: var(--text-muted); font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .month-grid .l { font-size: .72rem; color: var(--text-muted); line-height: 1.2; white-space: nowrap; }
+    .cover-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0 24px; padding: 0; }
+    .article-body figure.cover-row img { width: 78px; aspect-ratio: 2 / 3; object-fit: cover; border: 1px solid var(--border-soft); border-radius: 6px; background: none; }
+    .cover-row figcaption { flex-basis: 100%; margin-top: 8px; font-size: .82rem; line-height: 1.5; color: var(--text-muted); }
+    @media (max-width: 680px) {
+      .report-table { font-size: .86rem; }
+      .report-table th, .report-table td { padding: 7px 6px; }
+      .month-grid { gap: 3px; height: 130px; }
+      .month-grid .n, .month-grid .l { font-size: .58rem; }
+      .article-body figure.cover-row img { width: 64px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="top" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html" aria-label="oo的主页，返回主页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        </span>
+        <span>oo的主页</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <div class="nav-has-menu">
+          <a href="../../index.html#works">作品</a>
+          <button class="nav-caret" type="button" aria-label="展开作品栏目" aria-expanded="false" aria-controls="worksMenu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-menu" id="worksMenu" aria-label="作品栏目">
+            <div class="nav-menu-group">
+              <p class="nav-menu-title">应用</p>
+              <a href="https://lia-community-ops-d8d0uj220d6c66-1499054183.tcloudbaseapp.com/resident/activities.html" target="_blank" rel="noopener noreferrer">活动管理</a>
+              <a href="https://wintermoon123.github.io/findQ/" target="_blank" rel="noopener noreferrer">找问卷</a>
+              <a href="https://volunteer-share-card-74740.app.workbuddy.host/?sharecode=BGICZYB7M4" target="_blank" rel="noopener noreferrer">拾光成卡</a>
+              <a href="https://37qu4qr6nc8ag7lclhw.traesite.cn/" target="_blank" rel="noopener noreferrer">英语加油站</a>
+              <a href="https://annual-plan-studio.app.workbuddy.host/?sharecode=57YJ4PLWQH" target="_blank" rel="noopener noreferrer">新年计划生成器</a>
+            </div>
+            <div class="nav-menu-group">
+              <p class="nav-menu-title">测试</p>
+              <a href="https://wintermoon123.github.io/readmbti/" target="_blank" rel="noopener noreferrer">当阅读遇到 MBTI</a>
+              <a href="https://wintermoon123.github.io/mingchao/" target="_blank" rel="noopener noreferrer">重生之明朝官场</a>
+              <a href="https://wintermoon123.github.io/constitution/" target="_blank" rel="noopener noreferrer">解锁你的中医体质</a>
+              <a href="https://wintermoon123.github.io/germanpolitics/" target="_blank" rel="noopener noreferrer">重生之魏玛共和国</a>
+            </div>
+            <div class="nav-menu-group">
+              <p class="nav-menu-title">游戏</p>
+              <a href="https://wintermoon123.github.io/baibianyumi" target="_blank" rel="noopener noreferrer">百变玉米</a>
+              <a href="https://wintermoon123.github.io/tea/" target="_blank" rel="noopener noreferrer">东方茶韵</a>
+            </div>
+          </div>
+        </div>
+        <a href="../../index.html#questions">问题</a>
+        <a href="../../实用心理学/index.html">实用心理学</a>
+        <a href="../index.html" aria-current="page">post</a>
+        <a href="../../推荐书单/index.html">阅读</a>
+      </nav>
+      <div class="header-tools">
+        <div class="lang-wrap">
+          <button id="langBtn" class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="切换语言">
+            <svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 2.8a13.5 13.5 0 0 0 0 18.4 13.5 13.5 0 0 0 0-18.4M2.8 12h18.4"/></svg>
+            <span id="langCurrent">简</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <ul id="langMenu" class="lang-menu" role="menu" aria-label="语言" hidden>
+            <li role="none"><button type="button" role="menuitemradio" data-lang="zh-Hans" aria-checked="true">简体中文</button></li>
+            <li role="none"><button type="button" role="menuitemradio" data-lang="zh-Hant" aria-checked="false">繁體中文</button></li>
+            <li role="none"><button type="button" role="menuitemradio" data-lang="en" aria-checked="false">English</button></li>
+            <li role="none"><button type="button" role="menuitemradio" data-lang="ko" aria-checked="false">한국어</button></li>
+            <li role="none"><button type="button" role="menuitemradio" data-lang="ja" aria-checked="false">日本語</button></li>
+          </ul>
+        </div>
+        <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="切换到深色模式" title="切换深浅色模式">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap article-top">
+      <nav class="crumb" aria-label="面包屑">
+        <a href="../index.html">post</a><span class="sep">/</span>
+        <a href="../index.html#blog">blog</a><span class="sep">/</span>
+        <span>2026 阅读报告</span>
+      </nav>
+      <header class="article-header">
+        <div class="meta">
+          <span class="label label-blog">blog</span>
+          <span class="updated">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            最后更新：2027.1.1
+          </span>
+        </div>
+        <h1>2026 阅读报告</h1>
+      </header>
+    </div>
+
+    <div class="wrap">
+      <div class="detail-layout">
+        <article class="article-body reveal">
+
+          <div class="article-meta-row">
+            <span class="updated">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              数据来源：豆瓣「读过」标记 · 2026.01–12
+            </span>
+          </div>
+
+          <p>这一年豆瓣上标记读完 193 本，写了 66 条短评，平均 3.43 星，四星及以上占 40.4%。把记录从头翻到尾，最明显的一点是：有问题才翻书，一个主题集中读一批。读什么由手头要做的事决定，能不能直接拿来用，基本决定了我给几星。</p>
+
+          <h3>一、读了哪些</h3>
+          <p>按书名关键词把 193 本粗分成八类，跨类的书按主线只归一类：</p>
+
+          <table class="report-table">
+            <caption>主题分布（单位：本）</caption>
+            <thead><tr><th scope="col">类别</th><th scope="col">占比示意</th><th scope="col">本数</th></tr></thead>
+            <tbody>
+              <tr><td>商业 · 创业 · 营销</td><td><span class="bar hi" style="width:100%"></span></td><td>51</td></tr>
+              <tr><td>效率 · 思维 · 工作法</td><td><span class="bar hi" style="width:61%"></span></td><td>31</td></tr>
+              <tr><td>心理 · 自我与疗愈</td><td><span class="bar hi" style="width:55%"></span></td><td>28</td></tr>
+              <tr><td>社科 · 历史 · 纪实</td><td><span class="bar" style="width:45%"></span></td><td>23</td></tr>
+              <tr><td>AI · 设计 · 表达</td><td><span class="bar" style="width:41%"></span></td><td>21</td></tr>
+              <tr><td>文学 · 漫画 · 随笔</td><td><span class="bar" style="width:29%"></span></td><td>15</td></tr>
+              <tr><td>教育 · 儿童与亲子</td><td><span class="bar" style="width:27%"></span></td><td>14</td></tr>
+              <tr><td>生活 · 健康 · 关系</td><td><span class="bar" style="width:20%"></span></td><td>10</td></tr>
+            </tbody>
+          </table>
+
+          <p>商业、效率、心理三类加起来占 57%。集中度也体现在时间上：9 到 12 月顺着「精益创业 → 精益扩张 → 低风险创业 → 单干 → 小而美」一路读下来；10 月 19 日到 31 日，两周读完 13 本营销零售的书；4 月下旬则集中看了 CBT、人格心理学、积极心理学和教师用书。主题一旦起头就连贯，很少东一本西一本。</p>
+
+          <h3>二、什么时候读</h3>
+          <p>按月把标记日期数一遍，节奏并不均匀：</p>
+
+          <figure class="report-figure">
+            <div class="month-grid" role="img" aria-label="2026 年每月读完本数：1 月 38、2 月 12、3 月 4、4 月 32、5 月 23、6 月 2、7 月 2、8 月 3、9 月 14、10 月 32、11 月 23、12 月 8">
+              <div class="m"><span class="n">38</span><span class="col hi" style="height:100%"></span><span class="l">1月</span></div>
+              <div class="m"><span class="n">12</span><span class="col" style="height:32%"></span><span class="l">2月</span></div>
+              <div class="m"><span class="n">4</span><span class="col" style="height:11%"></span><span class="l">3月</span></div>
+              <div class="m"><span class="n">32</span><span class="col hi" style="height:84%"></span><span class="l">4月</span></div>
+              <div class="m"><span class="n">23</span><span class="col" style="height:61%"></span><span class="l">5月</span></div>
+              <div class="m"><span class="n">2</span><span class="col" style="height:5%"></span><span class="l">6月</span></div>
+              <div class="m"><span class="n">2</span><span class="col" style="height:5%"></span><span class="l">7月</span></div>
+              <div class="m"><span class="n">3</span><span class="col" style="height:8%"></span><span class="l">8月</span></div>
+              <div class="m"><span class="n">14</span><span class="col" style="height:37%"></span><span class="l">9月</span></div>
+              <div class="m"><span class="n">32</span><span class="col hi" style="height:84%"></span><span class="l">10月</span></div>
+              <div class="m"><span class="n">23</span><span class="col" style="height:61%"></span><span class="l">11月</span></div>
+              <div class="m"><span class="n">8</span><span class="col" style="height:21%"></span><span class="l">12月</span></div>
+            </div>
+            <figcaption>2026 年每月读完本数，按豆瓣「读过」标记日期统计；深色柱为 1 / 4 / 10 月三个高峰。</figcaption>
+          </figure>
+
+          <p>1 月 38 本、4 月 32 本、10 月 32 本，是三个高峰；6 到 8 月加起来才 7 本。96 个阅读日里，有 25 天一天读完 3 本以上。开读就一口气读一批，停的时候也停得利落，不属于匀速日更。</p>
+
+          <h3>三、怎么挑书，怎么打分</h3>
+          <p>先想清楚要解决什么，再找书，不按书单读。也因为这样，评分的标准就落在书本身能给出多少可用的东西上。</p>
+          <p>三星 110 本（57.0%），四星 70 本、五星 8 本，均分 3.43。低分和满分都少。能直接用的东西多，我就给高一点；光有概念、没干货的，容易让我失望。66 条短评占全年的 34.2%，写得都不长，多半是几句关于内容是否实在的判断。</p>
+
+          <h3>四、年底的变化</h3>
+          <p>想读的加得比读完的快。10 月新增想读 23 本，想读队列涨到 24 本，加进来的比读完的多；踩雷的大多是「书名吸引人、内容偏空」这一类。</p>
+          <p>11 月以后记笔记的方式变了。41 条摘录里，37 条来自 11–12 月那四本方法论书：</p>
+
+          <figure class="cover-row">
+            <img src="../../推荐书单/covers/38914933.jpg" alt="《第一性原理思考法》封面">
+            <img src="../../推荐书单/covers/37287696.jpg" alt="《咨询的奥秘2》封面">
+            <img src="../../推荐书单/covers/30390604.jpg" alt="《行为设计学》封面">
+            <img src="../../推荐书单/covers/36280425.jpg" alt="《小而美》封面">
+            <figcaption>年末摘录最多的四本：《第一性原理思考法》《咨询的奥秘2》《行为设计学》《小而美》。</figcaption>
+          </figure>
+
+          <p>漫画和随笔也一直没停。另外还读了 15 本文学和漫画随笔，比如《火影忍者》《鬼灭之刃心理学》，均分 3.64，比全年平均高。这部分书不为解决什么任务而读，倒是全年 193 本能持续下来的一个原因。</p>
+
+          <h3>五、一句话总结</h3>
+          <p>我大体是遇到什么问题就找什么书，一个主题集中读一批，最后看能不能真用上。用不上，分就低。</p>
+
+          <p class="note-inline">口径：主题为互斥主类粗分，跨类书按主线归入一类；豆瓣「读过」的标记日期不完全等同于实际阅读日期，月度节奏据此近似。数据来自豆瓣 2026 年「读过」标记，共 193 本，另有短评 66 条、摘录 41 条。</p>
+
+        </article>
+
+        <div class="article-end">
+          <a class="back-link" href="../index.html#blog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+            返回 post
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span><a href="#top">回到顶部 ↑</a></span>
+    </div>
+  </footer>
+
+  <script src="../../assets/nav.js"></script>
+  <script src="../assets/post.js"></script>
+</body>
+</html>
